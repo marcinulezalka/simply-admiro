@@ -219,7 +219,6 @@ return [
     'onboarding_calendar_open_full' => 'Pełny kalendarz',
     'onboarding_taxes_standard' => 'VAT podstawowy',
     'onboarding_taxes_others' => 'Pozostałe stawki',
-    'onboarding_taxes_open' => 'Stawki kraju',
     'onboarding_taxes_rates_tab' => 'Stawki VAT: :country',
     'onboarding_taxes_details' => 'Szczegóły stawek',
     'onboarding_taxes_default_country_hint' => 'Kraj domyślny aplikacji — zmienisz go w ustawieniach regionalnych',
