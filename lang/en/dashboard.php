@@ -71,6 +71,8 @@ return [
     'onboarding_regional_holidays_count' => 'Days off this year: :count',
     'onboarding_regional_set' => 'Set up',
     'onboarding_organizations_enabled' => 'Organizational structure',
+    'onboarding_organizations_all' => 'All',
+    'onboarding_organizations_hint' => 'Drag an organization onto another to move it under it — the change is saved at once.',
     'onboarding_admins_search_label' => 'Search administrators',
     'onboarding_admins_search_placeholder' => 'Full name or e-mail',
     'onboarding_admins_results' => 'Administrators matching “:term”',

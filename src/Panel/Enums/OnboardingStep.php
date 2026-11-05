@@ -34,7 +34,7 @@ enum OnboardingStep: string
      * Kroki zamykane samym wejściem w kreator (OnboardingController::show()); dziennik zdarzeń zamyka też otwarcie jego
      * strony (Panel\Http\AuditLogPage).
      */
-    public const array CLOSED_ON_OPENING = [self::Administrators, self::Taxes];
+    public const array CLOSED_ON_OPENING = [self::Administrators, self::Taxes, self::Organizations];
 
     /**
      * Kroki wykonywane w samym kreatorze (trasa onboarding.show z parametrem kroku).

@@ -71,6 +71,8 @@ return [
     'onboarding_regional_holidays_count' => 'Dni wolne w tym roku: :count',
     'onboarding_regional_set' => 'Ustaw',
     'onboarding_organizations_enabled' => 'Struktura organizacyjna',
+    'onboarding_organizations_all' => 'Wszystkie',
+    'onboarding_organizations_hint' => 'Przeciągnij organizację na inną, aby przenieść ją pod nią — zmiana zapisuje się od razu.',
     'onboarding_admins_search_label' => 'Szukaj administratora',
     'onboarding_admins_search_placeholder' => 'Imię i nazwisko albo e-mail',
     'onboarding_admins_results' => 'Administratorzy pasujący do „:term”',
