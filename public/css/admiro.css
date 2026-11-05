@@ -12,7 +12,8 @@
  * Odnośniki bez podkreślenia, podkreślone dopiero pod kursorem i przy fokusie z klawiatury.
  *
  * Ikony liniowe w całej strefie mają grubszą, bardziej miękką kreskę (zaokrąglone końce i łączenia Core).
- * Logowanie: większy tytuł z większym odstępem od formularza, wyróżnione słowo w złocie korony z logotypu (#F5B301),
+ * Logowanie: większy tytuł „polygon” w odcieniu tła karty (delikatnie widoczny) przy górnej krawędzi karty, formularz
+ * na środku karty w pionie, wyróżnione słowo w złocie korony z logotypu (#F5B301),
  * pola formularza i przyciski w wysokości Core (40 px, jak przyciski stron błędów) z zaokrągleniem kontrolek Core; pola kodu z e-maila
  * wyższe niż szersze (prostokąty 48 px); akcje pod formularzem (zmiana adresu, ponowne wysłanie kodu, „Nie pamiętam PIN-u”,
  * powrót do logowania) jako klasyczne odnośniki z małą ikoną zamiast przycisków; bez przycisku „Strona główna”
@@ -62,9 +63,20 @@
     text-underline-offset: 0.2em;
 }
 
-/* Odnośniki prawne przy dolnej krawędzi karty formularza logowania (karta jest kolumną flex Core). */
+/* Karta formularza logowania (kolumna flex Core): nagłówek przy górnej krawędzi, odnośniki prawne przy dolnej,
+   a formularz między nimi na środku w pionie (wolne miejsce dzielą po równo marginesy auto). */
+.ss-auth__header {
+    margin-bottom: auto;
+}
+
 .ss-auth__legal {
     margin-top: auto;
+}
+
+/* Nagłówek „polygon” jako delikatny znak w odcieniu tła karty: kolor tekstu wtopiony w tło (ozdoba — formularz
+   nazywają jego etykiety). */
+.ss-auth__title {
+    color: color-mix(in srgb, var(--ss-color-text) 14%, var(--ss-color-surface-muted));
 }
 
 /* Panele przycisków (Core .ss-tabs, np. zakładki ustawień i słowników) w rodzaju klasycznym: pojedyncza ramka na szarym

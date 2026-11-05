@@ -79,8 +79,8 @@ return [
 
     'admiro' => [
         'legal_privacy' => 'Polityka',
-        'title' => 'Polygon',
-        'page_title' => 'Polygon',
+        'title' => 'polygon',
+        'page_title' => 'polygon',
     ],
 
 ];

@@ -424,7 +424,7 @@ return [
     | Administratorzy domyślnie zawsze logują się kodem z e-maila i PIN-em (bez zaufanych urządzeń).
     | PIN administratorów ma co najmniej 8 cyfr zamiast domyślnych 4 (ADMIRO_PIN_MIN_LENGTH); maksimum 16 z auth.pin.
     | Logowanie w dwóch kartach: formularz po lewej, po prawej ciemna karta marki z logo simplysmart na środku
-    | (logowanie nie zdradza nazwy admiro: nagłówek i tytuł karty „Polygon”, jeden odnośnik „Polityka” do polityki
+    | (logowanie nie zdradza nazwy admiro: nagłówek „polygon” w odcieniu tła karty nad formularzem wyśrodkowanym w pionie, tytuł karty „polygon”, jeden odnośnik „Polityka” do polityki
     | prywatności). Marka strefy (public/images/, źródła w brand/): logotyp „admiro” w kroju Zen Dots ze złotą koroną
     | nad „i” w e-mailach i po zalogowaniu; sygnet (awatar i ikony strony) monochromatyczny: biała korona wychodząca ukośnie
     | z lewego dolnego rogu czarnego kafelka.
