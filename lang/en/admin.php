@@ -80,6 +80,7 @@ return [
     'audit_to' => 'To',
     'audit_empty' => 'No events.',
     'audit_count' => 'Entries',
+    'audit_clear' => 'Clear filters',
     'settings_title' => 'System settings',
     'settings_country' => 'Default country',
     'settings_currency' => 'Default currency',

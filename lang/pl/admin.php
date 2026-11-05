@@ -80,6 +80,7 @@ return [
     'audit_to' => 'Do',
     'audit_empty' => 'Brak zdarzeń.',
     'audit_count' => 'Wpisy',
+    'audit_clear' => 'Wyczyść filtry',
     'settings_title' => 'Ustawienia systemu',
     'settings_country' => 'Kraj domyślny',
     'settings_currency' => 'Waluta domyślna',

@@ -1956,6 +1956,34 @@ a.ss-folder__tab {
     background: var(--ss-color-surface-muted);
 }
 
+/* Dziennik zdarzeń (panel/audit/log): wiersz filtrów pod nagłówkami kolumn tabeli na lekko wyciszonym tle, daty
+   od–do jedna pod drugą, przycisk zapasowy filtra przy prawej krawędzi; zakresy dat na pasku strony dziennika w rzędzie. */
+.ss-audit__filter-row td {
+    padding-block: var(--ss-space-2);
+    background: var(--ss-color-surface-muted);
+    vertical-align: top;
+}
+
+.ss-audit__dates {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ss-space-1);
+}
+
+.ss-audit__filter-row .ss-folder__filter {
+    width: 100%;
+}
+
+.ss-audit__filter-submit {
+    text-align: end;
+}
+
+.ss-audit__periods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ss-space-1);
+}
+
 /* Szersze pole formularza w jednym rzędzie (np. uwagi do stawki VAT) zabiera wolne miejsce. */
 .ss-inline-form__wide {
     flex: 1 1 14rem;

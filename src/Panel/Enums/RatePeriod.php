@@ -16,9 +16,11 @@ namespace Simplysmart\Admiro\Panel\Enums;
 use Carbon\CarbonImmutable;
 
 /**
- * Okres wykresu kursów walut (filtr `period` w zakładce „Kursy walut i synchronizacja” zadania „Waluty”), liczony wstecz
- * od ostatniego dnia publikacji kursów. Dzień porównuje ostatnią publikację z poprzednią (NBP publikuje raz dziennie),
- * dlatego jego początek podaje Panel\Onboarding\RateChart. Teksty: `admiro::dashboard.onboarding_rates_period_<value>`.
+ * Okres liczony wstecz od dnia końcowego: wykres kursów walut (filtr `period` w zakładce „Kursy walut i synchronizacja”
+ * zadania „Waluty”, koniec — ostatni dzień publikacji; dzień porównuje ostatnią publikację z poprzednią, bo NBP publikuje
+ * raz dziennie, dlatego jego początek podaje Panel\Onboarding\RateChart) i zakresy dat dziennika zdarzeń
+ * (Panel\Http\AuditLogPage::periods(), koniec — dziś; dzień to sam dzisiejszy dzień).
+ * Teksty: `admiro::dashboard.onboarding_rates_period_<value>`.
  */
 enum RatePeriod: string
 {

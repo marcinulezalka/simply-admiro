@@ -224,6 +224,8 @@ return [
     'onboarding_taxes_default_country_hint' => 'The default country of the application — change it in the regional settings',
     'onboarding_audit_title' => 'Audit log',
     'onboarding_audit_lead' => 'Look into the log: sign-ins, lockouts, role changes and administrator actions in one place.',
+    'onboarding_audit_search_label' => 'Search the log',
+    'onboarding_audit_periods' => 'Date range',
     'onboarding_legal_title' => 'Legal documents',
     'onboarding_legal_lead' => 'Finally, publish the cookie policy, the privacy policy and the GDPR notice before you invite the first users.',
     'onboarding_organizations_title' => 'Organizations',

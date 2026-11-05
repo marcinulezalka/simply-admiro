@@ -63,6 +63,7 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
         private ZoneRegistry $zones,
         private DefaultEntries $defaults,
         private CurrentRole $role,
+        private AuditLogPage $auditPage,
     ) {}
 
     /**
@@ -177,6 +178,7 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
             OnboardingStep::Taxes => $country === null ? [] : $this->items(
                 $this->itemIf(Permission::SettingsManage, 'tax-rates.index', 'admiro::search.actions.tax_rate', 'invoice', 'tax-rates.*', ['country' => $country]),
             ),
+            OnboardingStep::Audit => $this->context->can(Permission::AuditView) ? $this->auditPage->periods($this->context->zone()->routeName('onboarding.show'), ['step' => OnboardingStep::Audit->value], ['from' => $this->request->string('from')->toString() ?: null, 'to' => $this->request->string('to')->toString() ?: null]) : [],
             OnboardingStep::Administrators => $this->items(
                 $this->itemIf(Permission::OwnersAssign, 'owners.create', 'admiro::search.actions.owner', 'user-plus', 'owners.create'),
             ),

@@ -16,6 +16,7 @@ namespace Simplysmart\Admiro\Queries\Audit;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
+use Simplysmart\Admiro\Database\LikePattern;
 use Simplysmart\Admiro\Models\AuditEvent;
 
 /**
@@ -25,11 +26,29 @@ use Simplysmart\Admiro\Models\AuditEvent;
 final class AuditLog
 {
     /**
+     * Strona dziennika od najnowszych z filtrami; `$search` szuka w nazwie zdarzenia, strefie, strefie autora, IP
+     * i kontekście, a `$searchEvents` dokłada zdarzenia znalezione po czytelnej nazwie (np. „Logowanie”).
+     *
+     * @param list<string> $searchEvents
+     *
      * @return LengthAwarePaginator<int, AuditEvent>
      */
-    public function page(?string $zone, ?string $event, ?Carbon $from, ?Carbon $to, int $perPage): LengthAwarePaginator
+    public function page(?string $zone, ?string $event, ?Carbon $from, ?Carbon $to, int $perPage, ?string $search = null, array $searchEvents = []): LengthAwarePaginator
     {
         $query = AuditEvent::query();
+        $needle = $search === null ? null : LikePattern::contains($search);
+
+        if ($needle !== null) {
+            $query->where(static function (Builder $match) use ($needle, $searchEvents): void {
+                foreach (['event', 'zone', 'actor_zone', 'ip', 'context'] as $column) {
+                    $match->orWhereRaw('LOWER(' . $column . ') LIKE ?', [$needle]);
+                }
+
+                if ($searchEvents !== []) {
+                    $match->orWhereIn('event', $searchEvents);
+                }
+            });
+        }
 
         if ($zone !== null && $zone !== '') {
             $query->where('zone', $zone);
