@@ -121,6 +121,35 @@ final readonly class DictionarySteps
      */
     public function calendar(string $code, string $year): array
     {
+        $country = $this->activeCountry($code);
+        $chosen = filter_var($year, FILTER_VALIDATE_INT, ['options' => ['min_range' => 2000, 'max_range' => 2100]]);
+        $resolved = is_int($chosen) ? $chosen : CarbonImmutable::now()->year;
+
+        return [
+            'country' => $country,
+            'year' => $resolved,
+            'holidays' => $country === null ? new SupportCollection() : $this->holidays->year($country, $resolved),
+        ];
+    }
+
+    /**
+     * Zakładki „Stawki VAT” i „Nowa stawka” zadania „Stawki podatkowe”: stawki kraju wybranego w pierwszej zakładce
+     * (`$code` spośród włączonych; inaczej domyślny, a bez niego pierwszy włączony), od najnowszych.
+     *
+     * @return array{country: Country|null, rates: SupportCollection<int, TaxRate>}
+     */
+    public function taxes(string $code): array
+    {
+        $country = $this->activeCountry($code);
+
+        return ['country' => $country, 'rates' => $country === null ? new SupportCollection() : $this->dictionaries->taxRates($country)];
+    }
+
+    /**
+     * Włączony kraj o kodzie `$code`; bez niego kraj domyślny, a bez domyślnego pierwszy włączony (null — brak włączonych).
+     */
+    private function activeCountry(string $code): ?Country
+    {
         $countries = [];
 
         foreach ($this->dictionaries->entries(Dictionary::Countries) as $entry) {
@@ -130,17 +159,10 @@ final readonly class DictionarySteps
         }
 
         $find = static fn(callable $match): ?Country => array_values(array_filter($countries, $match))[0] ?? null;
-        $country = $find(static fn(Country $entry): bool => $entry->alpha_code_2 === strtoupper($code))
+
+        return $find(static fn(Country $entry): bool => $entry->alpha_code_2 === strtoupper($code))
             ?? $find(static fn(Country $entry): bool => $entry->is_default === true)
             ?? ($countries[0] ?? null);
-        $chosen = filter_var($year, FILTER_VALIDATE_INT, ['options' => ['min_range' => 2000, 'max_range' => 2100]]);
-        $resolved = is_int($chosen) ? $chosen : CarbonImmutable::now()->year;
-
-        return [
-            'country' => $country,
-            'year' => $resolved,
-            'holidays' => $country === null ? new SupportCollection() : $this->holidays->year($country, $resolved),
-        ];
     }
 
     /**

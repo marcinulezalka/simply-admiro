@@ -1,4 +1,4 @@
-{{-- Wiersz wpisu w zadaniach słownikowych kreatora onboardingu (panel/onboarding/show, Panel\Onboarding\DictionarySteps), na wzór wiersza języka: flaga albo kod, nazwa, kody, siatka faktów zależnie od zadania i po prawej akcje. Kraje — kontynent, region UN M49 z ludnością, UE (zielony haczyk albo czerwony krzyżyk, z adnotacją Schengen), dni wolne w roku, czas lokalny teraz (jedna strefa — godzina i przesunięcie UTC, kilka — zakres godzin i liczba stref); przełącznik z gałką ON / OFF (dictionaries.toggle, od razu; wpis domyślny ma w tym miejscu wypełnioną ikonę x-admiro::default-badge). Waluty — kurs NBP względem waluty bazowej (np. 1 EUR = 4,2731 PLN; bez kursu „Brak kursu”), data i numer tabeli, trend do poprzedniej publikacji (strzałka w górę zielona, w dół czerwona, bez zmian — kreska; zmiana w procentach); przełącznik jak w krajach. Kalendarz — dni wolne w roku i najbliższy dzień wolny; bez akcji w wierszu (pobranie świąt i kalendarz są w zakładkach teczki zadania). Stawki podatkowe — stawki w mocy dziś (podstawowa pierwsza, brak — przerywana ramka) i odnośnik do stawek kraju. Z widoku nadrzędnego: $entry: Country|Currency, $facts: array<string, array>, $current: OnboardingStep, $year: int, $baseCurrency: ?Currency, $canManage: bool, $prefix: string, $zone. --}}
+{{-- Wiersz wpisu w zadaniach słownikowych kreatora onboardingu (panel/onboarding/show, Panel\Onboarding\DictionarySteps), na wzór wiersza języka: flaga albo kod, nazwa, kody, siatka faktów zależnie od zadania i po prawej akcje. Kraje — kontynent, region UN M49 z ludnością, UE (zielony haczyk albo czerwony krzyżyk, z adnotacją Schengen), dni wolne w roku, czas lokalny teraz (jedna strefa — godzina i przesunięcie UTC, kilka — zakres godzin i liczba stref); przełącznik z gałką ON / OFF (dictionaries.toggle, od razu; wpis domyślny ma w tym miejscu wypełnioną ikonę x-admiro::default-badge). Waluty — kurs NBP względem waluty bazowej (np. 1 EUR = 4,2731 PLN; bez kursu „Brak kursu”), data i numer tabeli, trend do poprzedniej publikacji (strzałka w górę zielona, w dół czerwona, bez zmian — kreska; zmiana w procentach); przełącznik jak w krajach. Kalendarz — dni wolne w roku i najbliższy dzień wolny; bez akcji w wierszu (pobranie świąt i kalendarz są w zakładkach teczki zadania). Stawki podatkowe — stawki w mocy dziś (podstawowa pierwsza, brak — przerywana ramka) i przycisk „Szczegóły stawek”, który wybiera kraj zakładek „Stawki VAT” i „Nowa stawka” (`tax_country`; wybrany wiersz zaznaczony ramką akcentu, przycisk wypełniony, aria-current). Z widoku nadrzędnego: $entry: Country|Currency, $facts: array<string, array>, $current: OnboardingStep, $year: int, $baseCurrency: ?Currency, $canManage: bool, $prefix: string, $zone. --}}
 @php
     $isCurrency = $entry instanceof \Simplysmart\Admiro\Models\Dictionaries\Currency;
     $code = $isCurrency ? $entry->alpha_code_3 : $entry->alpha_code_2;
@@ -6,8 +6,9 @@
     $step = $current;
     $dictionary = $isCurrency ? 'currencies' : 'countries';
     $switchable = in_array($step, [\Simplysmart\Admiro\Panel\Enums\OnboardingStep::Countries, \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Currencies], true);
+    $selected = $step === \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Taxes && ! $isCurrency && ($taxCountry ?? null)?->id === $entry->id;
 @endphp
-<li @class(['ss-onboarding-languages__row', 'ss-onboarding-languages__row--default' => $entry->is_default === true]) id="{{ $isCurrency ? 'currency' : 'country' }}-{{ $code }}">
+<li @class(['ss-onboarding-languages__row', 'ss-onboarding-languages__row--default' => $entry->is_default === true, 'ss-onboarding-languages__row--selected' => $selected]) id="{{ $isCurrency ? 'currency' : 'country' }}-{{ $code }}">
     <span class="ss-onboarding-languages__main">
         @if ($isCurrency)
             <span class="ss-onboarding-dictionary__code">{{ $code }}</span>
@@ -140,7 +141,7 @@
     </dl>
     <span class="ss-onboarding-languages__side">
         @if ($step === \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Taxes)
-            <a class="ss-link" href="{{ route($zone . 'tax-rates.index', ['country' => $code]) }}">{{ text('admiro::dashboard.onboarding_taxes_open') }}</a>
+            <a @class(['ss-button', 'ss-button--sm', 'ss-button--primary' => $selected]) href="{{ route($zone . 'onboarding.show', ['step' => $step->value, 'tax_country' => $code]) }}" @if ($selected) aria-current="true" @endif><x-admiro::icon name="invoice" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_taxes_details') }}</a>
         @elseif ($switchable && $entry->is_default === true)
             <x-admiro::default-badge :label="text('admiro::dashboard.onboarding_dictionary_default')" :title="text('admiro::dashboard.onboarding_dictionary_default_hint')" />
         @elseif ($switchable && $canManage)

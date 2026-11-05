@@ -21,6 +21,7 @@ use Illuminate\Routing\Redirector;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Simplysmart\Admiro\Enums\TaxRateType;
 use Simplysmart\Admiro\Queries\Dictionaries\DefaultEntries;
 use Simplysmart\Admiro\Translation\TranslationImport;
 use Simplysmart\Admiro\Translation\TranslationTemplate;
@@ -91,6 +92,14 @@ final readonly class OnboardingController
      * Wartość FOLDER dla zakładki „Pobierz święta” zadania „Kalendarz i święta” (powrót po pobraniu świąt).
      */
     public const string HOLIDAYS_FOLDER = 'holidays-sync';
+
+    /**
+     * Wartości FOLDER dla zakładek „Stawki VAT” i „Nowa stawka” zadania „Stawki podatkowe” (powrót po zakończeniu
+     * albo dodaniu stawki).
+     */
+    public const string TAX_RATES_FOLDER = 'tax-rates';
+
+    public const string TAX_ADD_FOLDER = 'tax-add';
 
     /**
      * Układy obszaru roboczego „Język interfejsu” (`layout`): lista paneli albo siatka; domyślnie aktywne języki jako
@@ -165,6 +174,16 @@ final readonly class OnboardingController
                 'dictionaryLayout' => $layout,
                 'dictionaryLayoutChosen' => $chosen,
             ];
+
+            if ($current === OnboardingStep::Taxes) {
+                ['country' => $taxCountry, 'rates' => $taxRates] = $dictionarySteps->taxes($request->string('tax_country')->toString());
+                $data += [
+                    'taxCountry' => $taxCountry,
+                    'taxRates' => $taxRates,
+                    'taxTypes' => TaxRateType::cases(),
+                    'taxChosen' => $request->filled('tax_country'),
+                ];
+            }
 
             if ($current === OnboardingStep::Calendar) {
                 ['country' => $calendarCountry, 'year' => $calendarYear, 'holidays' => $calendarHolidays] = $dictionarySteps->calendar($request->string('holidays_country')->toString(), $request->string('holidays_year')->toString());

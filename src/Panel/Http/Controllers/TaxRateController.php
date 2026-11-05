@@ -19,6 +19,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
 use Illuminate\Validation\Rule;
+use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
 use Simplysmart\Admiro\Panel\Enums\Permission;
 use Simplysmart\Admiro\Panel\Http\AdminAudit;
 use Simplysmart\Admiro\Panel\Http\AdminContext;
@@ -106,8 +107,19 @@ final readonly class TaxRateController
         return CarbonImmutable::createFromFormat('Y-m-d', is_string($value) ? $value : '')?->startOfDay() ?? throw new NotFoundHttpException();
     }
 
+    /**
+     * Powrót na stronę stawek kraju albo — z polem `onboarding` = taxes — do zadania „Stawki podatkowe” kreatora z tym
+     * krajem i zakładką z pola `folder` (OnboardingController::TAX_RATES_FOLDER albo TAX_ADD_FOLDER).
+     */
     private function back(Country $country): RedirectResponse
     {
-        return $this->redirect->route($this->context->zone()->routeName('tax-rates.index'), ['country' => $country->alpha_code_2]);
+        if (request()->string('onboarding')->toString() !== OnboardingStep::Taxes->value) {
+            return $this->redirect->route($this->context->zone()->routeName('tax-rates.index'), ['country' => $country->alpha_code_2]);
+        }
+
+        $back = $this->redirect->route($this->context->zone()->routeName('onboarding.show'), ['step' => OnboardingStep::Taxes->value, 'tax_country' => $country->alpha_code_2]);
+        $folder = request()->string('folder')->toString();
+
+        return in_array($folder, [OnboardingController::TAX_RATES_FOLDER, OnboardingController::TAX_ADD_FOLDER], true) ? $back->with(OnboardingController::FOLDER, $folder) : $back;
     }
 }

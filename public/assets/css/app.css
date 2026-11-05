@@ -1949,6 +1949,12 @@ a.ss-folder__tab {
     min-width: 0;
 }
 
+/* Kraj wybrany w pierwszej zakładce zadania „Stawki podatkowe” (jego stawki są w zakładkach obok): ramka akcentu. */
+.ss-onboarding-languages__row.ss-onboarding-languages__row--selected {
+    border-color: var(--ss-color-accent);
+    box-shadow: 0 0 0 1px var(--ss-color-accent);
+}
+
 /* Szersze pole formularza w jednym rzędzie (np. uwagi do stawki VAT) zabiera wolne miejsce. */
 .ss-inline-form__wide {
     flex: 1 1 14rem;

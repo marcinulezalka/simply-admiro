@@ -220,6 +220,8 @@ return [
     'onboarding_taxes_standard' => 'VAT podstawowy',
     'onboarding_taxes_others' => 'Pozostałe stawki',
     'onboarding_taxes_open' => 'Stawki kraju',
+    'onboarding_taxes_rates_tab' => 'Stawki VAT: :country',
+    'onboarding_taxes_details' => 'Szczegóły stawek',
     'onboarding_settings_title' => 'Ustawienia regionalne',
     'onboarding_settings_lead' => 'Wybierz kraj, walutę i język domyślny oraz języki interfejsu.',
     'onboarding_audit_title' => 'Dziennik zdarzeń',
