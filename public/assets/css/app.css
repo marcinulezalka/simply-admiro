@@ -944,15 +944,6 @@ button.ss-badge:focus-visible {
     min-width: 0;
 }
 
-/* Stan zadania pod tytułem (podnagłówek): plakietka stanu z datą zakończenia w środku. */
-.ss-onboarding-wizard__status {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--ss-space-1) var(--ss-space-3);
-    align-items: center;
-    margin: 0;
-}
-
 /* Wyszukiwarka zadania (np. organizacje) w prawym górnym rogu karty; na wąskim ekranie pod tytułem. Obramowanie jak
    globalna wyszukiwarka i przełącznik widoku panelu: pigułka z cienką ramką na szarym tle; po lewej błyskawica
    szybkich akcji, po prawej przycisk Enter. */
@@ -1963,6 +1954,13 @@ a.ss-folder__tab {
 :root[data-theme^="contrast"] .ss-onboarding-languages__row.ss-onboarding-languages__row--selected {
     border-color: var(--ss-color-border-strong);
     background: var(--ss-color-surface-muted);
+}
+
+/* Ikona „Szczegóły stawek” w wierszu kraju zadania „Stawki podatkowe”; u kraju wybranego wypełniona kolorem akcentu. */
+.ss-icon-button.ss-onboarding-dictionary__details--selected {
+    border-color: var(--ss-color-accent);
+    background: var(--ss-color-accent);
+    color: var(--ss-color-on-accent);
 }
 
 /* Szersze pole formularza w jednym rzędzie (np. uwagi do stawki VAT) zabiera wolne miejsce. */
