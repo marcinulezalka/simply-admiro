@@ -1,4 +1,4 @@
-{{-- W lewej kolumnie nawigacja stron konta (x-admiro::account.nav). Profil zalogowanego konta (ProfileController) w dwóch kolumnach treści (.ss-profile-layout; węziej jedna pod drugą). Główna: wizytówka konta (.ss-business-card .ss-profile-card: duży awatar w kolorze konta, podpis strefy krojem mono, imię i nazwisko, e-mail, język interfejsu i bieżąca organizacja z rolami), pod nią teczka „Dane konta” w dwóch stanach (x-admiro::folder-card editable, js/edit-card.js): podgląd danych i ołówek „Edytuj”, a po nim formularz — imię i nazwisko, e-mail tylko do odczytu, język interfejsu (gdy włączonych jest kilka) i kolor awatara — z „Zapisz” i „Anuluj”; po błędzie walidacji karta otwiera się od razu w edycji. W strefie z `teams` teczka „Moje organizacje” z rolami i przełączaniem. Prawa: teczka „Zdarzenia konta” — ostatnie wpisy dziennika konta (AuditLog::forAccount(): logowania, PIN, urządzenia i działania konta) z czytelną nazwą, datą i godziną oraz IP, w stopce ich liczba. $profile: ZoneAccount, $colors: list<AvatarColor>, $locales: list<string> (puste = bez wyboru), $currentLocale: ?string, $organizations: list<array{organization: Organization, roles: list<string>, current: bool}>, $events: Collection<AuditEvent>; $zone daje Core. --}}
+{{-- W lewej kolumnie nawigacja stron konta (x-admiro::account.nav). Profil zalogowanego konta (ProfileController) w dwóch kolumnach treści (.ss-profile-layout; węziej jedna pod drugą). Główna: teczka „Dane konta” w dwóch stanach (x-admiro::folder-card editable, js/edit-card.js): podgląd to wizytówka konta (.ss-business-card .ss-profile-card: duży awatar w kolorze konta, podpis strefy krojem mono, imię i nazwisko, e-mail, język interfejsu, bieżąca organizacja z rolami i kolor awatara) z ołówkiem „Edytuj” w rogu (edit-button false — bez drugiego ołówka karty), a po nim formularz — imię i nazwisko, e-mail tylko do odczytu, język interfejsu (gdy włączonych jest kilka) i kolor awatara — z „Zapisz” i „Anuluj”; po błędzie walidacji karta otwiera się od razu w edycji. W strefie z `teams` teczka „Moje organizacje” z rolami i przełączaniem. Prawa: teczka „Zdarzenia konta” — ostatnie wpisy dziennika konta (AuditLog::forAccount(): logowania, PIN, urządzenia i działania konta) z czytelną nazwą, datą i godziną oraz IP, w stopce ich liczba. $profile: ZoneAccount, $colors: list<AvatarColor>, $locales: list<string> (puste = bez wyboru), $currentLocale: ?string, $organizations: list<array{organization: Organization, roles: list<string>, current: bool}>, $events: Collection<AuditEvent>; $zone daje Core. --}}
 @php
     $controller = \Simplysmart\Admiro\Http\Controllers\Account\ProfileController::class;
     $editing = $errors->hasAny([$controller::NAME_FIELD, $controller::LOCALE_FIELD, $controller::COLOR_FIELD]);
@@ -9,35 +9,26 @@
     <x-admiro::account.nav :zone="$zone">
         <div class="ss-profile-layout">
             <div class="ss-profile-layout__main">
-                <section class="ss-business-card ss-profile-card" aria-label="{{ text('account.profile_card') }}">
-                    <x-admiro::avatar :name="$profile->displayName()" :color="$profile->avatarColor()" size="lg" class="ss-profile-card__avatar" />
-                    <span class="ss-profile-card__identity">
-                        <span class="ss-profile-card__kicker">{{ text('account.profile_zone') }} · {{ $zone->name }}</span>
-                        <span class="ss-profile-card__name">{{ $profile->displayName() }}</span>
-                        <span class="ss-profile-card__line ss-number">{{ $profile->emailAddress() }}</span>
-                        @if ($locales !== [])
-                            <span class="ss-profile-card__line ss-muted">{{ text('account.language') }}: {{ $languageName }}</span>
-                        @endif
-                        @if ($currentMembership !== null)
-                            <span class="ss-profile-card__line ss-muted">{{ $currentMembership['organization']->name }}@if ($currentMembership['roles'] !== []) · {{ implode(' · ', $currentMembership['roles']) }}@endif</span>
-                        @endif
-                    </span>
-                </section>
-
                 <form method="POST" action="{{ route($zone->routeName(\Simplysmart\Admiro\Http\AccountRoutes::PROFILE_UPDATE)) }}">
                     @csrf
                     @method('PUT')
-                    <x-admiro::folder-card id="profile-details" icon="user" :title="text('account.profile_details')" editable :editing="$editing">
-                        <div class="ss-folder-card__preview ss-preview">
-                            <p class="ss-preview__title">{{ $profile->displayName() }}</p>
-                            <ul class="ss-preview__facts">
-                                <li><span class="ss-preview__fact-label">{{ text('account.email') }}</span> <span class="ss-number">{{ $profile->emailAddress() }}</span></li>
+                    <x-admiro::folder-card id="profile-details" icon="user" :title="text('account.profile_details')" editable :editing="$editing" :edit-button="false">
+                        <section class="ss-folder-card__preview ss-business-card ss-profile-card" aria-label="{{ text('account.profile_card') }}">
+                            <x-admiro::avatar :name="$profile->displayName()" :color="$profile->avatarColor()" size="lg" class="ss-profile-card__avatar" />
+                            <span class="ss-profile-card__identity">
+                                <span class="ss-profile-card__kicker">{{ text('account.profile_zone') }} · {{ $zone->name }}</span>
+                                <span class="ss-profile-card__name">{{ $profile->displayName() }}</span>
+                                <span class="ss-profile-card__line ss-number">{{ $profile->emailAddress() }}</span>
                                 @if ($locales !== [])
-                                    <li><span class="ss-preview__fact-label">{{ text('account.language') }}</span> {{ $languageName }}</li>
+                                    <span class="ss-profile-card__line ss-muted">{{ text('account.language') }}: {{ $languageName }}</span>
                                 @endif
-                                <li class="ss-profile__color"><span class="ss-preview__fact-label">{{ text('account.profile_avatar') }}</span> <x-admiro::avatar :name="$profile->displayName()" :color="$profile->avatarColor()" size="sm" /> {{ $profile->avatarColor()->label() }}</li>
-                            </ul>
-                        </div>
+                                @if ($currentMembership !== null)
+                                    <span class="ss-profile-card__line ss-muted">{{ $currentMembership['organization']->name }}@if ($currentMembership['roles'] !== []) · {{ implode(' · ', $currentMembership['roles']) }}@endif</span>
+                                @endif
+                                <span class="ss-profile-card__line ss-profile__color"><x-admiro::avatar :name="$profile->displayName()" :color="$profile->avatarColor()" size="sm" />{{ text('account.profile_avatar') }}: {{ $profile->avatarColor()->label() }}</span>
+                            </span>
+                            <button class="ss-icon-button ss-profile-card__edit" type="button" hidden title="{{ text_action('edit') }}" data-ss-edit-start><x-admiro::icon name="pencil" class="ss-icon-button__icon" /><span class="ss-sr-only">{{ text_action('edit') }}</span></button>
+                        </section>
                         <fieldset class="ss-form ss-fieldset ss-folder-card__form" data-ss-edit-fields>
                             <x-admiro::input id="profile-name" :name="$controller::NAME_FIELD" :label="text('account.name')" icon="user" :value="old($controller::NAME_FIELD, $profile->displayName())" autocomplete="name" :placeholder="text('placeholders.full_name')" :error="$errors->first($controller::NAME_FIELD)" required />
                             <x-admiro::input id="profile-email" :label="text('account.email')" icon="mail" type="email" :value="$profile->emailAddress()" :hint="text('account.email_hint')" readonly />

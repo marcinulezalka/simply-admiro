@@ -52,6 +52,7 @@ return [
     'send_code' => 'Wyślij kod',
     'code_sent' => 'Wysłaliśmy kod na adres konta.',
     'recovery' => [
+        'none' => 'Brak adresu awaryjnego',
         'title' => 'Zapasowy adres e-mail',
         'intro' => 'Gdy zapomnisz PIN, kod z tego adresu pozwoli Ci go usunąć bez administratora. Do logowania nadal potrzebny jest adres konta.',
         'current' => 'Potwierdzony zapasowy adres',
@@ -83,6 +84,8 @@ return [
     'avatar_color' => 'Kolor awatara',
     'profile_saved' => 'Profil zapisany.',
     'profile_details' => 'Dane konta',
+    'appearance_instant' => 'Zmiany działają od razu',
+    'pin_length' => 'PIN: :min–:max cyfr',
     'profile_card' => 'Wizytówka konta',
     'events_title' => 'Zdarzenia konta',
     'events_empty' => 'Brak zdarzeń tego konta.',

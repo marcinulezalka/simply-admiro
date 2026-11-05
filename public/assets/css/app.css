@@ -2276,11 +2276,33 @@ a.ss-folder__tab {
 }
 
 .ss-business-card.ss-profile-card {
+    position: relative;
     display: flex;
     flex-direction: row;
     min-height: 0;
     gap: var(--ss-space-5, 1.25rem);
     align-items: center;
+}
+
+/* Arkusz formularza w teczce stron konta (np. bezpieczeństwo: PIN, adres awaryjny, sesje): białą kartą o czytelnej
+   szerokości zamiast na kropkach arkusza. */
+.ss-security__sheet {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ss-space-4);
+    max-width: 40rem;
+    margin: 0;
+    padding: var(--ss-space-4);
+    border: 1px solid var(--ss-color-border);
+    border-radius: var(--ss-radius-control);
+    background: var(--ss-color-surface);
+}
+
+/* Ołówek „Edytuj” w prawym górnym rogu wizytówki (podgląd karty „Dane konta”). */
+.ss-profile-card__edit {
+    position: absolute;
+    top: var(--ss-space-3);
+    right: var(--ss-space-3);
 }
 
 .ss-profile-card__identity {

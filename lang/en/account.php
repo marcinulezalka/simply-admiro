@@ -51,6 +51,7 @@ return [
     'pin_intro' => 'Send a code to your e-mail address, then enter your current PIN, the code and a new PIN (:min to :max digits).',
     'send_code' => 'Send code',
     'recovery' => [
+        'none' => 'No recovery e-mail',
         'title' => 'Recovery e-mail',
         'intro' => 'If you forget your PIN, a code sent to this address lets you remove it without an administrator. Signing in still needs your account address.',
         'current' => 'Confirmed recovery address',
@@ -83,6 +84,8 @@ return [
     'avatar_color' => 'Avatar color',
     'profile_saved' => 'Profile saved.',
     'profile_details' => 'Account details',
+    'appearance_instant' => 'Changes apply at once',
+    'pin_length' => 'PIN: :min–:max digits',
     'profile_card' => 'Account card',
     'events_title' => 'Account events',
     'events_empty' => 'No events for this account.',
