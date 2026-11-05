@@ -2228,6 +2228,25 @@ a.ss-folder__tab {
     background-image: none;
 }
 
+/* Formularz obejmujący kilka teczek (np. profil konta: dane i wygląd zapisywane razem) nie jest osobnym pudełkiem:
+   teczki w nim układają się jak bezpośrednie dzieci .ss-folders, a pierwsza zakładka styka się z wybraną teczką. */
+.ss-folders__form {
+    display: contents;
+}
+
+.ss-folders__tabs:not([hidden]) ~ .ss-folders__form > .ss-folder > .ss-folder__back {
+    border-top-left-radius: 0;
+}
+
+/* Arkusz formularza w teczce (np. profil konta): pola na białej karcie o czytelnej szerokości zamiast na kropkach. */
+.ss-profile__sheet {
+    max-width: 40rem;
+    padding: var(--ss-space-4);
+    border: 1px solid var(--ss-color-border);
+    border-radius: var(--ss-radius-control);
+    background: var(--ss-color-surface);
+}
+
 /* Jedyna zakładka teczki jako nagłówek (np. zadania słownikowe kreatora): bez kursora przycisku. */
 h3.ss-folder__tab {
     cursor: default;
