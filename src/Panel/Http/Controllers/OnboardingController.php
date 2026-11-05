@@ -37,11 +37,13 @@ use Simplysmart\Admiro\Models\Organization;
 use Simplysmart\Admiro\Organizations\OrganizationBadges;
 use Simplysmart\Admiro\Organizations\OrganizationTree;
 use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
+use Simplysmart\Admiro\Panel\Enums\RatePeriod;
 use Simplysmart\Admiro\Panel\Enums\Permission;
 use Simplysmart\Admiro\Panel\Http\AdminAudit;
 use Simplysmart\Admiro\Panel\Http\AdminContext;
 use Simplysmart\Admiro\Panel\Http\AdmiroNavigation;
 use Simplysmart\Admiro\Panel\Onboarding\DictionarySteps;
+use Simplysmart\Admiro\Panel\Onboarding\RateChart;
 use Simplysmart\Admiro\Panel\Onboarding\InstallationGuide;
 use Simplysmart\Admiro\Panel\Onboarding\OnboardingProgress;
 use Simplysmart\Admiro\Panel\Onboarding\RegionalSettingsSummary;
@@ -102,7 +104,7 @@ final readonly class OnboardingController
         return view('admiro::panel.onboarding.index', ['onboarding' => $this->progress->checklist($this->steps())]);
     }
 
-    public function show(Request $request, string $step, DictionaryList $dictionaries, DictionarySearch $search, InstallationGuide $guide, OrganizationList $organizations, OrganizationAssignments $assignments, OrganizationBadges $badges, AdmiroNavigation $navigation, RegionalSettingsSummary $regional, LocaleRouting $routing, ZoneAccounts $accounts, ZoneRoleNames $roleNames, DictionarySteps $dictionarySteps, TranslationTemplate $template, DefaultEntries $defaults): View
+    public function show(Request $request, string $step, DictionaryList $dictionaries, DictionarySearch $search, InstallationGuide $guide, OrganizationList $organizations, OrganizationAssignments $assignments, OrganizationBadges $badges, AdmiroNavigation $navigation, RegionalSettingsSummary $regional, LocaleRouting $routing, ZoneAccounts $accounts, ZoneRoleNames $roleNames, DictionarySteps $dictionarySteps, TranslationTemplate $template, DefaultEntries $defaults, RateChart $rateChart): View
     {
         $steps = $this->steps();
         $current = $this->step($step, $steps);
@@ -158,6 +160,13 @@ final readonly class OnboardingController
                 'dictionaryLayout' => $layout,
                 'dictionaryLayoutChosen' => $chosen,
             ];
+
+            if ($current === OnboardingStep::Currencies) {
+                $data += [
+                    'rateChart' => $rateChart->build(RatePeriod::fromQuery($request->string('period')->toString())),
+                    'ratePeriodChosen' => $request->filled('period'),
+                ];
+            }
         }
 
         if ($current === OnboardingStep::Administrators) {

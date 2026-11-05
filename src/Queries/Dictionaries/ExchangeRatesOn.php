@@ -15,13 +15,15 @@ namespace Simplysmart\Admiro\Queries\Dictionaries;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Collection;
 use Simplysmart\Admiro\Models\Dictionaries\Currency;
 use Simplysmart\Admiro\Models\Dictionaries\ExchangeRate;
 
 /**
  * Odczyt kursów walut w złotych: kurs z dnia, kurs z ostatniego dnia publikacji przed datą (reguła przeliczeń
  * faktur: ostatni dzień roboczy przed dniem obowiązku podatkowego), przeliczenie kwoty między walutami przez PLN
- * (bcmath, bez błędów zaokrągleń) i lista kursów do panelu (najnowsze najpierw).
+ * (bcmath, bez błędów zaokrągleń), lista kursów do panelu (najnowsze najpierw) oraz kursy walut z okresu i dni publikacji
+ * do wykresu kursów.
  */
 final class ExchangeRatesOn
 {
@@ -99,6 +101,45 @@ final class ExchangeRatesOn
         $query->orderBy('currency_id');
 
         return $query->paginate($perPage)->withQueryString();
+    }
+
+    /**
+     * Kursy podanych walut z dni od `$from` do `$to` włącznie, od najstarszego (w dniu — po walucie), z walutą.
+     *
+     * @param list<int> $currencyIds
+     *
+     * @return Collection<int, ExchangeRate>
+     */
+    public function between(array $currencyIds, CarbonImmutable $from, CarbonImmutable $to): Collection
+    {
+        $query = ExchangeRate::query();
+        $query->with('currency');
+        $query->whereIn('currency_id', $currencyIds);
+        $query->whereDate('rate_date', '>=', $from);
+        $query->whereDate('rate_date', '<=', $to);
+        $query->orderBy('rate_date');
+        $query->orderBy('currency_id');
+
+        return $query->get();
+    }
+
+    /**
+     * Ostatni dzień publikacji kursu którejś z podanych walut przed `$before` (bez niego: najnowszy w ogóle); null — brak kursów.
+     *
+     * @param list<int> $currencyIds
+     */
+    public function lastDate(array $currencyIds, ?CarbonImmutable $before = null): ?CarbonImmutable
+    {
+        $query = ExchangeRate::query();
+        $query->whereIn('currency_id', $currencyIds);
+
+        if ($before !== null) {
+            $query->whereDate('rate_date', '<', $before);
+        }
+
+        $date = $query->max('rate_date');
+
+        return is_string($date) && $date !== '' ? CarbonImmutable::parse($date)->startOfDay() : null;
     }
 
     /**

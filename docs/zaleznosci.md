@@ -47,7 +47,7 @@ repozytorium, więc nie trzeba dołączać ich treści.
 | ikona przełącznika kontekstu `context` (rysunek SVG) | [Streamline](https://www.streamlinehq.com) Plump free icons `streamline-plump:change-background-transparent` (Iconify, `api.iconify.design`) | Streamline | CC BY 4.0 | `public/assets/img/icons/context.svg`, atrybucja w `public/assets/img/icons/LICENSE-streamline.txt` |
 
 Ikony mają wspólny nagłówek Core (`aria-hidden`, kreska 1,75, zaokrąglone końce i łączenia — także ikona z Hugeicons; ikony ze Streamline zachowują własny rysunek 48 × 48 z kreską 3 albo wypełnieniem, a `lock-screen` z Qlementine — rysunek 16 × 16 z wypełnieniem), a nazwa pliku Core
-(np. `home`, `refresh`, `settings`) wskazuje odpowiednik z Lucide (`house`, `refresh-cw`, `sliders-horizontal`), więc widoki się nie zmieniają; `user-filled` to rysunek Lucide `user` z wypełnieniem.
+(np. `home`, `refresh`, `settings`) wskazuje odpowiednik z Lucide (`house`, `refresh-cw`, `sliders-horizontal`), więc widoki się nie zmieniają; `user-filled` to rysunek Lucide `user` z wypełnieniem; `trending-up`, `trending-down`, `minus` i `chart-line` to rysunki Lucide o tych nazwach.
 
 Każdy fragment cudzego kodu wklejony do projektu trzeba tu wpisać: źródło, autor,
 licencja i ścieżka w projekcie. Plik musi też zachować oryginalną informację o prawach

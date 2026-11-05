@@ -1910,6 +1910,216 @@ a.ss-folder__tab {
     min-width: 0;
 }
 
+/* Pola dat i przycisk formularza w jednym rzędzie mają tę samą wysokość (przycisk), więc stoją równo na dole. */
+.ss-exchange-rates__sync .ss-input {
+    min-height: 2.5rem;
+    padding-block: 0;
+}
+
+.ss-exchange-rates__sync > .ss-button {
+    min-height: 2.5rem;
+}
+
+/*
+ * Paleta kategoryczna wykresów (--ss-chart-1 … 8): stała kolejność barw (niebieski, pomarańczowy, morski, żółty,
+ * magenta, zielony, fiolet, czerwony), osobne stopnie dla ciemnego motywu; sprawdzona walidatorem palety (rozróżnialność
+ * przy zaburzeniach widzenia barw i bez nich, na białym i ciemnym tle). Jasne morski, żółty i magenta mają kontrast
+ * poniżej 3:1 z białym tłem, więc wykres zawsze ma legendę z kodem i tabelę danych. Kolor serii wybiera atrybut
+ * data-ss-slot (1–8) na elemencie serii albo próbce legendy.
+ */
+:root {
+    --ss-chart-1: light-dark(#2a78d6, #3987e5);
+    --ss-chart-2: light-dark(#eb6834, #d95926);
+    --ss-chart-3: light-dark(#1baf7a, #199e70);
+    --ss-chart-4: light-dark(#eda100, #c98500);
+    --ss-chart-5: light-dark(#e87ba4, #d55181);
+    --ss-chart-6: light-dark(#008300, #008300);
+    --ss-chart-7: light-dark(#6250d6, #9085e9);
+    --ss-chart-8: light-dark(#e34948, #e66767);
+}
+
+[data-ss-slot="1"] { --ss-series: var(--ss-chart-1); }
+[data-ss-slot="2"] { --ss-series: var(--ss-chart-2); }
+[data-ss-slot="3"] { --ss-series: var(--ss-chart-3); }
+[data-ss-slot="4"] { --ss-series: var(--ss-chart-4); }
+[data-ss-slot="5"] { --ss-series: var(--ss-chart-5); }
+[data-ss-slot="6"] { --ss-series: var(--ss-chart-6); }
+[data-ss-slot="7"] { --ss-series: var(--ss-chart-7); }
+[data-ss-slot="8"] { --ss-series: var(--ss-chart-8); }
+
+/*
+ * .ss-rate-chart — wykres kursów walut (panel/onboarding/rate-chart): nad nim filtr okresu (pigułka z suwakiem) i zakres
+ * dat, legenda w rzędzie (próbka koloru, kod, nazwa, kurs, zmiana — tekst w kolorach tekstu), SVG na białym tle
+ * z wyciszoną siatką i podpisami osi, mocniejszą linią zera, liniami 2 px z zaokrąglonymi końcami i łączeniami, punktem
+ * końca z obwódką tła; punkt pod kursorem powiększa się (pole najechania większe niż punkt), podpowiedź z <title>.
+ */
+.ss-rate-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ss-space-3);
+}
+
+.ss-rate-chart[aria-busy="true"] {
+    opacity: 0.6;
+    transition: opacity 0.15s ease;
+}
+
+.ss-rate-chart__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ss-space-2) var(--ss-space-4);
+    align-items: center;
+}
+
+/* Filtr okresu: ta sama pigułka z suwakiem co Aktywne / Niedostępne, na cztery okresy. */
+.ss-tabs.ss-onboarding-languages__views.ss-rate-chart__periods {
+    --ss-tab-count: 4;
+    min-width: 22rem;
+}
+
+.ss-tabs.ss-rate-chart__periods:has(> :nth-child(2)[aria-current="true"]) {
+    --ss-tab-index: 1;
+}
+
+.ss-tabs.ss-rate-chart__periods:has(> :nth-child(3)[aria-current="true"]) {
+    --ss-tab-index: 2;
+}
+
+.ss-tabs.ss-rate-chart__periods:has(> :nth-child(4)[aria-current="true"]) {
+    --ss-tab-index: 3;
+}
+
+.ss-rate-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ss-space-2) var(--ss-space-5, 1.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+}
+
+.ss-rate-chart__legend-item {
+    display: inline-flex;
+    gap: var(--ss-space-2);
+    align-items: baseline;
+}
+
+.ss-rate-chart__swatch {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 3px;
+    background: var(--ss-series);
+    align-self: center;
+}
+
+.ss-rate-chart__legend-code {
+    font-weight: 600;
+}
+
+.ss-rate-chart__figure {
+    margin: 0;
+    padding: var(--ss-space-3);
+    border: 1px solid var(--ss-color-border);
+    border-radius: var(--ss-radius-control);
+    background: var(--ss-color-surface);
+}
+
+.ss-rate-chart__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: var(--ss-font-sans);
+}
+
+.ss-rate-chart__grid line {
+    stroke: var(--ss-color-border);
+    stroke-width: 1;
+}
+
+.ss-rate-chart__axis {
+    fill: var(--ss-color-muted);
+    font-family: var(--ss-font-mono);
+    font-size: 11px;
+}
+
+.ss-rate-chart__zero {
+    stroke: var(--ss-color-border-strong);
+    stroke-width: 1;
+}
+
+.ss-rate-chart__line {
+    fill: none;
+    stroke: var(--ss-series);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ss-rate-chart__end {
+    fill: var(--ss-series);
+    stroke: var(--ss-color-surface);
+    stroke-width: 2;
+}
+
+.ss-rate-chart__label {
+    fill: var(--ss-color-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ss-rate-chart__hit {
+    fill: transparent;
+    stroke: none;
+    cursor: crosshair;
+}
+
+.ss-rate-chart__hit:hover {
+    fill: var(--ss-series);
+    stroke: var(--ss-color-surface);
+    stroke-width: 2;
+    r: 5px;
+}
+
+.ss-rate-chart__figure figcaption {
+    margin-top: var(--ss-space-2);
+}
+
+.ss-rate-chart__data > summary {
+    cursor: pointer;
+}
+
+.ss-rate-chart__data[open] > summary {
+    margin-bottom: var(--ss-space-2);
+}
+
+/* Trend kursu waluty w wierszu zadania „Waluty”: strzałka w górę zielona, w dół czerwona, bez zmian — wyciszona kreska;
+   kierunek ma też tekst dla czytników ekranu, a liczba stoi w kolorze tekstu. */
+.ss-trend {
+    display: inline-flex;
+    gap: var(--ss-space-1);
+    align-items: center;
+}
+
+.ss-trend__icon {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.ss-trend--up .ss-trend__icon {
+    color: var(--ss-color-success);
+}
+
+.ss-trend--down .ss-trend__icon {
+    color: var(--ss-color-danger);
+}
+
+.ss-trend--flat .ss-trend__icon {
+    color: var(--ss-color-muted);
+}
+
 /* Jedyna zakładka teczki jako nagłówek (np. zadania słownikowe kreatora): bez kursora przycisku. */
 h3.ss-folder__tab {
     cursor: default;

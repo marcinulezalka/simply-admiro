@@ -1,4 +1,4 @@
-{{-- Wiersz wpisu w zadaniach słownikowych kreatora onboardingu (panel/onboarding/show, Panel\Onboarding\DictionarySteps), na wzór wiersza języka: flaga albo kod, nazwa, kody, siatka faktów zależnie od zadania i po prawej akcje. Kraje — kontynent, region UN M49 z ludnością, UE (zielony haczyk albo czerwony krzyżyk, z adnotacją Schengen), dni wolne w roku, czas lokalny teraz (jedna strefa — godzina i przesunięcie UTC, kilka — zakres godzin i liczba stref); przełącznik z gałką ON / OFF (dictionaries.toggle, od razu; wpis domyślny ma w tym miejscu wypełnioną ikonę x-admiro::default-badge). Waluty — kurs NBP względem waluty bazowej (np. 1 EUR = 4,2731 PLN; bez kursu „Brak kursu”), data i numer tabeli, kolumna synchronizacji NBP (pobranie kursów z ostatnich 7 dni, wraca do kreatora); przełącznik jak w krajach. Kalendarz — dni wolne w roku i najbliższy dzień wolny; „Pobierz święta” (holidays.sync dla kraju i roku, wraca do kreatora) i odnośnik do kalendarza. Stawki podatkowe — stawki w mocy dziś (podstawowa pierwsza, brak — przerywana ramka) i odnośnik do stawek kraju. Z widoku nadrzędnego: $entry: Country|Currency, $facts: array<string, array>, $current: OnboardingStep, $year: int, $baseCurrency: ?Currency, $canManage: bool, $prefix: string, $zone. --}}
+{{-- Wiersz wpisu w zadaniach słownikowych kreatora onboardingu (panel/onboarding/show, Panel\Onboarding\DictionarySteps), na wzór wiersza języka: flaga albo kod, nazwa, kody, siatka faktów zależnie od zadania i po prawej akcje. Kraje — kontynent, region UN M49 z ludnością, UE (zielony haczyk albo czerwony krzyżyk, z adnotacją Schengen), dni wolne w roku, czas lokalny teraz (jedna strefa — godzina i przesunięcie UTC, kilka — zakres godzin i liczba stref); przełącznik z gałką ON / OFF (dictionaries.toggle, od razu; wpis domyślny ma w tym miejscu wypełnioną ikonę x-admiro::default-badge). Waluty — kurs NBP względem waluty bazowej (np. 1 EUR = 4,2731 PLN; bez kursu „Brak kursu”), data i numer tabeli, trend do poprzedniej publikacji (strzałka w górę zielona, w dół czerwona, bez zmian — kreska; zmiana w procentach); przełącznik jak w krajach. Kalendarz — dni wolne w roku i najbliższy dzień wolny; „Pobierz święta” (holidays.sync dla kraju i roku, wraca do kreatora) i odnośnik do kalendarza. Stawki podatkowe — stawki w mocy dziś (podstawowa pierwsza, brak — przerywana ramka) i odnośnik do stawek kraju. Z widoku nadrzędnego: $entry: Country|Currency, $facts: array<string, array>, $current: OnboardingStep, $year: int, $baseCurrency: ?Currency, $canManage: bool, $prefix: string, $zone. --}}
 @php
     $isCurrency = $entry instanceof \Simplysmart\Admiro\Models\Dictionaries\Currency;
     $code = $isCurrency ? $entry->alpha_code_3 : $entry->alpha_code_2;
@@ -48,21 +48,20 @@
                     @endif
                 </dd>
             </div>
+            @php($previous = $fact['previous'] ?? null)
+            @php($trend = $rate !== null && $previous !== null && (float) $previous->rate > 0 ? ((float) $rate->rate / (float) $previous->rate - 1) * 100 : null)
             <div class="ss-onboarding-languages__regional-item">
-                <dt>{{ text('admiro::dashboard.onboarding_currency_sync_column') }}</dt>
+                <dt>{{ text('admiro::dashboard.onboarding_currency_trend') }}</dt>
                 <dd>
-                    @if ($entry->is_default === true)
+                    @if ($entry->is_default === true || $trend === null)
                         —
-                    @elseif ($canManage)
-                        <form method="POST" action="{{ route($zone . 'exchange-rates.sync') }}">
-                            @csrf
-                            <input type="hidden" name="sync_from" value="{{ now()->subDays(7)->toDateString() }}">
-                            <input type="hidden" name="sync_to" value="{{ now()->toDateString() }}">
-                            <input type="hidden" name="onboarding" value="{{ $step->value }}">
-                            <button class="ss-button ss-button--sm" type="submit" title="{{ text('admiro::dashboard.onboarding_currency_sync_hint') }}"><x-admiro::icon name="refresh" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_currency_sync_short') }}</button>
-                        </form>
                     @else
-                        {{ text('admiro::dashboard.onboarding_currency_sync_source') }}
+                        @php($direction = round($trend, 2) > 0 ? 'up' : (round($trend, 2) < 0 ? 'down' : 'flat'))
+                        <span class="ss-trend ss-trend--{{ $direction }}" title="{{ text('admiro::dashboard.onboarding_currency_trend_hint', ['date' => local_date($previous->rate_date)]) }}">
+                            <x-admiro::icon :name="['up' => 'trending-up', 'down' => 'trending-down', 'flat' => 'minus'][$direction]" class="ss-trend__icon" />
+                            <span class="ss-sr-only">{{ text('admiro::dashboard.onboarding_currency_trend_' . $direction) }}</span>
+                            <span class="ss-number">{{ ($trend > 0 ? '+' : '') . local_number(round($trend, 2), 2) }}%</span>
+                        </span>
                     @endif
                 </dd>
             </div>

@@ -111,11 +111,15 @@ final readonly class DictionarySteps
     }
 
     /**
-     * @return array{rate: ExchangeRate|null}
+     * Ostatni kurs waluty i kurs z poprzedniej publikacji (do trendu w wierszu: w górę, w dół, bez zmian).
+     *
+     * @return array{rate: ExchangeRate|null, previous: ExchangeRate|null}
      */
     private function currencyFacts(Currency $currency): array
     {
-        return ['rate' => $this->rates->lastBefore($currency, CarbonImmutable::tomorrow())];
+        $rate = $this->rates->lastBefore($currency, CarbonImmutable::tomorrow());
+
+        return ['rate' => $rate, 'previous' => $rate === null ? null : $this->rates->lastBefore($currency, $rate->rate_date)];
     }
 
     /**
