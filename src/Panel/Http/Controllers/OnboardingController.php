@@ -81,6 +81,11 @@ final readonly class OnboardingController
     public const string TRANSLATIONS_FOLDER = 'translations';
 
     /**
+     * Wartość FOLDER dla zakładki „Kursy walut i synchronizacja” zadania „Waluty” (powrót po pobraniu kursów z NBP).
+     */
+    public const string RATES_FOLDER = 'rates';
+
+    /**
      * Układy obszaru roboczego „Język interfejsu” (`layout`): lista paneli albo siatka; domyślnie aktywne języki jako
      * lista, niedostępne jako siatka.
      */

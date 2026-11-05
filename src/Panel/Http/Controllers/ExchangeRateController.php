@@ -141,8 +141,12 @@ final readonly class ExchangeRateController
     {
         $step = OnboardingStep::tryFrom(request()->string('onboarding')->toString());
 
-        return $step === OnboardingStep::Currencies
-            ? $this->redirect->route($this->context->zone()->routeName('onboarding.show'), ['step' => $step->value])
-            : $this->redirect->route($this->context->zone()->routeName('exchange-rates.index'));
+        if ($step !== OnboardingStep::Currencies) {
+            return $this->redirect->route($this->context->zone()->routeName('exchange-rates.index'));
+        }
+
+        $back = $this->redirect->route($this->context->zone()->routeName('onboarding.show'), ['step' => $step->value]);
+
+        return request()->string('folder')->toString() === OnboardingController::RATES_FOLDER ? $back->with(OnboardingController::FOLDER, OnboardingController::RATES_FOLDER) : $back;
     }
 }
