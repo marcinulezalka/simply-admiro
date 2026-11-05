@@ -83,6 +83,12 @@ return [
     'avatar_color' => 'Kolor awatara',
     'profile_saved' => 'Profil zapisany.',
     'profile_details' => 'Dane konta',
+    'nav_lead' => [
+        'profile' => 'Imię i nazwisko, język i kolor awatara',
+        'security' => 'PIN, adres awaryjny i zaufane urządzenia',
+        'appearance' => 'Motyw, kolorystyka, rozmiar tekstu i szerokość',
+        'sign_out' => 'Zakończ sesję w tej strefie',
+    ],
     'profile_appearance' => 'Wygląd',
     'profile_appearance_hint' => 'Kolor awatara widzą inni w listach, menu konta i powiadomieniach.',
     'profile_zone' => 'Strefa',

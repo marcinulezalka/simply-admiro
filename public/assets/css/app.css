@@ -851,7 +851,8 @@ button.ss-badge:focus-visible {
     box-shadow: none;
 }
 
-.ss-onboarding-wizard__step-link[aria-current="step"] {
+.ss-onboarding-wizard__step-link[aria-current="step"],
+.ss-onboarding-wizard__step-link[aria-current="page"] {
     border-color: var(--ss-color-accent);
     box-shadow: 0 0 0 1px var(--ss-color-accent), var(--ss-shadow-soft);
 }
@@ -2226,6 +2227,28 @@ a.ss-folder__tab {
 
 .ss-folder--wiki .ss-folder__body {
     background-image: none;
+}
+
+/* Nawigacja stron konta (x-admiro::account.nav) na kartach listy zadań kreatora: ikona w kafelku na początku karty
+   (bez numeru), karta wylogowania jako przycisk o wyglądzie odnośnika na całą szerokość. */
+.ss-account-nav .ss-onboarding-wizard__step-link {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+}
+
+.ss-account-nav .ss-onboarding-wizard__step::after {
+    display: none;
+}
+
+.ss-account-nav__sign-out {
+    width: 100%;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.ss-account-pages__content {
+    min-width: 0;
 }
 
 /* Formularz obejmujący kilka teczek (np. profil konta: dane i wygląd zapisywane razem) nie jest osobnym pudełkiem:

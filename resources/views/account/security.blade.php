@@ -1,4 +1,4 @@
-{{-- Bezpieczeństwo zalogowanego konta (SecurityController): zasady logowania strefy (zakres PIN-u, kod z e-maila przy każdym logowaniu albo tylko na nowym urządzeniu — strefa z zaufanymi urządzeniami), zmiana PIN-u (#pin: kod z e-maila, obecny i nowy PIN w zakresie strefy; pola PIN-u z klawiaturą ekranową x-admiro::pin-field), karty blokowania dostępu (.ss-security-lock: zaufane urządzenia i „Wyloguj wszędzie” — #lock podświetla obie), zapasowy adres e-mail do resetu PIN-u (#recovery: kod na nowy adres, potwierdzenie, usunięcie; $recoveryEmail, $pendingRecoveryEmail: ?string), zaufane urządzenia (#devices, gdy strefa je ma) z odwołaniem, wylogowanie ze wszystkich urządzeń i ostatnie zdarzenia konta (Queries\Audit\AccountHistory, bez adresów IP). $currentPinLength, $pinLength: Auth\PinLength; $codeLength: int; $devices: ?list<Auth\Devices\TrustedDeviceRecord> (null = strefa bez zaufanych urządzeń); $currentSelector: ?string; $history: Collection<int, Models\AuditEvent>; $zone daje Core. --}}
+{{-- W lewej kolumnie nawigacja stron konta (x-admiro::account.nav). Bezpieczeństwo zalogowanego konta (SecurityController): zasady logowania strefy (zakres PIN-u, kod z e-maila przy każdym logowaniu albo tylko na nowym urządzeniu — strefa z zaufanymi urządzeniami), zmiana PIN-u (#pin: kod z e-maila, obecny i nowy PIN w zakresie strefy; pola PIN-u z klawiaturą ekranową x-admiro::pin-field), karty blokowania dostępu (.ss-security-lock: zaufane urządzenia i „Wyloguj wszędzie” — #lock podświetla obie), zapasowy adres e-mail do resetu PIN-u (#recovery: kod na nowy adres, potwierdzenie, usunięcie; $recoveryEmail, $pendingRecoveryEmail: ?string), zaufane urządzenia (#devices, gdy strefa je ma) z odwołaniem, wylogowanie ze wszystkich urządzeń i ostatnie zdarzenia konta (Queries\Audit\AccountHistory, bez adresów IP). $currentPinLength, $pinLength: Auth\PinLength; $codeLength: int; $devices: ?list<Auth\Devices\TrustedDeviceRecord> (null = strefa bez zaufanych urządzeń); $currentSelector: ?string; $history: Collection<int, Models\AuditEvent>; $zone daje Core. --}}
 @php
     $routes = \Simplysmart\Admiro\Http\AccountRoutes::class;
     $codeField = static fn (string $id, string $name, string $label, string $type, string $autocomplete, int $min, int $max, bool $keypad = true) => compact('id', 'name', 'label', 'type', 'autocomplete', 'min', 'max', 'keypad');
@@ -10,6 +10,7 @@
     ];
 @endphp
 <x-admiro::zone.layout :title="text('account.security_title')">
+    <x-admiro::account.nav :zone="$zone">
     <div class="ss-form-layout">
         <section class="ss-card" id="{{ $routes::SECTION_PIN }}" aria-labelledby="security-pin-title">
             <h2 class="ss-card__title" id="security-pin-title">{{ text('account.pin_title') }}</h2>
@@ -141,4 +142,5 @@
             </div>
         @endif
     </section>
+    </x-admiro::account.nav>
 </x-admiro::zone.layout>

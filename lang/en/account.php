@@ -83,6 +83,12 @@ return [
     'avatar_color' => 'Avatar color',
     'profile_saved' => 'Profile saved.',
     'profile_details' => 'Account details',
+    'nav_lead' => [
+        'profile' => 'Name, language and avatar colour',
+        'security' => 'PIN, recovery e-mail and trusted devices',
+        'appearance' => 'Theme, colours, text size and width',
+        'sign_out' => 'End your session in this zone',
+    ],
     'profile_appearance' => 'Appearance',
     'profile_appearance_hint' => 'Others see your avatar colour in lists, the account menu and notifications.',
     'profile_zone' => 'Zone',

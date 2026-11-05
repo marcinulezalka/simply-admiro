@@ -1,9 +1,10 @@
-{{-- Profil zalogowanego konta (ProfileController) w teczkach (.ss-folders, js/tabs.js): „Dane konta” — na pasku awatar z imieniem i nazwiskiem i adresem e-mail, w arkuszu imię i nazwisko, adres e-mail tylko do odczytu i język interfejsu (gdy włączonych jest kilka), w stopce strefa — i „Wygląd” — kolor awatara z podglądem —; obie teczki to jeden formularz (.ss-folders__form, display: contents) z przyciskiem zapisu w każdym arkuszu, a po błędzie koloru wybrana jest teczka wyglądu. W strefie z `teams` trzecia teczka „Organizacje” poza formularzem (własne formularze przełączania): organizacje konta z rolami, bieżąca z plakietką, pozostałe z przełącznikiem, w stopce ich liczba. $profile: ZoneAccount, $colors: list<AvatarColor>, $locales: list<string> (puste = bez wyboru), $currentLocale: ?string, $organizations: list<array{organization: Organization, roles: list<string>, current: bool}>; $zone daje Core. --}}
+{{-- W lewej kolumnie nawigacja stron konta (x-admiro::account.nav). Profil zalogowanego konta (ProfileController) w teczkach (.ss-folders, js/tabs.js): „Dane konta” — na pasku awatar z imieniem i nazwiskiem i adresem e-mail, w arkuszu imię i nazwisko, adres e-mail tylko do odczytu i język interfejsu (gdy włączonych jest kilka), w stopce strefa — i „Wygląd” — kolor awatara z podglądem —; obie teczki to jeden formularz (.ss-folders__form, display: contents) z przyciskiem zapisu w każdym arkuszu, a po błędzie koloru wybrana jest teczka wyglądu. W strefie z `teams` trzecia teczka „Organizacje” poza formularzem (własne formularze przełączania): organizacje konta z rolami, bieżąca z plakietką, pozostałe z przełącznikiem, w stopce ich liczba. $profile: ZoneAccount, $colors: list<AvatarColor>, $locales: list<string> (puste = bez wyboru), $currentLocale: ?string, $organizations: list<array{organization: Organization, roles: list<string>, current: bool}>; $zone daje Core. --}}
 @php
     $controller = \Simplysmart\Admiro\Http\Controllers\Account\ProfileController::class;
     $appearanceOpen = $errors->has($controller::COLOR_FIELD) && ! $errors->hasAny([$controller::NAME_FIELD, $controller::LOCALE_FIELD]);
 @endphp
 <x-admiro::zone.layout :title="text('account.profile_title')">
+    <x-admiro::account.nav :zone="$zone">
     <div class="ss-folders ss-profile" data-ss-tabs>
         <div class="ss-folders__tabs" role="tablist" aria-label="{{ text('account.profile_title') }}" hidden data-ss-tabs-list>
             <button class="ss-folder__tab" type="button" role="tab" id="ss-profile-details-title" aria-controls="ss-profile-details" aria-selected="{{ $appearanceOpen ? 'false' : 'true' }}" data-ss-tab><x-admiro::icon name="user" class="ss-folder__tab-icon" /><span class="ss-card__title">{{ text('account.profile_details') }}</span></button>
@@ -108,4 +109,5 @@
             </section>
         @endif
     </div>
+    </x-admiro::account.nav>
 </x-admiro::zone.layout>
