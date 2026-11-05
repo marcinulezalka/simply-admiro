@@ -1949,14 +1949,16 @@ a.ss-folder__tab {
     min-width: 0;
 }
 
-/* Kraj wybrany w pierwszej zakładce zadania „Stawki podatkowe” (jego stawki są w zakładkach obok): delikatnie
-   ciemniejsze tło z lekkim gradientem (od odrobiny akcentu do wyciszonej powierzchni), ramka bez zmian; w motywach
-   kontrastu jednolite wyciszone tło. */
+/* Kraj wybrany w pierwszej zakładce zadania „Stawki podatkowe” (jego stawki są w zakładkach obok): samo delikatnie
+   ciemniejsze tło z lekkim gradientem (od odrobiny akcentu do wyciszonej powierzchni) — ramka przezroczysta, więc tło
+   sięga krawędzi (także u kraju domyślnego); w motywach kontrastu jednolite wyciszone tło z ramką. */
 .ss-onboarding-languages__row.ss-onboarding-languages__row--selected {
+    border-color: transparent;
     background: linear-gradient(135deg, color-mix(in srgb, var(--ss-color-accent) 7%, var(--ss-color-surface-muted)), var(--ss-color-surface-muted));
 }
 
 :root[data-theme^="contrast"] .ss-onboarding-languages__row.ss-onboarding-languages__row--selected {
+    border-color: var(--ss-color-border-strong);
     background: var(--ss-color-surface-muted);
 }
 
