@@ -168,6 +168,7 @@ final class ZonesServiceProvider extends ServiceProvider
                 $this->app->make(LegalLinks::class)->for($zone->get()),
             ))
             ->with('zoneAuthCookieLinks', [
+                'policy' => $settings->cookiePolicyLink ?? true,
                 'first' => $settings->cookiePolicyFirst ?? false,
                 'settings' => $settings->cookieSettingsLink ?? true,
                 'policyLabel' => $settings === null || $zone->get()->signInText('legal_cookies') === '' ? null : $zone->get()->signInText('legal_cookies'),

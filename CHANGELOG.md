@@ -6,6 +6,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Added
 
+- Ustawienie logowania strefy `auth.legal.cookie_policy`: `false` usuwa odnośnik do polityki cookies z karty logowania (domyślnie `true`).
 - Ustawienie strefy `welcome_logo`: `false` ukrywa logo strefy na stronie startowej aplikacji (domyślnie `true`).
 - Lista wierszy z kolumnami: `.ss-record-rows--columns` z wierszem nagłówka `x-admiro::record-head` — w układzie listy wiersze pokazują fakty jako kolumny pod nagłówkiem (w siatce nagłówek jest ukryty).
 - Ikona krzyża medycznego (`cross`) na liście ikon organizacji; typ jednostki „Poradnia” ma ją zamiast serca (migracja zmienia typ, jeśli administrator nie wybrał innej ikony).
@@ -77,6 +78,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Changed
 
+- Logowanie panelu administratorów nie zdradza nazwy admiro: w karcie marki logo simplysmart (jak na stronie startowej), nagłówek i tytuł karty przeglądarki „Polygon”, a na dole karty tylko odnośnik „Polityka” do polityki prywatności (bez polityki cookies, RODO i ustawień cookies).
 - Strona startowa nie pokazuje panelu administratorów admiro: bez jego logo w karcie marki (`welcome_logo` = `false` w strefie `admiro`) i bez nazwy admiro w treści — opis mówi tylko o Laravelu, a plakietka pokazuje „wersja :version” (tekst `welcome.version` zamiast `welcome.admiro_version`; nadpisania `lang/vendor/admiro/<locale>/welcome.php` trzeba przemianować).
 - Nadawanie ról w organizacji podrzędnej: kto jest członkiem organizacji (np. placówki), nadaje role w jej departamentach i podorganizacjach bez własnych ról w nich — bez eskalacji (liczą się jego uprawnienia w organizacji nadrzędnej) i tylko kontom z tego poddrzewa, które dostają przy nadaniu członkostwo w organizacji.
 - Kolor organizacji w karcie „Dane organizacji” nazywa się „Etykieta”: w podglądzie ikona etykiety w tym kolorze (nowa ikona `tag`) zamiast kropki z kodem koloru, w polu edycji ikona etykiety.

@@ -66,6 +66,7 @@ final readonly class ZoneAuthSettingsFactory
             homeLink: Arr::boolean($settings, 'home_link', true),
             cookiePolicyFirst: Arr::boolean($settings, 'legal.cookie_policy_first', false),
             cookieSettingsLink: Arr::boolean($settings, 'legal.cookie_settings', true),
+            cookiePolicyLink: Arr::boolean($settings, 'legal.cookie_policy', true),
         );
     }
 

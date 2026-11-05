@@ -239,11 +239,13 @@ return [
         'home_link' => true,
 
         /*
-         * Odnośniki prawne na dole karty logowania: polityka cookies przed dokumentami strefy (`cookie_policy_first`)
-         * i odnośnik „Ustawienia cookies” (`cookie_settings`). Nazwy odnośników strefa może zmienić tekstami
+         * Odnośniki prawne na dole karty logowania: polityka cookies (`cookie_policy`; false — bez niej, zostają
+         * dokumenty strefy), polityka cookies przed dokumentami strefy (`cookie_policy_first`) i odnośnik
+         * „Ustawienia cookies” (`cookie_settings`). Nazwy odnośników strefa może zmienić tekstami
          * `sign_in.<strefa>.legal_cookies|legal_privacy|legal_gdpr`.
          */
         'legal' => [
+            'cookie_policy' => true,
             'cookie_policy_first' => false,
             'cookie_settings' => true,
         ],
@@ -421,16 +423,17 @@ return [
     | jego zmiana nie zmienia nazw tras (prefiks "admiro." jest stały) i nie może być kodem języka.
     | Administratorzy domyślnie zawsze logują się kodem z e-maila i PIN-em (bez zaufanych urządzeń).
     | PIN administratorów ma co najmniej 8 cyfr zamiast domyślnych 4 (ADMIRO_PIN_MIN_LENGTH); maksimum 16 z auth.pin.
-    | Logowanie w dwóch kartach: formularz po lewej, po prawej ciemna karta marki z logotypem „admiro” na środku.
-    | Marka strefy (public/images/, źródła w brand/): logotyp „admiro” w kroju Zen Dots ze złotą koroną nad „i”
-    | na logowaniu i w e-mailach; sygnet (awatar i ikony strony) monochromatyczny: biała korona wychodząca ukośnie
+    | Logowanie w dwóch kartach: formularz po lewej, po prawej ciemna karta marki z logo simplysmart na środku
+    | (logowanie nie zdradza nazwy admiro: nagłówek i tytuł karty „Polygon”, jeden odnośnik „Polityka” do polityki
+    | prywatności). Marka strefy (public/images/, źródła w brand/): logotyp „admiro” w kroju Zen Dots ze złotą koroną
+    | nad „i” w e-mailach i po zalogowaniu; sygnet (awatar i ikony strony) monochromatyczny: biała korona wychodząca ukośnie
     | z lewego dolnego rogu czarnego kafelka.
     | E-maile strefy we własnym layoucie (resources/views/mail/admiro/): karta ze złotym paskiem korony u góry, logo
     | w nagłówku karty i kody w osobnych polach cyfr, w grafitowej palecie strefy (`mail.palette`).
     | Po zalogowaniu layout Workspace (`app_layout`): ustawienia, słowniki i konto w głównym menu, akcje pod nazwą konta
     | z podpowiedziami, powiadomienia w wysuwanym panelu, stopka treści z logo, motywem i mapą strony; karta konta
     | z ikonami profili społecznościowych (`social_links`, adresy z ADMIRO_SOCIAL_*; puste pomijane).
-    | Tytuł logowania z tekstów strefy (sign_in.admiro.* w lang/<locale>/sign_in.php) w kroju Space Grotesk, wyróżnione słowo
+    | Tytuł logowania z tekstów strefy (sign_in.admiro.* w lang/<locale>/sign_in.php) w kroju Space Grotesk, słowo w *gwiazdkach*
     | kursywą Instrument Serif (fonty w public/fonts/, przypisane tokenom w public/css/admiro.css).
     |
     */
@@ -443,10 +446,12 @@ return [
             'trusted_devices' => ['enabled' => (bool) env('ADMIRO_TRUSTED_DEVICES', false)],
             'pin' => ['min_length' => filter_var(env('ADMIRO_PIN_MIN_LENGTH'), FILTER_VALIDATE_INT, ['options' => ['default' => 8]])],
             'layout' => 'split-reversed',
-            'logo' => __DIR__ . '/../public/images/logo.svg',
             'home_link' => false,
-            'legal' => ['cookie_policy_first' => true, 'cookie_settings' => false],
+            // Na karcie logowania jeden odnośnik „Polityka” do polityki prywatności (bez polityki i ustawień cookies).
+            'legal' => ['cookie_policy' => false, 'cookie_settings' => false],
         ],
+        // Logo strefy (stopka, tło płótna); karta marki logowania ma logo simplysmart (bez `auth.logo`).
+        'logo' => __DIR__ . '/../public/images/logo.svg',
         'website' => $envString('ADMIRO_WEBSITE', 'https://admiro.simplysmart.pl'),
         // Panel administratorów nie pokazuje się na stronie startowej aplikacji (logo stref, View\ZoneLogos).
         'welcome_logo' => false,
@@ -472,7 +477,7 @@ return [
         ],
         'stylesheets' => [__DIR__ . '/../public/css/admiro.css'],
         'fonts' => $fonts,
-        'legal_documents' => ['privacy', 'gdpr'],
+        'legal_documents' => ['privacy'],
         'texts' => PanelServiceProvider::NAMESPACE,
         'favicon' => [
             'ico' => __DIR__ . '/../public/images/favicon.ico',

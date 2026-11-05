@@ -78,11 +78,9 @@ return [
     ],
 
     'admiro' => [
-        'legal_cookies' => 'Polityka Cookies',
-        'legal_privacy' => 'Polityka Prywatności',
-        'legal_gdpr' => 'Polityka RODO',
-        'title' => 'Kontrola, automatyzacja i *precyzja* w każdym wdrożeniu',
-        'page_title' => 'admiro',
+        'legal_privacy' => 'Polityka',
+        'title' => 'Polygon',
+        'page_title' => 'Polygon',
     ],
 
 ];

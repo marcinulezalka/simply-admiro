@@ -29,7 +29,8 @@ Status: rejestracja stref, sesja, język, nagłówki, zaufane proxy; logowanie k
        // 'auth' => ['home_link' => false] (bez przycisku „Strona główna” pod formularzem logowania; domyślnie jest),
        // 'auth' => ['legal' => ['cookie_policy_first' => true, 'cookie_settings' => false]] (polityka cookies przed
        //     dokumentami strefy, bez „Ustawień cookies” w karcie logowania; nazwy odnośników z tekstów
-       //     `sign_in.<strefa>.legal_cookies|legal_privacy|legal_gdpr`),
+       //     `sign_in.<strefa>.legal_cookies|legal_privacy|legal_gdpr`; `'cookie_policy' => false` — bez polityki cookies,
+       //     np. panel administratorów: jeden odnośnik „Polityka” do polityki prywatności),
        // 'social_links' => ['linkedin' => 'https://…', 'github' => 'https://…'] (Enums\SocialNetwork → adres http(s);
        //     puste pomijane, nieznany serwis albo zły adres zatrzymuje start; w menu konta w stopce layoutu Workspace),
        // 'app_layout' => 'workspace' (Enums\AppLayout: bez menu bocznego, cała nawigacja w przyklejonej stopce — konto
