@@ -2211,6 +2211,23 @@ a.ss-folder__tab {
     color: var(--ss-color-muted);
 }
 
+/* Zakładka „Wiki” teczki w kolorze informacji (niebieska): zakładka i tylna warstwa jej teczki w tle informacji,
+   wybrana zakładka z tekstem w kolorze informacji; arkusz z wpisem słownika bez kropek. */
+.ss-folder__tab.ss-folder__tab--wiki {
+    background: color-mix(in srgb, var(--ss-color-info) 18%, var(--ss-color-info-surface));
+    color: var(--ss-color-info);
+}
+
+.ss-folder__tab.ss-folder__tab--wiki[aria-selected="true"],
+.ss-folder--wiki > .ss-folder__back {
+    background: var(--ss-color-info-surface);
+    color: var(--ss-color-info);
+}
+
+.ss-folder--wiki .ss-folder__body {
+    background-image: none;
+}
+
 /* Jedyna zakładka teczki jako nagłówek (np. zadania słownikowe kreatora): bez kursora przycisku. */
 h3.ss-folder__tab {
     cursor: default;
