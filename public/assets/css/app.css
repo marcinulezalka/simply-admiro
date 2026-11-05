@@ -1674,7 +1674,7 @@ a.ss-onboarding-organizations__missing:hover {
 
 /*
  * .ss-onboarding-languages — panel „Język interfejsu” w zadaniu „Języki” (na tle delikatna siatka kropek): nagłówek (__header), wiersze włączonych
- * języków (__rows, __row; domyślny — __row--default z ramką akcentu): język z flagą (__main), siatka ustawień
+ * języków (__rows, __row; domyślny — __row--default z delikatnie ciemniejszym tłem z gradientem, bez ramki): język z flagą (__main), siatka ustawień
  * regionalnych (__regional: kraj, waluta, VAT, dni wolne; propozycja według języka — --proposed, przyciszona;
  * brakujące w przerywanej ramce __regional-item--missing) i po prawej (__side) plakietki, „Zapisz jako domyślne”
  * i przełącznik ON / OFF; na wąskim ekranie siatka schodzi pod nazwę.
@@ -1949,14 +1949,17 @@ a.ss-folder__tab {
     min-width: 0;
 }
 
-/* Kraj wybrany w pierwszej zakładce zadania „Stawki podatkowe” (jego stawki są w zakładkach obok): samo delikatnie
-   ciemniejsze tło z lekkim gradientem (od odrobiny akcentu do wyciszonej powierzchni) — ramka przezroczysta, więc tło
-   sięga krawędzi (także u kraju domyślnego); w motywach kontrastu jednolite wyciszone tło z ramką. */
+/* Wyróżniony wiersz — wpis domyślny (__row--default: język, kraj, waluta domyślne) i kraj wybrany w pierwszej zakładce
+   zadania „Stawki podatkowe” (__row--selected): samo delikatnie ciemniejsze tło z lekkim gradientem (od odrobiny
+   akcentu do wyciszonej powierzchni) — ramka przezroczysta, więc tło sięga krawędzi; w motywach kontrastu jednolite
+   wyciszone tło z ramką. */
+.ss-onboarding-languages__row.ss-onboarding-languages__row--default,
 .ss-onboarding-languages__row.ss-onboarding-languages__row--selected {
     border-color: transparent;
     background: linear-gradient(135deg, color-mix(in srgb, var(--ss-color-accent) 7%, var(--ss-color-surface-muted)), var(--ss-color-surface-muted));
 }
 
+:root[data-theme^="contrast"] .ss-onboarding-languages__row.ss-onboarding-languages__row--default,
 :root[data-theme^="contrast"] .ss-onboarding-languages__row.ss-onboarding-languages__row--selected {
     border-color: var(--ss-color-border-strong);
     background: var(--ss-color-surface-muted);
@@ -2608,9 +2611,6 @@ h3.ss-folder__tab {
     background: var(--ss-color-surface);
 }
 
-.ss-onboarding-languages__row--default {
-    border-color: color-mix(in srgb, var(--ss-color-accent) 35%, var(--ss-color-border));
-}
 
 .ss-onboarding-languages__main {
     display: flex;
