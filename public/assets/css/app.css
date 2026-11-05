@@ -1949,6 +1949,18 @@ a.ss-folder__tab {
     min-width: 0;
 }
 
+/* Szersze pole formularza w jednym rzędzie (np. uwagi do stawki VAT) zabiera wolne miejsce. */
+.ss-inline-form__wide {
+    flex: 1 1 14rem;
+}
+
+/* Zakończenie obowiązującej stawki VAT w wierszu tabeli: data i mały przycisk obok siebie. */
+.ss-tax-rates__end {
+    display: flex;
+    gap: var(--ss-space-2);
+    align-items: center;
+}
+
 /* Pola dat i przycisk formularza w jednym rzędzie mają tę samą wysokość (przycisk), więc stoją równo na dole. */
 .ss-inline-form .ss-input {
     min-height: 2.5rem;

@@ -86,7 +86,7 @@ final readonly class TaxRateController
         try {
             $management->endTaxRate($taxRate, $this->date($validated['valid_to']));
         } catch (DictionaryChangeRejected) {
-            return $this->back($current)->withErrors(['rate' => text('admiro::admin.tax_rate_rejected')]);
+            return $this->back($current)->withErrors(['rate_end' => text('admiro::admin.tax_rate_rejected')]);
         }
 
         $audit->record('tax rate ended', context: ['country' => $current->alpha_code_2, 'tax_rate_id' => $taxRate->id]);
