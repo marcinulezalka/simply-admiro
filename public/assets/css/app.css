@@ -1878,10 +1878,9 @@ a.ss-folder__tab {
     text-decoration: none;
 }
 
-/* Kursy walut (strona kursów i zakładka „Kursy walut i synchronizacja” zadania „Waluty”): formularz w jednym rzędzie
-   na białym tle (pobranie z NBP — opis, daty, przycisk — albo kurs ręczny; na wąskim ekranie się zawija), tabela kursów
-   na białym arkuszu i filtr waluty i okresu na pasku teczki w kompaktowych polach. */
-.ss-exchange-rates__sync {
+/* .ss-inline-form — formularz w jednym rzędzie na białym tle w arkuszu teczki (opis __text, pola, przycisk; na wąskim
+   ekranie się zawija): pobranie kursów z NBP, kurs ręczny, pobranie świąt. Filtr na pasku teczki (np. waluta i okres kursów, kraj i rok kalendarza) w kompaktowych polach: .ss-folder__filter. */
+.ss-inline-form {
     display: flex;
     flex-wrap: wrap;
     gap: var(--ss-space-3);
@@ -1892,31 +1891,32 @@ a.ss-folder__tab {
     background: var(--ss-color-surface);
 }
 
-.ss-exchange-rates__sync-text {
+.ss-inline-form__text {
     display: flex;
     flex: 1 1 14rem;
     flex-direction: column;
     align-self: center;
 }
 
-.ss-exchange-rates__table {
+/* Tabela w arkuszu teczki (np. kursy walut, dni wolne) na białym tle z cienką ramką. */
+.ss-folder__body .ss-table-wrap {
     border: 1px solid var(--ss-color-border);
     border-radius: var(--ss-radius-control);
     background: var(--ss-color-surface);
 }
 
-.ss-exchange-rates__filter {
+.ss-folder__filter {
     width: auto;
     min-width: 0;
 }
 
 /* Pola dat i przycisk formularza w jednym rzędzie mają tę samą wysokość (przycisk), więc stoją równo na dole. */
-.ss-exchange-rates__sync .ss-input {
+.ss-inline-form .ss-input {
     min-height: 2.5rem;
     padding-block: 0;
 }
 
-.ss-exchange-rates__sync > .ss-button {
+.ss-inline-form > .ss-button {
     min-height: 2.5rem;
 }
 

@@ -1,7 +1,7 @@
 {{-- Pobranie kursów z NBP za okres (exchange-rates.sync) w jednym rzędzie na białym tle: opis, daty „od” i „do” (domyślnie ostatnie 7 dni) i przycisk; na wąskim ekranie się zawija. Strona kursów i zakładka „Kursy walut i synchronizacja” zadania „Waluty” kreatora — tam z $onboarding (krok, do którego wraca kontroler) i $folder (zakładka wybrana po powrocie). $idPrefix: string; $onboarding, $folder: ?string. --}}
 @php($onboarding ??= null)
 @php($folder ??= null)
-<form class="ss-exchange-rates__sync" method="POST" action="{{ route('admiro.exchange-rates.sync') }}">
+<form class="ss-inline-form" method="POST" action="{{ route('admiro.exchange-rates.sync') }}">
     @csrf
     @if ($onboarding !== null)
         <input type="hidden" name="onboarding" value="{{ $onboarding }}">
@@ -9,7 +9,7 @@
     @if ($folder !== null)
         <input type="hidden" name="folder" value="{{ $folder }}">
     @endif
-    <div class="ss-exchange-rates__sync-text">
+    <div class="ss-inline-form__text">
         <span class="ss-onboarding-picker__name">{{ text('admiro::admin.exchange_rates_sync') }}</span>
         <span class="ss-table__sub">{{ text('admiro::admin.exchange_rates_sync_lead') }}</span>
     </div>

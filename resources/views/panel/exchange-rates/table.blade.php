@@ -1,7 +1,7 @@
 {{-- Tabela kursów walut na białym arkuszu (strona kursów i zakładka „Kursy walut i synchronizacja” zadania „Waluty” kreatora): dzień, waluta, kurs, źródło z numerem tabeli NBP; z $canDelete kolumna usunięcia kursu ręcznego (exchange-rates.destroy). $rates: iterable<ExchangeRate> (z walutą), $canDelete: bool, $caption: ?string (podpis dla czytników ekranu). --}}
 @php($column = static fn (string $name): string => text_data(\Simplysmart\Admiro\Models\Dictionaries\ExchangeRate::class, $name))
 @php($caption ??= null)
-<div class="ss-table-wrap ss-exchange-rates__table">
+<div class="ss-table-wrap">
     <table class="ss-table">
         @if ($caption !== null)
             <caption class="ss-sr-only">{{ $caption }}</caption>

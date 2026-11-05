@@ -111,6 +111,36 @@ final readonly class DictionarySteps
     }
 
     /**
+     * Zakładka „Kalendarz” zadania „Kalendarz i święta”: dni wolne kraju w roku. Kraj z `$code` spośród włączonych
+     * (inaczej domyślny, a bez niego pierwszy włączony), rok z `$year` w zakresie 2000–2100 (inaczej bieżący).
+     *
+     * @return array{country: Country|null, year: int, holidays: SupportCollection<int, Holiday>}
+     */
+    public function calendar(string $code, string $year): array
+    {
+        $countries = [];
+
+        foreach ($this->dictionaries->entries(Dictionary::Countries) as $entry) {
+            if ($entry instanceof Country && $entry->is_active === true) {
+                $countries[] = $entry;
+            }
+        }
+
+        $find = static fn(callable $match): ?Country => array_values(array_filter($countries, $match))[0] ?? null;
+        $country = $find(static fn(Country $entry): bool => $entry->alpha_code_2 === strtoupper($code))
+            ?? $find(static fn(Country $entry): bool => $entry->is_default === true)
+            ?? ($countries[0] ?? null);
+        $chosen = filter_var($year, FILTER_VALIDATE_INT, ['options' => ['min_range' => 2000, 'max_range' => 2100]]);
+        $resolved = is_int($chosen) ? $chosen : CarbonImmutable::now()->year;
+
+        return [
+            'country' => $country,
+            'year' => $resolved,
+            'holidays' => $country === null ? new SupportCollection() : $this->holidays->year($country, $resolved),
+        ];
+    }
+
+    /**
      * Ostatni kurs waluty i kurs z poprzedniej publikacji (do trendu w wierszu: w górę, w dół, bez zmian).
      *
      * @return array{rate: ExchangeRate|null, previous: ExchangeRate|null}

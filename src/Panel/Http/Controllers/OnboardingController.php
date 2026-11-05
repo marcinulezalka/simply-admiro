@@ -88,6 +88,11 @@ final readonly class OnboardingController
     public const string RATES_FOLDER = 'rates';
 
     /**
+     * Wartość FOLDER dla zakładki „Pobierz święta” zadania „Kalendarz i święta” (powrót po pobraniu świąt).
+     */
+    public const string HOLIDAYS_FOLDER = 'holidays-sync';
+
+    /**
      * Układy obszaru roboczego „Język interfejsu” (`layout`): lista paneli albo siatka; domyślnie aktywne języki jako
      * lista, niedostępne jako siatka.
      */
@@ -160,6 +165,16 @@ final readonly class OnboardingController
                 'dictionaryLayout' => $layout,
                 'dictionaryLayoutChosen' => $chosen,
             ];
+
+            if ($current === OnboardingStep::Calendar) {
+                ['country' => $calendarCountry, 'year' => $calendarYear, 'holidays' => $calendarHolidays] = $dictionarySteps->calendar($request->string('holidays_country')->toString(), $request->string('holidays_year')->toString());
+                $data += [
+                    'calendarCountry' => $calendarCountry,
+                    'calendarYear' => $calendarYear,
+                    'calendarHolidays' => $calendarHolidays,
+                    'calendarChosen' => $request->filled('holidays_country') || $request->filled('holidays_year'),
+                ];
+            }
 
             if ($current === OnboardingStep::Currencies) {
                 $data += [

@@ -133,8 +133,12 @@ final readonly class HolidayController
     {
         $step = OnboardingStep::tryFrom(request()->string('onboarding')->toString());
 
-        return $step === OnboardingStep::Calendar
-            ? $this->redirect->route($this->context->zone()->routeName('onboarding.show'), ['step' => $step->value])
-            : $this->redirect->route($this->context->zone()->routeName('holidays.index'), ['country' => $country->alpha_code_2, 'year' => $year]);
+        if ($step !== OnboardingStep::Calendar) {
+            return $this->redirect->route($this->context->zone()->routeName('holidays.index'), ['country' => $country->alpha_code_2, 'year' => $year]);
+        }
+
+        $back = $this->redirect->route($this->context->zone()->routeName('onboarding.show'), ['step' => $step->value]);
+
+        return request()->string('folder')->toString() === OnboardingController::HOLIDAYS_FOLDER ? $back->with(OnboardingController::FOLDER, OnboardingController::HOLIDAYS_FOLDER) : $back;
     }
 }

@@ -14,18 +14,18 @@
 
         <section class="ss-folder" id="ss-rates-rates" role="tabpanel" aria-labelledby="ss-rates-rates-title" data-ss-tab-panel>
             <div class="ss-folder__back">
-                <form class="ss-folder__toolbar ss-exchange-rates__filters" method="GET" action="{{ route('admiro.exchange-rates.index') }}">
+                <form class="ss-folder__toolbar ss-folder__filters" method="GET" action="{{ route('admiro.exchange-rates.index') }}">
                     <label class="ss-sr-only" for="currency">{{ $column('currency_id') }}</label>
-                    <select class="ss-input ss-exchange-rates__filter" id="currency" name="currency">
+                    <select class="ss-input ss-folder__filter" id="currency" name="currency">
                         <option value="">{{ $column('currency_id') }}: {{ text('admiro::admin.exchange_rates_all') }}</option>
                         @foreach ($currencies as $option)
                             <option value="{{ $option->alpha_code_3 }}" @selected($currency?->id === $option->id)>{{ $option->alpha_code_3 }} · {{ $option->translatedName() }}</option>
                         @endforeach
                     </select>
                     <label class="ss-sr-only" for="from">{{ text('admiro::admin.exchange_rates_from') }}</label>
-                    <input class="ss-input ss-exchange-rates__filter" id="from" name="from" type="date" value="{{ $from }}" title="{{ text('admiro::admin.exchange_rates_from') }}">
+                    <input class="ss-input ss-folder__filter" id="from" name="from" type="date" value="{{ $from }}" title="{{ text('admiro::admin.exchange_rates_from') }}">
                     <label class="ss-sr-only" for="to">{{ text('admiro::admin.exchange_rates_to') }}</label>
-                    <input class="ss-input ss-exchange-rates__filter" id="to" name="to" type="date" value="{{ $to }}" title="{{ text('admiro::admin.exchange_rates_to') }}">
+                    <input class="ss-input ss-folder__filter" id="to" name="to" type="date" value="{{ $to }}" title="{{ text('admiro::admin.exchange_rates_to') }}">
                     <button class="ss-button ss-button--primary ss-button--sm" type="submit"><x-admiro::icon name="search" class="ss-button__icon" />{{ text_action('search') }}</button>
                 </form>
                 <div class="ss-folder__body">
@@ -77,7 +77,7 @@
                                 <p class="ss-field__error" role="alert">{{ $message }}</p>
                             @enderror
                         @endforeach
-                        <form class="ss-exchange-rates__sync" method="POST" action="{{ route('admiro.exchange-rates.store') }}">
+                        <form class="ss-inline-form" method="POST" action="{{ route('admiro.exchange-rates.store') }}">
                             @csrf
                             <div class="ss-field">
                                 <label class="ss-field__label" for="rate_currency">{{ $column('currency_id') }}</label>
