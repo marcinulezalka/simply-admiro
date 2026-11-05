@@ -124,8 +124,8 @@ final readonly class OnboardingController
         $steps = $this->steps();
         $current = $this->step($step, $steps);
 
-        if ($current === OnboardingStep::Taxes) {
-            $this->progress->mark(OnboardingStep::Taxes->value);
+        if (in_array($current, OnboardingStep::CLOSED_ON_OPENING, true)) {
+            $this->progress->mark($current->value);
         }
 
         $audit = $current === OnboardingStep::Audit ? $auditPage->data($request) : [];

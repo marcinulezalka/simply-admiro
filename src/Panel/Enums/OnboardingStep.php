@@ -31,6 +31,12 @@ enum OnboardingStep: string
     public const string TRANSLATIONS_ANCHOR = 'translations-upload';
 
     /**
+     * Kroki zamykane samym wejściem w kreator (OnboardingController::show()); dziennik zdarzeń zamyka też otwarcie jego
+     * strony (Panel\Http\AuditLogPage).
+     */
+    public const array CLOSED_ON_OPENING = [self::Administrators, self::Taxes];
+
+    /**
      * Kroki wykonywane w samym kreatorze (trasa onboarding.show z parametrem kroku).
      */
     public const array IN_WIZARD = [self::Administrators, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Audit, self::Organizations];

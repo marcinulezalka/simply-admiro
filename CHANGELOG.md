@@ -81,6 +81,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 - Wyszukiwarka zadań kreatora onboardingu: akcje z menu „+” są w menu błyskawicy obok (razem z importem i eksportem tłumaczeń w „Językach”), a lupę po lewej zastąpił wyróżniony przycisk Enter po prawej.
 - Strona kursów walut panelu w teczkach jak kreator onboardingu: „Kursy walut” (filtr waluty i okresu na pasku, tabela, w stopce liczba kursów i strona), „Pobierz z NBP” i „Kurs ręczny”; po błędzie otwiera się teczka, której dotyczy (błąd usunięcia kursu ręcznego ma klucz `rate_remove`).
+- Zadanie „Profile i uprawnienia” zamyka się samym wejściem, jak „Stawki podatkowe” (lista `OnboardingStep::CLOSED_ON_OPENING`).
 - Wiki zadania „Profile i uprawnienia” jako niebieska zakładka teczki „Wiki” (obok „Administratorów” i „Profili uprawnień”) zamiast alertu pod nagłówkiem; klasy `.ss-folder__tab--wiki` i `.ss-folder--wiki`.
 - Usunięta strona listy administratorów (`administrators.index`): administratorzy i ich role są w zadaniu „Profile i uprawnienia” kreatora, teraz w teczkach „Administratorzy” (przełączniki ról, w stopce liczba administratorów i tych z rolą) i „Profile uprawnień” (role z liczbą uprawnień i osób); mapa strony, „Wszystkie wyniki” wyszukiwarki i powrót po zmianie roli prowadzą do tego zadania.
 - „Profile i uprawnienia” to drugie zadanie onboardingu (zaraz po instalacji); rola `hero` strefy administratorów nazywa się „Hero” (wcześniej „Superadministrator”).
