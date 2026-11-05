@@ -1,4 +1,4 @@
-{{-- Domyślna strona startowa aplikacji (trasa `/` szkieletu: view('welcome')). Aplikacja zastępuje ją własnym resources/views/welcome.blade.php. Jedna strona bez akcji: marka, funkcje Core jako ikona, tytuł i opis, stopka z logo Laravela i wersją admiro; rama .ss-frame z dwiema kartami w kolorystyce stron błędów (karta treści .ss-card--tinted, karta marki .ss-card--inverse .ss-card--elevated); w karcie marki logo simplysmart na środku (odnośnik do `admiro.welcome.website` w nowej karcie), pod nim siatka kafelków z subtelnym gradientem i logo zarejestrowanych stref (View\ZoneLogos; logo strefy z `website` jest odnośnikiem do niej w nowej karcie). Nazwy simplysmart i admiro wyróżnia View\BrandNames, w nagłówku nazwa simplysmart to logo SVG (BrandNames::withLogo()). --}}
+{{-- Domyślna strona startowa aplikacji (trasa `/` szkieletu: view('welcome')). Aplikacja zastępuje ją własnym resources/views/welcome.blade.php. Jedna strona bez akcji: marka, funkcje Core jako ikona, tytuł i opis, stopka z logo Laravela i numerem wersji (bez nazwy admiro); rama .ss-frame z dwiema kartami w kolorystyce stron błędów (karta treści .ss-card--tinted, karta marki .ss-card--inverse .ss-card--elevated); w karcie marki logo simplysmart na środku (odnośnik do `admiro.welcome.website` w nowej karcie), pod nim siatka kafelków z subtelnym gradientem i logo zarejestrowanych stref bez stref z `welcome_logo` = false, np. panelu administratorów (View\ZoneLogos; logo strefy z `website` jest odnośnikiem do niej w nowej karcie). Nazwę simplysmart wyróżnia View\BrandNames, w nagłówku nazwa simplysmart to logo SVG (BrandNames::withLogo()). --}}
 @php($highlight = \Simplysmart\Admiro\View\BrandNames::highlight(...))
 @php($features = ['zones' => 'zones', 'sign_in' => 'sign-in', 'dictionaries' => 'dictionaries', 'history' => 'history', 'locale' => 'locale', 'standards' => 'standards'])
 <x-admiro::page :title="config('app.name')" :description="text('welcome.lead')">
@@ -30,7 +30,7 @@
                         <span class="ss-muted">{{ text('welcome.built_on') }}</span>
                         <span class="ss-welcome__laravel">{!! \Simplysmart\Admiro\View\CoreAssets::contents('img/vendor/laravel.svg') !!}</span>
                     </span>
-                    <span class="ss-badge">{{ text('welcome.admiro_version', ['version' => \Simplysmart\Admiro\View\CoreVersion::current()]) }}</span>
+                    <span class="ss-badge">{{ text('welcome.version', ['version' => \Simplysmart\Admiro\View\CoreVersion::current()]) }}</span>
                 </footer>
             </section>
 

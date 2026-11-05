@@ -14,10 +14,10 @@ declare(strict_types=1);
 return [
 
     'title' => 'simplysmart has been installed successfully',
-    'lead' => 'The foundation of your new business application, built on Laravel and the admiro package, is fully ready to work. Everything you need to start works from the very first run.',
+    'lead' => 'The foundation of your new business application, built on Laravel, is fully ready to work. Everything you need to start works from the very first run.',
     'inside' => 'What you get from the start',
     'built_on' => 'Built on',
-    'admiro_version' => 'admiro :version',
+    'version' => 'version :version',
     'website' => ':site (opens in a new tab)',
 
     'features' => [

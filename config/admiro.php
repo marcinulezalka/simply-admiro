@@ -448,6 +448,8 @@ return [
             'legal' => ['cookie_policy_first' => true, 'cookie_settings' => false],
         ],
         'website' => $envString('ADMIRO_WEBSITE', 'https://admiro.simplysmart.pl'),
+        // Panel administratorów nie pokazuje się na stronie startowej aplikacji (logo stref, View\ZoneLogos).
+        'welcome_logo' => false,
         'app_layout' => 'workspace',
         // Role administratora (support, owner, hero) jako konteksty: praca w jednej roli naraz, przełączana w stopce,
         // a kontekst w adresie jako nieprzezroczysty klucz (/<slug>/<klucz>/..., Zones\ContextKeys).

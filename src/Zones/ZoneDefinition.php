@@ -63,6 +63,8 @@ final readonly class ZoneDefinition
      *                          np. strona startowa View\ZoneLogos); domyślnie `auth.logo`; null = strefa bez logo.
      * @param string|null $website Strona WWW strefy (`website`: adres http(s)), np. odnośnik logo strefy na stronie
      *                             startowej (View\ZoneLogos); null = logo bez odnośnika.
+     * @param bool $welcomeLogo Czy logo strefy jest na stronie startowej (`welcome_logo`, View\ZoneLogos::all());
+     *                          false = strefa się tam nie pokazuje (np. panel administratorów).
      * @param AppLayout $appLayout Wariant layoutu aplikacji po zalogowaniu (`app_layout`); Workspace — ustawienia i konto
      *                             w głównym menu, akcje z podpowiedziami, powiadomienia w wysuwanym panelu, stopka z mapą strony.
      * @param list<array{network: SocialNetwork, url: string}> $socialLinks Profile strefy w serwisach społecznościowych
@@ -109,6 +111,7 @@ final readonly class ZoneDefinition
         public array $fontStyles = [],
         public ZoneAppearance $appearance = new ZoneAppearance(),
         public bool $contextInUrl = false,
+        public bool $welcomeLogo = true,
     ) {}
 
     /**

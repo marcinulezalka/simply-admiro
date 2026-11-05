@@ -82,6 +82,8 @@ Status: rejestracja stref, sesja, język, nagłówki, zaufane proxy; logowanie k
        //     na stronie startowej — View\ZoneLogos; SVG z fill="currentColor", domyślnie `auth.logo`; zły plik zatrzymuje start),
        // 'website' => 'https://shop.example' (strona WWW strefy: logo strefy na stronie startowej prowadzi do niej
        //     w nowej karcie, przy wspólnym logo kilku stref pierwszy podany adres; adres spoza http(s) zatrzymuje start),
+       // 'welcome_logo' => false (logo strefy nie pokazuje się na stronie startowej; domyślnie true — panel administratorów
+       //     admiro ma false),
        // 'mail' => ['views' => '<paczka>::mail.<strefa>', 'palette' => ['accent' => '#112a46', ...]]
        //     (e-maile strefy, patrz „E-maile strefy”; zły prefiks albo kolor spoza #rrggbb zatrzymuje start),
        // 'teams' => true (konta działają w organizacjach klientów; domyślnie organizacja operatora),

@@ -14,10 +14,10 @@ declare(strict_types=1);
 return [
 
     'title' => 'System simplysmart został pomyślnie zainstalowany',
-    'lead' => 'Fundament Twojej nowej aplikacji biznesowej, zbudowany na Laravelu i pakiecie admiro, jest w pełni gotowy do pracy. Wszystko, czego potrzebujesz na start, działa od pierwszego uruchomienia.',
+    'lead' => 'Fundament Twojej nowej aplikacji biznesowej, zbudowany na Laravelu, jest w pełni gotowy do pracy. Wszystko, czego potrzebujesz na start, działa od pierwszego uruchomienia.',
     'inside' => 'Co zyskujesz na starcie?',
     'built_on' => 'Zbudowane na',
-    'admiro_version' => 'admiro :version',
+    'version' => 'wersja :version',
     'website' => ':site (otwiera się w nowej karcie)',
 
     'features' => [

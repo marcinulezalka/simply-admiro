@@ -18,8 +18,8 @@ use Simplysmart\Admiro\Enums\AppBackdrop;
 use Simplysmart\Admiro\Zones\ZoneDefinition;
 
 /**
- * Logo zarejestrowanych stref (`logo` strefy, domyślnie `auth.logo`) do osadzenia inline, np. na stronie startowej:
- * każdy plik raz (kilka stref jednej paczki dzieli zwykle to samo logo), w kolejności nazw stref, z adresem strony WWW
+ * Logo zarejestrowanych stref (`logo` strefy, domyślnie `auth.logo`) do osadzenia inline, np. na stronie startowej
+ * (bez stref z `welcome_logo` = false): każdy plik raz (kilka stref jednej paczki dzieli zwykle to samo logo), w kolejności nazw stref, z adresem strony WWW
  * strefy (`website`; przy wspólnym logo pierwszy podany), oraz logo w tle płótna strefy z `backdrop` = zone-logo.
  */
 final readonly class ZoneLogos
@@ -48,7 +48,7 @@ final readonly class ZoneLogos
         $logos = [];
 
         foreach ($this->zones->all() as $zone) {
-            $path = $this->path($zone);
+            $path = $zone->welcomeLogo ? $this->path($zone) : null;
 
             if ($path === null) {
                 continue;

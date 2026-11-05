@@ -119,6 +119,7 @@ final readonly class ZoneDefinitionFactory
             fontStyles: $fontStyles,
             appearance: $model !== null ? $this->appearance($name, Arr::array($config, 'appearance', []), $palettes, $fontStyles) : new ZoneAppearance(),
             contextInUrl: $this->contextInUrl($name, $config, $roleContexts),
+            welcomeLogo: Arr::boolean($config, 'welcome_logo', true),
         );
     }
 

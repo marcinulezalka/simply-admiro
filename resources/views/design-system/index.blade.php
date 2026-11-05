@@ -284,7 +284,7 @@
                         <x-admiro::toasts :inline="true" :toasts="\Simplysmart\Admiro\View\Demo\DemoNotifications::toasts(route('simplysmart.design-system.view', \Simplysmart\Admiro\Enums\DesignSystemView::Notifications))" />
                         <p class="ss-field__error">{{ text('design_system.sample.error') }}</p>
                         <div class="ss-ds__row">
-                            <span class="ss-badge">{{ text('welcome.admiro_version', ['version' => \Simplysmart\Admiro\View\CoreVersion::current()]) }}</span>
+                            <span class="ss-badge">{{ text('welcome.version', ['version' => \Simplysmart\Admiro\View\CoreVersion::current()]) }}</span>
                             <span class="ss-badge">{{ text('design_system.not_for_production') }}</span>
                         </div>
                     </div>
