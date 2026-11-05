@@ -76,7 +76,7 @@ komendą `php artisan admiro:permissions:sync`. Strefa działa w organizacji ope
 | Organizacje (firmy i oddziały) i ich członkowie we wszystkich strefach | `admiro.organizations.index`, `admiro.organizations.members` | `organizations.view` |
 | Zakładanie, zmiany, włączanie i wyłączanie organizacji, usuwanie członków | `admiro.organizations.*` | `organizations.manage` |
 | Założenie właściciela strefy (strefy z `ZoneOwnerProvisioner`) | `admiro.owners.create`, `admiro.owners.store` | `owners.assign` |
-| Administratorzy i ich role | `admiro.administrators.index`, `admiro.administrators.roles.*` | `users.manage` |
+| Administratorzy i ich role (zadanie „Profile i uprawnienia” kreatora) | `admiro.onboarding.show` (`step=administrators`), `admiro.administrators.roles.*` | `users.manage` |
 | Dziennik zdarzeń z filtrami (strefa, zdarzenie, daty) | `admiro.audit.index` | `audit.view` |
 | Ustawienia: kraj, język i waluta domyślne, języki interfejsu (w granicach `APP_LOCALES`) | `admiro.settings.show` / `admiro.settings.update` | `settings.view` / `settings.manage` |
 | Słowniki krajów, języków i walut (włączanie i wyłączanie wpisów) | `admiro.dictionaries.index` / `admiro.dictionaries.toggle` | `settings.view` / `settings.manage` |

@@ -86,7 +86,7 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
             new NavigationGroup(text('admiro::navigation.groups.zones'), $this->items(
                 $this->itemIf(Permission::ZonesView, 'zones.index', 'admiro::admin.zones_title', 'zones', 'zones.*'),
                 $this->itemIf(Permission::OwnersAssign, 'owners.create', 'admiro::admin.owner_title', 'user-plus', 'owners.*'),
-                $this->itemIf(Permission::UsersManage, 'administrators.index', 'admiro::admin.administrators_title', 'shield-check', 'administrators.*'),
+                $this->itemIf(Permission::UsersManage, 'onboarding.show', 'admiro::admin.administrators_title', 'shield-check', 'administrators.*', ['step' => OnboardingStep::Administrators->value]),
             )),
             new NavigationGroup(text('admiro::navigation.groups.organizations'), $this->items(
                 $this->itemIf(Permission::OrganizationsView, 'organizations.index', 'admiro::admin.organizations_title', 'building', 'organizations.*'),

@@ -13,29 +13,26 @@ declare(strict_types=1);
 
 namespace Simplysmart\Admiro\Panel\Http\Controllers;
 
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
+use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
 use Simplysmart\Admiro\Panel\Http\AdminContext;
 use Simplysmart\Admiro\Panel\Http\ManagedAccounts;
 use Simplysmart\Admiro\Models\Organization;
-use Simplysmart\Admiro\Models\ZoneAccount;
 use Simplysmart\Admiro\Permissions\RoleAssignmentDenied;
 use Simplysmart\Admiro\Permissions\SystemRoleGrant;
 use Simplysmart\Admiro\Permissions\ZoneRoleAssignment;
-use Simplysmart\Admiro\Queries\Accounts\ZoneAccounts;
 use Simplysmart\Admiro\Queries\Permissions\ZoneRoleNames;
 
 /**
  * Administratorzy i ich role (`users.manage`), w organizacji operatora: nadawanie, odbieranie i przełączanie ról
  * przez ZoneRoleAssignment (bez eskalacji: nie nada się roli szerszej niż własne uprawnienia); własnych ról nie
- * zmienia się tu. Po zmianie wraca na stronę, z której przyszło żądanie (lista administratorów albo kreator).
+ * zmienia się tu. Po zmianie wraca na stronę, z której przyszło żądanie (zwykle zadanie „Profile i uprawnienia” kreatora, które zastąpiło listę
+ * administratorów), a bez niej — do tego zadania.
  */
 final readonly class AdministratorController
 {
-    private const int PER_PAGE = 25;
-
     public function __construct(
         private AdminContext $context,
         private ManagedAccounts $managed,
@@ -44,28 +41,6 @@ final readonly class AdministratorController
         private Redirector $redirect,
         private SystemRoleGrant $grants,
     ) {}
-
-    public function index(ZoneAccounts $accounts): View
-    {
-        $zone = $this->context->zone();
-        $page = $accounts->page($zone, null, self::PER_PAGE);
-        $roles = [];
-
-        foreach ($page->items() as $account) {
-            $token = $account->getRouteKey();
-
-            if ($account instanceof ZoneAccount && is_string($token)) {
-                $roles[$token] = $this->roles->of($account, Organization::OPERATOR_ID);
-            }
-        }
-
-        return view('admiro::panel.administrators.index', [
-            'administrators' => $page,
-            'roles' => $roles,
-            'availableRoles' => $this->roles->available($zone),
-            'self' => $this->context->admin(),
-        ]);
-    }
 
     public function assign(Request $request, string $account): RedirectResponse
     {
@@ -93,7 +68,7 @@ final readonly class AdministratorController
     private function change(string $token, string $role, bool $assign): RedirectResponse
     {
         $target = $this->managed->account($this->context->zone(), $token);
-        $back = $this->redirect->back(fallback: route($this->context->zone()->routeName('administrators.index')));
+        $back = $this->redirect->back(fallback: route($this->context->zone()->routeName('onboarding.show'), ['step' => OnboardingStep::Administrators->value]));
         $admin = $this->context->admin();
 
         if ($target->is($admin)) {

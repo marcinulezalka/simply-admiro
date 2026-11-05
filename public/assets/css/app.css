@@ -1575,18 +1575,8 @@ a.ss-onboarding-organizations__missing:hover {
 /*
  * .ss-onboarding-admins — zadanie „Profile i uprawnienia”: kafelki profili (ról) w siatce (__profiles, __profile:
  * ikona, nazwa, liczba uprawnień i osób) i wiersze administratorów (__rows, __row: osoba z awatarem — __person —
- * i role jako przełączniki z nazwą i ON / OFF — __roles, __role), odnośnik do pełnej listy (__all).
+ * i role jako przełączniki z nazwą i ON / OFF — __roles, __role), w arkuszach teczek „Administratorzy” i „Profile uprawnień”.
  */
-.ss-onboarding-admins {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ss-space-3);
-}
-
-.ss-onboarding-admins .ss-card__title {
-    margin: 0;
-}
-
 .ss-onboarding-admins__profiles {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
@@ -1658,10 +1648,6 @@ a.ss-onboarding-organizations__missing:hover {
     border-color: color-mix(in srgb, var(--ss-color-accent) 40%, var(--ss-color-border));
 }
 
-.ss-onboarding-admins__all {
-    align-self: flex-end;
-    font-size: 0.875rem;
-}
 
 /*
  * .ss-onboarding-languages — panel „Język interfejsu” w zadaniu „Języki” (na tle delikatna siatka kropek): nagłówek (__header), wiersze włączonych

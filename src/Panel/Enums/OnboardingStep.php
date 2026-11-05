@@ -33,7 +33,7 @@ enum OnboardingStep: string
     /**
      * Kroki wykonywane w samym kreatorze (trasa onboarding.show z parametrem kroku).
      */
-    public const array IN_WIZARD = [self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Audit, self::Organizations];
+    public const array IN_WIZARD = [self::Administrators, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Audit, self::Organizations];
 
     case Installation = 'installation';
     /** Profile i uprawnienia: role użytkowników i ich nadawanie, zaraz po instalacji (wartość zostaje, bo pod nią zapisany jest postęp). */
@@ -85,10 +85,9 @@ enum OnboardingStep: string
     {
         return match ($this) {
             self::Installation => 'dashboard',
-            self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Audit, self::Organizations => 'onboarding.show',
+            self::Administrators, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Audit, self::Organizations => 'onboarding.show',
             self::Legal => 'legal-documents.index',
             self::Owners => 'owners.create',
-            self::Administrators => 'administrators.index',
         };
     }
 

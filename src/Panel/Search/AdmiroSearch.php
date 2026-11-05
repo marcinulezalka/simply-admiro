@@ -214,16 +214,13 @@ final readonly class AdmiroSearch
         }
 
         $found = $this->accounts->search($this->context->zone(), $term, $limit + 1);
-        $inWizard = $this->context->can(OnboardingStep::Administrators->permission());
-        $list = $inWizard
-            ? $this->route('onboarding.show', ['step' => OnboardingStep::Administrators->value, 'q' => $term])
-            : $this->route('administrators.index');
+        $list = $this->route('onboarding.show', ['step' => OnboardingStep::Administrators->value, 'q' => $term]);
         $results = [];
 
         foreach (array_slice($found, 0, $limit) as $account) {
             $name = $account->getAttribute(AccountColumns::NAME);
             $token = $account->getRouteKey();
-            $results[] = new SearchResult(is_string($name) ? $name : '', $inWizard && is_string($token) ? $list . '#administrator-' . $token : $list, $account->emailAddress(), 'shield-check');
+            $results[] = new SearchResult(is_string($name) ? $name : '', is_string($token) ? $list . '#administrator-' . $token : $list, $account->emailAddress(), 'shield-check');
         }
 
         return new SearchResultGroup(text('admiro::search.groups.administrators'), $results, count($found) > $limit ? $list : null);
