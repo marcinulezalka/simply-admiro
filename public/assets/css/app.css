@@ -986,6 +986,58 @@ button.ss-badge:focus-visible {
     border-radius: var(--ss-radius-pill);
 }
 
+/* Ikona zadania w nagłówku karty otwiera dropdown z informacjami o zadaniu (numer, stan, ostatnia aktualizacja):
+   kafelek ikony jest przyciskiem, panel stoi pod nim, fakty w dwóch kolumnach (nazwa, wartość). */
+.ss-onboarding-wizard__info-toggle {
+    display: inline-flex;
+    border-radius: var(--ss-radius-control);
+    list-style: none;
+    cursor: pointer;
+}
+
+.ss-onboarding-wizard__info-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.ss-onboarding-wizard__info-toggle:hover .ss-icon--tile,
+.ss-onboarding-wizard__info[open] > .ss-onboarding-wizard__info-toggle .ss-icon--tile {
+    background: var(--ss-color-surface-muted);
+    color: var(--ss-color-text);
+}
+
+.ss-onboarding-wizard__info-toggle:focus-visible {
+    outline: 2px solid var(--ss-color-accent);
+    outline-offset: 2px;
+}
+
+.ss-onboarding-wizard__info-panel {
+    left: 0;
+    min-width: 17rem;
+}
+
+.ss-onboarding-wizard__facts {
+    display: grid;
+    gap: var(--ss-space-2);
+    margin: 0;
+    padding: 0 var(--ss-space-2) var(--ss-space-1);
+    font-size: 0.875rem;
+}
+
+.ss-onboarding-wizard__fact {
+    display: flex;
+    gap: var(--ss-space-3);
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ss-onboarding-wizard__fact dt {
+    color: var(--ss-color-muted);
+}
+
+.ss-onboarding-wizard__fact dd {
+    margin: 0;
+}
+
 /* Data zakończenia w plakietce stanu, po nazwie stanu, krojem mono. */
 .ss-onboarding-wizard__completed {
     margin-left: var(--ss-space-1);
