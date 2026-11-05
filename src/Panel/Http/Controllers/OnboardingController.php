@@ -122,6 +122,11 @@ final readonly class OnboardingController
     {
         $steps = $this->steps();
         $current = $this->step($step, $steps);
+
+        if ($current === OnboardingStep::Taxes) {
+            $this->progress->mark(OnboardingStep::Taxes->value);
+        }
+
         $data = [
             'wizardActions' => $navigation->wizardActions($current),
             'checklist' => $this->progress->checklist($steps),

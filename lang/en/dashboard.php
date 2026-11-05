@@ -221,7 +221,6 @@ return [
     'onboarding_taxes_standard' => 'Standard VAT',
     'onboarding_taxes_others' => 'Other rates',
     'onboarding_taxes_rates_tab' => 'VAT rates: :country',
-    'onboarding_taxes_details' => 'Rate details',
     'onboarding_taxes_default_country_hint' => 'The default country of the application — change it in the regional settings',
     'onboarding_settings_title' => 'Regional settings',
     'onboarding_settings_lead' => 'Choose the default country, currency and language, and the interface languages.',

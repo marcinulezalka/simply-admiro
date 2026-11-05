@@ -1956,13 +1956,6 @@ a.ss-folder__tab {
     background: var(--ss-color-surface-muted);
 }
 
-/* Ikona „Szczegóły stawek” w wierszu kraju zadania „Stawki podatkowe”; u kraju wybranego wypełniona kolorem akcentu. */
-.ss-icon-button.ss-onboarding-dictionary__details--selected {
-    border-color: var(--ss-color-accent);
-    background: var(--ss-color-accent);
-    color: var(--ss-color-on-accent);
-}
-
 /* Szersze pole formularza w jednym rzędzie (np. uwagi do stawki VAT) zabiera wolne miejsce. */
 .ss-inline-form__wide {
     flex: 1 1 14rem;
