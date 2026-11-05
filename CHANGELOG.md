@@ -47,6 +47,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Fixed
 
+- Krok „Kraje” onboardingu nie wywraca się na krajach, których strefy czasowe ICU podaje pod dawnymi nazwami (np. Argentyna `America/Buenos_Aires`, Indie `Asia/Calcutta`), a systemowa baza stref PHP ich nie zna: czas lokalny liczy przesunięcie z ICU.
 - Ikona w komunikacie `.ss-notice` ma rozmiar tekstu zamiast 2.5rem.
 - Autozapis formularza (`form[data-ss-autosubmit]`) działa też dla pól powiązanych z formularzem atrybutem `form`, a „Anuluj” w karcie dwustanowej nie wysyła zdarzenia zmiany dla niezmienionych pól (np. przełącznik z autozapisem w karcie nie przeładowuje strony).
 - Ekran zablokowanego konta: „Wyloguj” wygląda jak link pomocniczy kroku PIN, wyśrodkowany pod „Odblokuj”, a nie jak szary przycisk przeglądarki (`button.ss-link` bez stylów przycisku).

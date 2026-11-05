@@ -123,6 +123,8 @@ final readonly class DictionarySteps
     /**
      * Czas lokalny kraju teraz: strefy czasowe kraju z ICU (IntlTimeZone), najwcześniejszy i najpóźniejszy czas
      * spośród nich (jedna strefa — oba równe) i liczba różnych przesunięć; kraj bez stref w ICU — null.
+     * Przesunięcie liczy ICU, a czas dostaje stałe przesunięcie: ICU podaje strefy pod dawnymi nazwami
+     * (np. America/Buenos_Aires, Asia/Calcutta), których systemowa baza stref PHP może nie znać.
      *
      * @return array{zones: int, earliest: CarbonImmutable, latest: CarbonImmutable}|null
      */
@@ -132,9 +134,13 @@ final readonly class DictionarySteps
         $times = [];
 
         foreach (IntlTimeZone::createTimeZoneIDEnumeration(IntlTimeZone::TYPE_CANONICAL_LOCATION, $country->alpha_code_2) as $zone) {
-            if (is_string($zone)) {
-                $time = $now->setTimezone($zone);
-                $times[$time->getOffset()] = $time;
+            $timeZone = is_string($zone) ? IntlTimeZone::createTimeZone($zone) : null;
+            $rawOffset = $dstOffset = null;
+
+            if ($timeZone instanceof IntlTimeZone && $timeZone->getOffset($now->getTimestampMs(), false, $rawOffset, $dstOffset)
+                && is_int($rawOffset) && is_int($dstOffset)) {
+                $minutes = intdiv($rawOffset + $dstOffset, 60_000);
+                $times[$minutes] = $now->utcOffset($minutes);
             }
         }
 
