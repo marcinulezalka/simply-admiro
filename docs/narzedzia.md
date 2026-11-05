@@ -69,6 +69,8 @@ vendor/bin/composer-private --root=<katalog>
 
 Bez `private-packages.json` kończy się kodem 0 i nic nie robi (publiczny klon, CI). Zwykłe `composer install` / `update` usuwa paczki prywatne z `vendor/`, więc potem trzeba uruchomić narzędzie ponownie. W projekcie wygodnie podpiąć je jako skrypt: `"private:install": "@php vendor/bin/composer-private"`.
 
+Wyłączenie paczki prywatnej: usuń jej wpis z `private-packages.json` (gdy lista jest pusta, zostaw `{"require": {}}`) i uruchom `composer private:install`, jeśli zostały inne paczki, albo zwykłe `composer install`, gdy żadnej nie ma — narzędzie przy pustej liście nic nie robi, więc paczki nie usunie. Katalog paczki w `packages/` i jej tabele w bazie zostają. Manifest wdrożeniowy (`--deploy`) też czyta tę listę: wdrożenie z wyłączoną paczką usunie ją z serwera.
+
 ### Wdrożenie: paczki z repozytoriów git
 
 Lokalnie paczki z repozytoriów typu `path` (np. `packages/*/*`) są dowiązaniami, a `composer.lock` zapisuje je jako „z katalogu”. Na serwerze tych katalogów nie ma, więc tryb `--deploy` buduje osobny manifest wdrożeniowy:
