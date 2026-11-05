@@ -1960,6 +1960,13 @@ a.ss-folder__tab {
     flex: 1 1 14rem;
 }
 
+/* Rodzaj stawki VAT z ikoną wpisu domyślnego obok (stawka podstawowa obowiązująca dziś). */
+.ss-tax-rates__type {
+    display: inline-flex;
+    gap: var(--ss-space-2);
+    align-items: center;
+}
+
 /* Zakończenie obowiązującej stawki VAT w wierszu tabeli: data i mały przycisk obok siebie. */
 .ss-tax-rates__end {
     display: flex;

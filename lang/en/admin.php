@@ -96,6 +96,8 @@ return [
     'tax_rates_title' => 'VAT rates',
     'tax_rates_empty' => 'No rates.',
     'tax_rate_add' => 'New rate',
+    'tax_rate_default' => 'Default',
+    'tax_rate_default_hint' => 'The standard rate in force today — used by the regional settings and conversions. To change it, add a new standard rate from the chosen day: the previous one ends the day before.',
     'tax_rates_count' => 'Rates',
     'tax_rates_in_force' => 'In force today',
     'tax_rate_add_lead' => 'A new rate for :country from the chosen day; end the rate of that type in force in the rates folder.',

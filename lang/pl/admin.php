@@ -96,6 +96,8 @@ return [
     'tax_rates_title' => 'Stawki VAT',
     'tax_rates_empty' => 'Brak stawek.',
     'tax_rate_add' => 'Nowa stawka',
+    'tax_rate_default' => 'Domyślna',
+    'tax_rate_default_hint' => 'Stawka podstawowa obowiązująca dziś — używana w ustawieniach regionalnych i przeliczeniach. Aby ją zmienić, dodaj nową stawkę podstawową od wybranego dnia: poprzednia zakończy się dzień wcześniej.',
     'tax_rates_count' => 'Stawki',
     'tax_rates_in_force' => 'Obowiązujące dziś',
     'tax_rate_add_lead' => 'Nowa stawka dla kraju :country od wybranego dnia; obowiązującą stawkę tego rodzaju zakończ w teczce stawek.',

@@ -1,7 +1,7 @@
 {{-- Stawki VAT kraju w teczkach (.ss-folders, js/tabs.js) jak strona kursów walut: „Stawki VAT” — tabela panel/dictionaries/tax-rates-table (błąd zakończenia `rate_end` i `valid_to` w tej teczce), w stopce liczba stawek i obowiązujących dziś; z settings.manage także „Dodaj stawkę” — panel/dictionaries/tax-rate-form. Po błędzie dodania wybrana jest teczka dodania z błędami przy polach. $country: Country, $rates: Collection<TaxRate> (od najnowszych), $types: list<TaxRateType>, $canManage: bool. --}}
 @php($addOpen = $canManage && $errors->hasAny(['type', 'rate', 'valid_from', 'note']))
 @php($inForce = $rates->filter(static fn (\Simplysmart\Admiro\Models\Dictionaries\TaxRate $rate): bool => $rate->valid_from->lte(today()) && ($rate->valid_to === null || $rate->valid_to->gte(today())))->count())
-<x-admiro::zone.layout :title="text('admiro::admin.tax_rates_title') . ': ' . $country->translatedName()" :back="route('admiro.dictionaries.index', ['dictionary' => 'countries'])">
+<x-admiro::zone.layout :title="text('admiro::admin.tax_rates_title') . ': ' . $country->translatedName()" :back="route('admiro.dictionaries.index', ['dictionary' => 'countries'])" icon="invoice">
     <div class="ss-folders ss-tax-rates" data-ss-tabs>
         <div class="ss-folders__tabs" role="tablist" aria-label="{{ text('admiro::admin.tax_rates_title') }}" hidden data-ss-tabs-list>
             <button class="ss-folder__tab" type="button" role="tab" id="ss-tax-rates-list-title" aria-controls="ss-tax-rates-list" aria-selected="{{ $addOpen ? 'false' : 'true' }}" data-ss-tab><x-admiro::icon name="invoice" class="ss-folder__tab-icon" /><span class="ss-card__title">{{ text('admiro::admin.tax_rates_title') }}</span></button>
