@@ -85,6 +85,14 @@ return [
         'note' => 'Uwagi',
     ],
 
+    'measure_unit' => [
+        'name' => 'Nazwa',
+        'country_id' => 'Kraj',
+        'code' => 'Symbol',
+        'unece_code' => 'Kod UN/ECE',
+        'kind' => 'Rodzaj',
+    ],
+
     'organization_unit_type' => [
         'name' => 'Nazwa typu',
         'code' => 'Kod',

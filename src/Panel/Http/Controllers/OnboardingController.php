@@ -33,6 +33,7 @@ use Simplysmart\Admiro\Localization\LocaleRouting;
 use Simplysmart\Admiro\Localization\LocalizationSettings;
 use Simplysmart\Admiro\Localization\LocalizationSettingsRejected;
 use Simplysmart\Admiro\Localization\Dictionary;
+use Simplysmart\Admiro\Models\Dictionaries\Country;
 use Simplysmart\Admiro\Models\Dictionaries\Language;
 use Simplysmart\Admiro\Models\Organization;
 use Simplysmart\Admiro\Organizations\OrganizationBadges;
@@ -210,6 +211,11 @@ final readonly class OnboardingController
                     'ratePeriodChosen' => $request->filled('period'),
                 ];
             }
+        }
+
+        if ($current === OnboardingStep::Units) {
+            ['country' => $unitsCountry, 'units' => $units] = $dictionarySteps->units($request->string('units_country')->toString());
+            $data += ['term' => '', 'unitsCountry' => $unitsCountry, 'units' => $units, 'enabledCountries' => $dictionaries->entries(Dictionary::Countries)->filter(static fn(mixed $entry): bool => $entry instanceof Country && $entry->is_active === true)->values()];
         }
 
         if ($current === OnboardingStep::Administrators) {

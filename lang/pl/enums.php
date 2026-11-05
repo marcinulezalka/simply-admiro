@@ -67,6 +67,18 @@ return [
         'exempt' => 'Zwolniona (zw)',
     ],
 
+    'measure_unit_kind' => [
+        'count' => 'Sztuki',
+        'mass' => 'Masa',
+        'length' => 'Długość',
+        'area' => 'Powierzchnia',
+        'volume' => 'Objętość',
+        'time' => 'Czas',
+        'energy' => 'Energia',
+        'service' => 'Usługa',
+        'packaging' => 'Opakowanie',
+    ],
+
     'continent' => [
         'europe' => 'Europa',
         'asia' => 'Azja',

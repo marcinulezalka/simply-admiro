@@ -25,12 +25,14 @@ use Simplysmart\Admiro\Models\Dictionaries\Country;
 use Simplysmart\Admiro\Models\Dictionaries\Currency;
 use Simplysmart\Admiro\Models\Dictionaries\ExchangeRate;
 use Simplysmart\Admiro\Models\Dictionaries\Holiday;
+use Simplysmart\Admiro\Models\Dictionaries\MeasureUnit;
 use Simplysmart\Admiro\Models\Dictionaries\TaxRate;
 use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
 use Simplysmart\Admiro\Queries\Dictionaries\DictionaryList;
 use Simplysmart\Admiro\Queries\Dictionaries\DictionarySearch;
 use Simplysmart\Admiro\Queries\Dictionaries\ExchangeRatesOn;
 use Simplysmart\Admiro\Queries\Dictionaries\HolidaysIn;
+use Simplysmart\Admiro\Queries\Dictionaries\MeasureUnits;
 use Simplysmart\Admiro\Queries\Dictionaries\TaxRatesInForce;
 
 /**
@@ -67,6 +69,7 @@ final readonly class DictionarySteps
         private HolidaysIn $holidays,
         private ExchangeRatesOn $rates,
         private DefaultEntries $defaults,
+        private MeasureUnits $measureUnits,
     ) {}
 
     /**
@@ -143,6 +146,19 @@ final readonly class DictionarySteps
         $country = $this->activeCountry($code);
 
         return ['country' => $country, 'rates' => $country === null ? new SupportCollection() : $this->dictionaries->taxRates($country)];
+    }
+
+    /**
+     * Zadanie „Jednostki miar”: jednostki kraju wybranego na pasku (`$code` spośród włączonych; inaczej domyślny, a bez
+     * niego pierwszy włączony).
+     *
+     * @return array{country: Country|null, units: SupportCollection<int, MeasureUnit>}
+     */
+    public function units(string $code): array
+    {
+        $country = $this->activeCountry($code);
+
+        return ['country' => $country, 'units' => $country === null ? new SupportCollection() : $this->measureUnits->forCountry($country)];
     }
 
     /**

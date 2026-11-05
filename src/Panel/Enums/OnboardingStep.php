@@ -34,12 +34,12 @@ enum OnboardingStep: string
      * Kroki zamykane samym wejściem w kreator (OnboardingController::show()); dziennik zdarzeń zamyka też otwarcie jego
      * strony (Panel\Http\AuditLogPage).
      */
-    public const array CLOSED_ON_OPENING = [self::Administrators, self::Taxes, self::Organizations];
+    public const array CLOSED_ON_OPENING = [self::Administrators, self::Taxes, self::Units, self::Organizations];
 
     /**
      * Kroki wykonywane w samym kreatorze (trasa onboarding.show z parametrem kroku).
      */
-    public const array IN_WIZARD = [self::Administrators, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Audit, self::Organizations];
+    public const array IN_WIZARD = [self::Administrators, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Units, self::Audit, self::Organizations];
 
     case Installation = 'installation';
     /** Profile i uprawnienia: role użytkowników i ich nadawanie, zaraz po instalacji (wartość zostaje, bo pod nią zapisany jest postęp). */
@@ -53,6 +53,8 @@ enum OnboardingStep: string
     case Calendar = 'calendar';
     /** Stawki podatkowe włączonych krajów. */
     case Taxes = 'taxes';
+    /** Jednostki miar włączonych krajów (słownik `locale_measure_units`), zaraz po stawkach podatkowych. */
+    case Units = 'units';
     /** Dziennik zdarzeń: w kreatorze zaraz po stawkach podatkowych (dawne miejsce „Ustawień regionalnych”). */
     case Audit = 'audit';
     case Organizations = 'organizations';
@@ -75,7 +77,7 @@ enum OnboardingStep: string
     public function permission(): Permission
     {
         return match ($this) {
-            self::Installation, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Legal => Permission::SettingsManage,
+            self::Installation, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Units, self::Legal => Permission::SettingsManage,
             self::Organizations => Permission::OrganizationsManage,
             self::Owners => Permission::OwnersAssign,
             self::Administrators => Permission::UsersManage,
@@ -91,7 +93,7 @@ enum OnboardingStep: string
     {
         return match ($this) {
             self::Installation => 'dashboard',
-            self::Administrators, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Audit, self::Organizations => 'onboarding.show',
+            self::Administrators, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Units, self::Audit, self::Organizations => 'onboarding.show',
             self::Legal => 'legal-documents.index',
             self::Owners => 'owners.create',
         };
@@ -118,6 +120,7 @@ enum OnboardingStep: string
             self::Currencies => 'credit-card',
             self::Calendar => 'calendar',
             self::Taxes => 'invoice',
+            self::Units => 'ruler',
             self::Organizations => 'building',
             self::Administrators => 'id-card',
             self::Owners => 'user-plus',

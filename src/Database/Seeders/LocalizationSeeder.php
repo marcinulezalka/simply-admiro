@@ -16,12 +16,13 @@ namespace Simplysmart\Admiro\Database\Seeders;
 use Illuminate\Database\Seeder;
 
 /**
- * Słowniki lokalizacji w kolejności zależności: waluty i języki, potem kraje (linkują je), potem stawki VAT.
+ * Słowniki lokalizacji w kolejności zależności: waluty i języki, potem kraje (linkują je), potem stawki VAT i jednostki
+ * miar krajów.
  */
 final class LocalizationSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call([CurrenciesSeeder::class, LanguagesSeeder::class, CountriesSeeder::class, TaxRatesSeeder::class]);
+        $this->call([CurrenciesSeeder::class, LanguagesSeeder::class, CountriesSeeder::class, TaxRatesSeeder::class, MeasureUnitsSeeder::class]);
     }
 }

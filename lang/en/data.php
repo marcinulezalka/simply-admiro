@@ -85,6 +85,14 @@ return [
         'note' => 'Note',
     ],
 
+    'measure_unit' => [
+        'name' => 'Name',
+        'country_id' => 'Country',
+        'code' => 'Symbol',
+        'unece_code' => 'UN/ECE code',
+        'kind' => 'Kind',
+    ],
+
     'organization_unit_type' => [
         'name' => 'Type name',
         'code' => 'Code',

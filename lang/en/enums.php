@@ -67,6 +67,18 @@ return [
         'exempt' => 'Exempt',
     ],
 
+    'measure_unit_kind' => [
+        'count' => 'Count',
+        'mass' => 'Mass',
+        'length' => 'Length',
+        'area' => 'Area',
+        'volume' => 'Volume',
+        'time' => 'Time',
+        'energy' => 'Energy',
+        'service' => 'Service',
+        'packaging' => 'Packaging',
+    ],
+
     'continent' => [
         'europe' => 'Europe',
         'asia' => 'Asia',
