@@ -17,7 +17,12 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
+use Simplysmart\Admiro\Attributes\CustomAttribute;
+use Simplysmart\Admiro\Attributes\CustomAttributes;
+use Simplysmart\Admiro\Models\OrganizationUnitType;
+use Simplysmart\Admiro\Organizations\OrganizationUnitTypeManagement;
 use Simplysmart\Admiro\Panel\Enums\Permission;
+use Simplysmart\Admiro\Queries\Organizations\OrganizationUnitTypeList;
 use Simplysmart\Admiro\Panel\Http\AdminAudit;
 use Simplysmart\Admiro\Panel\Http\AdminContext;
 use Simplysmart\Admiro\Database\ColumnNames;
@@ -31,12 +36,20 @@ use Simplysmart\Admiro\Queries\Organizations\OrganizationList;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * Organizacje (firmy i oddziały): lista (`organizations.view`), zakładanie, zmiany, włączanie i wyłączanie
+ * Organizacje (firmy i oddziały): lista (`organizations.view`), zakładanie — nowa organizacja (najwyższy poziom) albo nowa
+ * podorganizacja (`kind=unit`: organizacja nadrzędna, typ jednostki ze słownika i pola tego typu — OrganizationUnitType::fields(),
+ * zapisane jako pola dodatkowe karty danych z nazwą typu jako grupą; typ ze strukturą wewnętrzną zakłada departament) —, zmiany, włączanie i wyłączanie
  * (`organizations.manage`; przełączenie wraca na stronę, z której przyszło — lista albo kreator onboardingu). Każda zmiana trafia do dziennika; członków obsługuje OrganizationMemberController,
  * a markę (logo, sygnet, ikona strony; karta w formularzu edycji) OrganizationBrandController.
  */
 final readonly class OrganizationController
 {
+    /** Rodzaj zakładanej organizacji (`kind`): podorganizacja z typem i polami typu. */
+    public const string KIND_UNIT = 'unit';
+
+    /** Pole formularza z wartościami pól typu podorganizacji (indeks = pozycja w OrganizationUnitType::fields()). */
+    public const string UNIT_FIELDS = 'unit_fields';
+
     public function __construct(
         private OrganizationList $organizations,
         private OrganizationManagement $management,
@@ -57,19 +70,40 @@ final readonly class OrganizationController
         ]);
     }
 
-    public function create(ActiveOrganizations $active): View
+    public function create(Request $request, ActiveOrganizations $active, OrganizationUnitTypeList $types): View
     {
-        return view('admiro::panel.organizations.form', ['organization' => null, 'parents' => $active->all()]);
+        $unit = $request->string('kind')->toString() === self::KIND_UNIT;
+        $available = $unit ? $types->active() : null;
+
+        return view('admiro::panel.organizations.form', [
+            'organization' => null,
+            'parents' => $active->all(),
+            'unit' => $unit,
+            'unitTypes' => $available,
+            'unitType' => $available === null ? null : ($types->findActive($request->string('type')->toString()) ?? $available->first()),
+            'parentToken' => $request->string('parent')->toString(),
+        ]);
     }
 
-    public function store(Request $request, ActiveOrganizations $active): RedirectResponse
+    public function store(Request $request, ActiveOrganizations $active, OrganizationUnitTypeList $types, OrganizationUnitTypeManagement $unitTypes, CustomAttributes $attributes): RedirectResponse
     {
-        [$data, $parent] = $this->validated($request, $active);
+        $unit = $request->string('kind')->toString() === self::KIND_UNIT;
+        [$data, $parent] = $this->validated($request, $active, $unit);
+        $type = $unit ? $types->findActive($request->string('type')->toString()) : null;
+
+        if ($unit && ($parent === null || $type === null)) {
+            return $this->rejected();
+        }
 
         try {
-            $organization = $this->management->create($data, $parent);
+            $organization = $type?->is_internal === true ? $this->management->createDepartment($data, $parent) : $this->management->create($data, $parent);
         } catch (OrganizationChangeRejected) {
             return $this->rejected();
+        }
+
+        if ($type !== null) {
+            $unitTypes->assign($organization, $type);
+            $attributes->save($organization, [CustomAttributes::DEFAULT_SECTION => $this->typeFields($type, $request->input(self::UNIT_FIELDS))]);
         }
 
         $this->audit->record('organization created', organizationId: $organization->id);
@@ -158,11 +192,16 @@ final readonly class OrganizationController
      *
      * @return array{OrganizationData, Organization|null}
      */
-    private function validated(Request $request, ActiveOrganizations $active): array
+    private function validated(Request $request, ActiveOrganizations $active, bool $unit = false): array
     {
         $validated = $request->validate([
             ...$this->form->rules(),
-            'parent' => ['nullable', 'string', 'max:' . Organization::TOKEN_LENGTH],
+            'parent' => [$unit ? 'required' : 'nullable', 'string', 'max:' . Organization::TOKEN_LENGTH],
+            ...($unit ? [
+                'type' => ['required', 'string'],
+                self::UNIT_FIELDS => ['nullable', 'array', 'max:' . CustomAttributes::MAX_ROWS],
+                self::UNIT_FIELDS . '.*' => ['nullable', 'string', 'max:' . CustomAttributes::VALUE_MAX],
+            ] : []),
         ]);
         $parent = is_string($validated['parent'] ?? null) ? $active->find($validated['parent']) : null;
 
@@ -172,6 +211,27 @@ final readonly class OrganizationController
     private function organization(string $token): Organization
     {
         return $this->organizations->find($token) ?? throw new NotFoundHttpException();
+    }
+
+    /**
+     * Pola typu podorganizacji jako pola dodatkowe karty danych: grupa — nazwa typu, nazwa — pole typu, wartość
+     * z formularza (po pozycji); pole bez wartości pominięte.
+     *
+     * @return list<CustomAttribute>
+     */
+    private function typeFields(OrganizationUnitType $type, mixed $values): array
+    {
+        $rows = [];
+
+        foreach ($type->fields() as $index => $field) {
+            $value = is_array($values) && is_string($values[$index] ?? null) ? trim($values[$index]) : '';
+
+            if ($value !== '') {
+                $rows[] = new CustomAttribute($type->name, $field, $value);
+            }
+        }
+
+        return $rows;
     }
 
     private function rejected(): RedirectResponse

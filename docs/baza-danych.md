@@ -408,7 +408,7 @@ i kolumn są w `Permissions\PermissionTables`.
 | Tabela | Model | Standard | Kolumny domenowe |
 | --- | --- | --- | --- |
 | `organizations` | `Models\Organization` | pełny, drzewo przez `parent_id` | `is_department`, `unit_type_id`, nazwa skrócona, dane firmy |
-| `organization_unit_types` | `Models\OrganizationUnitType` | pełny | `code` (unikalny), `number_prefix`, `icon`, `is_internal`, `is_public` |
+| `organization_unit_types` | `Models\OrganizationUnitType` | pełny | `code` (unikalny), `number_prefix`, `icon`, `is_internal`, `is_public`; `json_attributes.fields` — pola podorganizacji typu |
 | `permissions` | `Models\Permissions\Permission` | pełny | `guard_name` |
 | `roles` | `Models\Permissions\Role` | pełny | `organization_id` (null = rola globalna), `guard_name` |
 | `model_has_roles`, `model_has_permissions` | — (spatie) | łącząca | `role_id`/`permission_id`, `model_type`, `model_id`, `organization_id` |
@@ -417,7 +417,9 @@ i kolumn są w `Permissions\PermissionTables`.
 | `organization_members` | `Models\Permissions\OrganizationMember` | łącząca | `organization_id`, `model_type`, `model_id` |
 
 - **Typy jednostek:** słownik `organization_unit_types` (placówka, filia, poradnia, oddział, departament,
-  pracownia, zakład, dział administracyjny, dział wewnętrzny — domyślne w slotach 1–999 z
+  pracownia, zakład, rejestracja, jednostka ogólna, dział administracyjny, dział wewnętrzny — domyślne, z polami
+  podorganizacji w `json_attributes.fields` (`OrganizationUnitType::fields()`; przy zakładaniu podorganizacji ich wartości
+  trafiają do pól dodatkowych karty danych jednostki) — w slotach 1–999 z
   `Database\Seeders\OrganizationUnitTypeSeeder`, uruchamianego przez migrację) zarządza strefa administratorów
   (`unit-types.*`), a strefy czytają aktywne typy przez `Queries\Organizations\OrganizationUnitTypeList`. Typ jednostki
   ustawia tylko `Organizations\OrganizationUnitTypeManagement::assign()`; `is_internal` — struktura wewnętrzna,

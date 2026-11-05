@@ -29,6 +29,7 @@ return [
 
     'actions' => [
         'organization' => 'Nowa organizacja',
+        'sub_organization' => 'Nowa podorganizacja',
         'owner' => 'Nowy właściciel strefy',
         'language' => 'Słownik języków',
         'regional' => 'Ustawienia regionalne',

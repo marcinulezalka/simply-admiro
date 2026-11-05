@@ -29,6 +29,7 @@ return [
 
     'actions' => [
         'organization' => 'New organization',
+        'sub_organization' => 'New sub-organization',
         'owner' => 'New zone owner',
         'language' => 'Language dictionary',
         'regional' => 'Regional settings',

@@ -16,6 +16,7 @@ namespace Simplysmart\Admiro\Panel\Http;
 use Illuminate\Http\Request;
 use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
 use Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController;
+use Simplysmart\Admiro\Panel\Http\Controllers\OrganizationController;
 use Simplysmart\Admiro\Queries\Dictionaries\DefaultEntries;
 use Simplysmart\Admiro\Panel\Enums\Permission;
 use Simplysmart\Admiro\Panel\Enums\SearchScope;
@@ -145,6 +146,7 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
     {
         return $this->items(
             $this->itemIf(Permission::OrganizationsManage, 'organizations.create', 'admiro::search.actions.organization', 'building', 'organizations.create'),
+            $this->itemIf(Permission::OrganizationsManage, 'organizations.create', 'admiro::search.actions.sub_organization', 'grid', 'organizations.create', ['kind' => OrganizationController::KIND_UNIT]),
             $this->itemIf(Permission::OwnersAssign, 'owners.create', 'admiro::search.actions.owner', 'user-plus', 'owners.create'),
         );
     }

@@ -19,7 +19,9 @@ namespace Simplysmart\Admiro\Models;
  * (Queries\Organizations\OrganizationUnitTypeList). `code` — stały klucz typu; `number_prefix` — prefiks numeru
  * jednostki w widoku (np. `POR-`); `icon` — ikona z Organization::ICONS dla jednostek bez własnej;
  * `is_internal` — struktura wewnętrzna (np. księgowość, serwis): nie przyjmuje pacjentów; `is_public` — domyślna
- * widoczność nowej jednostki tego typu w publicznym grafiku. Jednostka wskazuje typ kolumną Organization::UNIT_TYPE_ID.
+ * widoczność nowej jednostki tego typu w publicznym grafiku; `json_attributes.fields` — nazwy pól, które uzupełnia się przy
+ * zakładaniu podorganizacji tego typu (fields(); zapisane potem jako pola dodatkowe jednostki). Jednostka wskazuje typ
+ * kolumną Organization::UNIT_TYPE_ID.
  *
  * @property string $code
  * @property string $number_prefix
@@ -33,6 +35,9 @@ final class OrganizationUnitType extends DataModel
 
     /** Najdłuższy prefiks numeru (kolumna `number_prefix`). */
     public const int PREFIX_MAX_LENGTH = 8;
+
+    /** Klucz listy pól typu w `json_attributes`. */
+    public const string FIELDS = 'fields';
 
     protected $table = self::TABLE;
 
@@ -49,6 +54,18 @@ final class OrganizationUnitType extends DataModel
     public function iconName(): string
     {
         return in_array($this->icon, Organization::ICONS, true) ? $this->icon : Organization::ICONS[0];
+    }
+
+    /**
+     * Nazwy pól uzupełnianych przy zakładaniu podorganizacji tego typu (`json_attributes.fields`), bez pustych i powtórzeń.
+     *
+     * @return list<string>
+     */
+    public function fields(): array
+    {
+        $fields = ($this->json_attributes ?? [])[self::FIELDS] ?? [];
+
+        return is_array($fields) ? array_values(array_unique(array_filter(array_map(static fn(mixed $field): string => is_string($field) ? trim($field) : '', $fields), static fn(string $field): bool => $field !== ''))) : [];
     }
 
     /**

@@ -20,8 +20,9 @@ use Simplysmart\Admiro\Models\OrganizationUnitType;
 
 /**
  * Domyślne typy jednostek organizacyjnych w slotach 1–999 (IdSlots::next()): placówka, filia, poradnia, oddział,
- * departament, pracownia, zakład oraz struktura wewnętrzna — dział administracyjny i dział wewnętrzny. Seeder
- * referencyjny, idempotentny po `code`: brakujący typ dodaje, a typu zmienionego w panelu nie nadpisuje.
+ * departament, pracownia, zakład, rejestracja, jednostka ogólna oraz struktura wewnętrzna — dział administracyjny i dział
+ * wewnętrzny — z polami podorganizacji (FIELDS). Seeder referencyjny, idempotentny po `code`: brakujący typ dodaje, a typu
+ * zmienionego w panelu nie nadpisuje.
  */
 final class OrganizationUnitTypeSeeder extends Seeder
 {
@@ -40,6 +41,27 @@ final class OrganizationUnitTypeSeeder extends Seeder
         'zaklad' => ['Zakład', 'ZAK-', 'clipboard', false],
         'administracja' => ['Dział administracyjny', 'ADM-', 'users', true],
         'dzial' => ['Dział wewnętrzny', 'DZW-', 'settings', true],
+        'rejestracja' => ['Rejestracja', 'REJ-', 'book-open', false],
+        'ogolna' => ['Jednostka ogólna', 'JED-', 'grid', false],
+    ];
+
+    /**
+     * Pola uzupełniane przy zakładaniu podorganizacji typu (`json_attributes.fields`, OrganizationUnitType::fields()).
+     *
+     * @var array<string, list<string>>
+     */
+    public const array FIELDS = [
+        'placowka' => ['Kod resortowy', 'Godziny otwarcia'],
+        'filia' => ['Godziny otwarcia'],
+        'poradnia' => ['Specjalność', 'Kod resortowy (część VIII)', 'Godziny przyjęć'],
+        'oddzial' => ['Specjalność', 'Liczba łóżek'],
+        'departament' => ['Kierownik'],
+        'pracownia' => ['Zakres badań'],
+        'zaklad' => ['Kierownik'],
+        'administracja' => ['Kierownik', 'Lokalizacja'],
+        'dzial' => ['Kierownik', 'Lokalizacja'],
+        'rejestracja' => ['Telefon rejestracji', 'Godziny pracy', 'Lokalizacja'],
+        'ogolna' => ['Opis'],
     ];
 
     public function __construct(
@@ -67,6 +89,7 @@ final class OrganizationUnitTypeSeeder extends Seeder
                 'is_public' => ! $internal,
                 ColumnNames::IS_ACTIVE => true,
                 ColumnNames::SORT_ORDER => $order,
+                ColumnNames::JSON_ATTRIBUTES => [OrganizationUnitType::FIELDS => self::FIELDS[$code]],
             ])->save();
         }
     }
