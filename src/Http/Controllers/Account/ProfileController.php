@@ -18,6 +18,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
 use Illuminate\Validation\Rule;
+use Simplysmart\Admiro\Auth\AccountKey;
+use Simplysmart\Admiro\Queries\Audit\AuditLog;
 use Simplysmart\Admiro\Contracts\CurrentAccount;
 use Simplysmart\Admiro\Contracts\CurrentOrganization;
 use Simplysmart\Admiro\Contracts\CurrentZone;
@@ -37,6 +39,9 @@ use Simplysmart\Admiro\Queries\Permissions\ZoneRoleNames;
  */
 final readonly class ProfileController
 {
+    /** Najwięcej ostatnich zdarzeń konta w prawej kolumnie profilu. */
+    public const int EVENTS = 20;
+
     public const string NAME_FIELD = 'name';
 
     public const string COLOR_FIELD = 'avatar_color';
@@ -52,13 +57,14 @@ final readonly class ProfileController
         private AccountLocale $locale,
     ) {}
 
-    public function show(ActiveMemberships $memberships, ZoneRoleNames $roles, CurrentOrganization $organization): View
+    public function show(ActiveMemberships $memberships, ZoneRoleNames $roles, CurrentOrganization $organization, AuditLog $audit): View
     {
         $zone = $this->zone->get();
         $profile = $this->current->require();
 
         return view('admiro::account.profile', [
             'profile' => $profile,
+            'events' => $audit->forAccount($zone->name, AccountKey::of($profile), self::EVENTS),
             'colors' => AvatarColor::cases(),
             'locales' => $this->locale->isSelectable() ? $this->locale->choices() : [],
             'currentLocale' => $this->locale->of($profile),

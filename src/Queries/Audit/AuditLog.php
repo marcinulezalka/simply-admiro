@@ -15,6 +15,7 @@ namespace Simplysmart\Admiro\Queries\Audit;
 
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Carbon;
 use Simplysmart\Admiro\Database\LikePattern;
 use Simplysmart\Admiro\Models\AuditEvent;
@@ -69,6 +70,26 @@ final class AuditLog
         $query->orderByDesc('id');
 
         return $query->paginate($perPage)->withQueryString();
+    }
+
+    /**
+     * Ostatnie zdarzenia konta w strefie (od najnowszych): jego własne (`account_id`, np. logowania, PIN, urządzenia)
+     * i wykonane przez nie (`actor_zone`, `actor_id`, np. zmiany ról), do profilu konta.
+     *
+     * @return Collection<int, AuditEvent>
+     */
+    public function forAccount(string $zone, int|string $accountId, int $limit): Collection
+    {
+        $id = (string) $accountId;
+        $query = AuditEvent::query();
+        $query->where(static function (Builder $match) use ($zone, $id): void {
+            $match->where(static fn(Builder $own): Builder => $own->where('zone', $zone)->where('account_id', $id))
+                ->orWhere(static fn(Builder $acted): Builder => $acted->where('actor_zone', $zone)->where('actor_id', $id));
+        });
+        $query->orderByDesc('id');
+        $query->limit($limit);
+
+        return $query->get();
     }
 
     /**

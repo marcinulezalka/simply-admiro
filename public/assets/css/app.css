@@ -2251,23 +2251,91 @@ a.ss-folder__tab {
     min-width: 0;
 }
 
-/* Formularz obejmujący kilka teczek (np. profil konta: dane i wygląd zapisywane razem) nie jest osobnym pudełkiem:
-   teczki w nim układają się jak bezpośrednie dzieci .ss-folders, a pierwsza zakładka styka się z wybraną teczką. */
-.ss-folders__form {
-    display: contents;
+/*
+ * Profil konta (account/profile): treść w dwóch kolumnach (.ss-profile-layout — od 80rem główna i prawa kolumna
+ * zdarzeń o stałej szerokości, węziej jedna pod drugą); wizytówka konta na motywie wizytówki (.ss-business-card)
+ * z dużym awatarem obok danych; zdarzenia konta jako lista z cienką linią między wpisami.
+ */
+.ss-profile-layout {
+    display: grid;
+    gap: var(--ss-space-6);
+    align-items: start;
 }
 
-.ss-folders__tabs:not([hidden]) ~ .ss-folders__form > .ss-folder > .ss-folder__back {
-    border-top-left-radius: 0;
+@media (min-width: 80rem) {
+    .ss-profile-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+    }
 }
 
-/* Arkusz formularza w teczce (np. profil konta): pola na białej karcie o czytelnej szerokości zamiast na kropkach. */
-.ss-profile__sheet {
-    max-width: 40rem;
-    padding: var(--ss-space-4);
-    border: 1px solid var(--ss-color-border);
-    border-radius: var(--ss-radius-control);
-    background: var(--ss-color-surface);
+.ss-profile-layout__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ss-space-6);
+    min-width: 0;
+}
+
+.ss-business-card.ss-profile-card {
+    display: flex;
+    flex-direction: row;
+    min-height: 0;
+    gap: var(--ss-space-5, 1.25rem);
+    align-items: center;
+}
+
+.ss-profile-card__identity {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ss-space-1);
+    min-width: 0;
+}
+
+.ss-profile-card__kicker {
+    color: var(--ss-color-muted);
+    font-family: var(--ss-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.ss-profile-card__name {
+    font-family: var(--ss-font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+}
+
+.ss-profile-card__line {
+    overflow-wrap: anywhere;
+}
+
+.ss-profile__color {
+    display: inline-flex;
+    gap: var(--ss-space-2);
+    align-items: center;
+}
+
+.ss-profile-events {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ss-profile-events__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: var(--ss-space-2) 0;
+}
+
+.ss-profile-events__item + .ss-profile-events__item {
+    border-top: 1px solid var(--ss-color-border);
+}
+
+.ss-profile-events__name {
+    font-size: 0.875rem;
+    font-weight: 500;
 }
 
 /* Jedyna zakładka teczki jako nagłówek (np. zadania słownikowe kreatora): bez kursora przycisku. */
