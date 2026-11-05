@@ -27,6 +27,6 @@ enum Role: string
     /** Właściciel systemu: wszystko poza zarządzaniem superadministratorami i konserwacją. */
     case Owner = 'owner';
 
-    /** Superadministrator: wszystkie uprawnienia. */
+    /** Hero: wszystkie uprawnienia. */
     case Hero = 'hero';
 }

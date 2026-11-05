@@ -17,7 +17,7 @@ return [
         'guest' => 'Guest',
         'support' => 'Technical support',
         'owner' => 'System owner',
-        'hero' => 'Super administrator',
+        'hero' => 'Hero',
     ],
 
 ];

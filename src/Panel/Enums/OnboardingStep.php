@@ -36,6 +36,8 @@ enum OnboardingStep: string
     public const array IN_WIZARD = [self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Audit, self::Organizations];
 
     case Installation = 'installation';
+    /** Profile i uprawnienia: role użytkowników i ich nadawanie, zaraz po instalacji (wartość zostaje, bo pod nią zapisany jest postęp). */
+    case Administrators = 'administrators';
     case Languages = 'languages';
     /** Kraje: włączone kraje (waluta, UE, dni wolne, VAT). */
     case Countries = 'countries';
@@ -48,8 +50,6 @@ enum OnboardingStep: string
     /** Dziennik zdarzeń: w kreatorze zaraz po stawkach podatkowych (dawne miejsce „Ustawień regionalnych”). */
     case Audit = 'audit';
     case Organizations = 'organizations';
-    /** Profile i uprawnienia: role użytkowników i ich nadawanie (wartość zostaje, bo pod nią zapisany jest postęp). */
-    case Administrators = 'administrators';
     case Owners = 'owners';
     case Legal = 'legal';
 

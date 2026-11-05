@@ -17,7 +17,7 @@ return [
         'guest' => 'Gość',
         'support' => 'Wsparcie techniczne',
         'owner' => 'Właściciel systemu',
-        'hero' => 'Superadministrator',
+        'hero' => 'Hero',
     ],
 
 ];
