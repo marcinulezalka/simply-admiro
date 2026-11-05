@@ -226,6 +226,7 @@ return [
     'onboarding_audit_lead' => 'Look into the log: sign-ins, lockouts, role changes and administrator actions in one place.',
     'onboarding_audit_search_label' => 'Search the log',
     'onboarding_audit_periods' => 'Date range',
+    'onboarding_audit_details' => 'Detailed search',
     'onboarding_legal_title' => 'Legal documents',
     'onboarding_legal_lead' => 'Finally, publish the cookie policy, the privacy policy and the GDPR notice before you invite the first users.',
     'onboarding_organizations_title' => 'Organizations',

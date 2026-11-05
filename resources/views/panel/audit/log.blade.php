@@ -1,8 +1,9 @@
-{{-- Teczka dziennika zdarzeń (.ss-folders) na stronie dziennika i w zadaniu „Dziennik zdarzeń” kreatora. Wyszukiwanie zaawansowane to jeden wiersz filtrów pod nagłówkami kolumn tabeli (kiedy: od i do, zdarzenie z czytelną nazwą, strefa — kompaktowe pola .ss-folder__filter powiązane atrybutem form z ukrytym formularzem GET #ss-audit-filters na $action, wysyłanym od razu po zmianie, data-ss-autosubmit; bez skryptu przycisk w ostatniej kolumnie), fraza `q` zostaje w nim jako ukryte pole. Pasek: na stronie dziennika ($search) wyszukiwarka frazy i zakresy dat (rok, miesiąc, tydzień, dzień — AuditLogPage::periods()), w kreatorze — gdzie wyszukiwarka i zakresy są w nagłówku karty — tylko „Wyczyść filtry”, gdy któryś jest ustawiony. Arkusz: tabela (kiedy, zdarzenie, strefa, konto, kto, organizacja, IP, kontekst) ze stronicowaniem; stopka: liczba wpisów i strona. $entries: LengthAwarePaginator<AuditEvent>, $events: list<string>, $zones: list<ZoneDefinition>, $filters: array{q: ?string, zone: ?string, event: ?string, from: ?string, to: ?string}, $action: string, $search: bool (domyślnie true), $periods: list<NavigationItem> (tylko z $search). --}}
+{{-- Teczka dziennika zdarzeń (.ss-folders) na stronie dziennika i w zadaniu „Dziennik zdarzeń” kreatora. Wyszukiwanie szczegółowe (kiedy: od i do, zdarzenie z czytelną nazwą, strefa — panel/audit/filter-field, pola powiązane atrybutem form z ukrytym formularzem GET #ss-audit-filters na $action, wysyłanym od razu po zmianie, data-ss-autosubmit; fraza `q` zostaje w nim jako ukryte pole) stoi z $filterRow (strona dziennika) jako jeden wiersz pod nagłówkami kolumn tabeli z przyciskiem zapasowym w ostatniej kolumnie, a bez niego (kreator) — w menu błyskawicy wyszukiwarki zadania. Pasek: na stronie dziennika ($search) wyszukiwarka frazy i zakresy dat (rok, miesiąc, tydzień, dzień — AuditLogPage::periods()), w kreatorze — gdzie wyszukiwarka i zakresy są w nagłówku karty — tylko „Wyczyść filtry”, gdy któryś jest ustawiony. Arkusz: tabela (kiedy, zdarzenie, strefa, konto, kto, organizacja, IP, kontekst) ze stronicowaniem; stopka: liczba wpisów i strona. $entries: LengthAwarePaginator<AuditEvent>, $events: list<string>, $zones: list<ZoneDefinition>, $filters: array{q: ?string, zone: ?string, event: ?string, from: ?string, to: ?string}, $action: string, $search, $filterRow: bool (domyślnie true), $periods: list<NavigationItem> (tylko z $search). --}}
 @php
     $byName = collect($zones)->keyBy('name');
     $column = static fn (string $name): string => text_data(\Simplysmart\Admiro\Models\AuditEvent::class, $name);
     $search ??= true;
+    $filterRow ??= true;
     $periods ??= [];
     $filtered = array_filter($filters) !== [];
 @endphp
@@ -49,38 +50,17 @@
                                     <th scope="col">{{ $column($name) }}</th>
                                 @endforeach
                             </tr>
-                            <tr class="ss-audit__filter-row">
-                                <td>
-                                    <span class="ss-audit__dates">
-                                        <label class="ss-sr-only" for="ss-audit-from">{{ text('admiro::admin.audit_from') }}</label>
-                                        <input class="ss-input ss-folder__filter" id="ss-audit-from" name="from" type="date" value="{{ $filters['from'] }}" title="{{ text('admiro::admin.audit_from') }}" form="ss-audit-filters">
-                                        <label class="ss-sr-only" for="ss-audit-to">{{ text('admiro::admin.audit_to') }}</label>
-                                        <input class="ss-input ss-folder__filter" id="ss-audit-to" name="to" type="date" value="{{ $filters['to'] }}" title="{{ text('admiro::admin.audit_to') }}" form="ss-audit-filters">
-                                    </span>
-                                </td>
-                                <td>
-                                    <label class="ss-sr-only" for="ss-audit-event">{{ $column('event') }}</label>
-                                    <select class="ss-input ss-folder__filter" id="ss-audit-event" name="event" form="ss-audit-filters">
-                                        <option value="">{{ text('audit.all_events') }}</option>
-                                        @foreach ($events as $event)
-                                            <option value="{{ $event }}" @selected($filters['event'] === $event)>{{ \Simplysmart\Admiro\View\AuditEventLabel::of($event) }}</option>
-                                        @endforeach
-                                    </select>
-                                </td>
-                                <td>
-                                    <label class="ss-sr-only" for="ss-audit-zone">{{ $column('zone') }}</label>
-                                    <select class="ss-input ss-folder__filter" id="ss-audit-zone" name="zone" form="ss-audit-filters">
-                                        <option value="">—</option>
-                                        @foreach ($zones as $auditZone)
-                                            <option value="{{ $auditZone->name }}" @selected($filters['zone'] === $auditZone->name)>{{ $auditZone->name }}</option>
-                                        @endforeach
-                                    </select>
-                                </td>
-                                <td colspan="4"></td>
-                                <td class="ss-audit__filter-submit">
-                                    <button class="ss-button ss-button--sm" type="submit" form="ss-audit-filters" data-ss-autosubmit-fallback><x-admiro::icon name="search" class="ss-button__icon" />{{ text_action('filter') }}</button>
-                                </td>
-                            </tr>
+                            @if ($filterRow)
+                                <tr class="ss-audit__filter-row">
+                                    <td>@include('admiro::panel.audit.filter-field', ['field' => 'dates', 'labelled' => false, 'idPrefix' => 'ss-audit'])</td>
+                                    <td>@include('admiro::panel.audit.filter-field', ['field' => 'event', 'labelled' => false, 'idPrefix' => 'ss-audit'])</td>
+                                    <td>@include('admiro::panel.audit.filter-field', ['field' => 'zone', 'labelled' => false, 'idPrefix' => 'ss-audit'])</td>
+                                    <td colspan="4"></td>
+                                    <td class="ss-audit__filter-submit">
+                                        <button class="ss-button ss-button--sm" type="submit" form="ss-audit-filters" data-ss-autosubmit-fallback><x-admiro::icon name="search" class="ss-button__icon" />{{ text_action('filter') }}</button>
+                                    </td>
+                                </tr>
+                            @endif
                         </thead>
                         <tbody>
                             @forelse ($entries as $entry)

@@ -1978,6 +1978,18 @@ a.ss-folder__tab {
     text-align: end;
 }
 
+/* Wyszukiwanie szczegółowe dziennika w menu błyskawicy (kreator): pola z etykietami jedno pod drugim, przycisk na dole. */
+.ss-audit__menu-filters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ss-space-2);
+    padding: 0 var(--ss-space-2) var(--ss-space-2);
+}
+
+.ss-audit__menu-filters .ss-folder__filter {
+    width: 100%;
+}
+
 .ss-audit__periods {
     display: flex;
     flex-wrap: wrap;

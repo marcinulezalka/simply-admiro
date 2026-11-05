@@ -226,6 +226,7 @@ return [
     'onboarding_audit_lead' => 'Zajrzyj do dziennika: logowania, blokady, zmiany ról i akcje administratorów w jednym miejscu.',
     'onboarding_audit_search_label' => 'Szukaj w dzienniku',
     'onboarding_audit_periods' => 'Zakres dat',
+    'onboarding_audit_details' => 'Wyszukiwanie szczegółowe',
     'onboarding_legal_title' => 'Dokumenty prawne',
     'onboarding_legal_lead' => 'Na koniec opublikuj politykę cookies, politykę prywatności i klauzulę RODO, zanim zaprosisz pierwszych użytkowników.',
     'onboarding_organizations_title' => 'Organizacje',
