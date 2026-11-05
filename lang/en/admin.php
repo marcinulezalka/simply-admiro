@@ -79,6 +79,7 @@ return [
     'audit_from' => 'From',
     'audit_to' => 'To',
     'audit_empty' => 'No events.',
+    'audit_count' => 'Entries',
     'settings_title' => 'System settings',
     'settings_country' => 'Default country',
     'settings_currency' => 'Default currency',

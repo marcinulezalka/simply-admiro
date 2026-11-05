@@ -222,8 +222,6 @@ return [
     'onboarding_taxes_others' => 'Pozostałe stawki',
     'onboarding_taxes_rates_tab' => 'Stawki VAT: :country',
     'onboarding_taxes_default_country_hint' => 'Kraj domyślny aplikacji — zmienisz go w ustawieniach regionalnych',
-    'onboarding_settings_title' => 'Ustawienia regionalne',
-    'onboarding_settings_lead' => 'Wybierz kraj, walutę i język domyślny oraz języki interfejsu.',
     'onboarding_audit_title' => 'Dziennik zdarzeń',
     'onboarding_audit_lead' => 'Zajrzyj do dziennika: logowania, blokady, zmiany ról i akcje administratorów w jednym miejscu.',
     'onboarding_legal_title' => 'Dokumenty prawne',

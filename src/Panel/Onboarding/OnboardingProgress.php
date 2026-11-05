@@ -32,6 +32,12 @@ final class OnboardingProgress
 
     public const string DATES_ATTRIBUTE = 'onboarding_completed_at';
 
+    /**
+     * Kamień milowy zapisanych ustawień regionalnych (kraj, język i waluta domyślne — `settings updated`); nie zamyka
+     * żadnego kroku, ale „Języki” pokazują po nim ustawienia regionalne języka domyślnego jako zapisane, nie propozycję.
+     */
+    public const string REGIONAL_MILESTONE = 'settings';
+
     public function mark(string $milestone): void
     {
         $operator = Organization::query()->find(Organization::OPERATOR_ID);
@@ -44,6 +50,16 @@ final class OnboardingProgress
         $attributes[self::ATTRIBUTE] = [...$this->milestonesOf($operator), $milestone];
         $attributes[self::DATES_ATTRIBUTE] = [...$this->datesOf($operator), $milestone => CarbonImmutable::now()->toIso8601String()];
         $operator->forceFill(['json_attributes' => $attributes])->save();
+    }
+
+    /**
+     * Czy kamień milowy jest zapisany (np. REGIONAL_MILESTONE).
+     */
+    public function isMarked(string $milestone): bool
+    {
+        $operator = Organization::query()->find(Organization::OPERATOR_ID);
+
+        return $operator !== null && in_array($milestone, $this->milestonesOf($operator), true);
     }
 
     /**

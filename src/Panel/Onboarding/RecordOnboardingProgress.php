@@ -49,7 +49,7 @@ final readonly class RecordOnboardingProgress
 
         return match ($event->action) {
             OnboardingStep::CONFIRMED_ACTION => $event->context['step'] === OnboardingStep::Languages->value ? OnboardingStep::Languages->value : null,
-            'settings updated' => OnboardingStep::Settings->value,
+            'settings updated' => OnboardingProgress::REGIONAL_MILESTONE,
             'dictionary entry enabled', 'dictionary entry disabled' => match ($event->context['dictionary'] ?? null) {
                 'languages' => OnboardingStep::Languages->value,
                 'countries' => OnboardingStep::Countries->value,

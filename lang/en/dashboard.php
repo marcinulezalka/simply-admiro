@@ -222,8 +222,6 @@ return [
     'onboarding_taxes_others' => 'Other rates',
     'onboarding_taxes_rates_tab' => 'VAT rates: :country',
     'onboarding_taxes_default_country_hint' => 'The default country of the application — change it in the regional settings',
-    'onboarding_settings_title' => 'Regional settings',
-    'onboarding_settings_lead' => 'Choose the default country, currency and language, and the interface languages.',
     'onboarding_audit_title' => 'Audit log',
     'onboarding_audit_lead' => 'Look into the log: sign-ins, lockouts, role changes and administrator actions in one place.',
     'onboarding_legal_title' => 'Legal documents',

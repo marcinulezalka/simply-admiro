@@ -33,7 +33,7 @@ enum OnboardingStep: string
     /**
      * Kroki wykonywane w samym kreatorze (trasa onboarding.show z parametrem kroku).
      */
-    public const array IN_WIZARD = [self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Organizations];
+    public const array IN_WIZARD = [self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Audit, self::Organizations];
 
     case Installation = 'installation';
     case Languages = 'languages';
@@ -45,12 +45,12 @@ enum OnboardingStep: string
     case Calendar = 'calendar';
     /** Stawki podatkowe włączonych krajów. */
     case Taxes = 'taxes';
-    case Settings = 'settings';
+    /** Dziennik zdarzeń: w kreatorze zaraz po stawkach podatkowych (dawne miejsce „Ustawień regionalnych”). */
+    case Audit = 'audit';
     case Organizations = 'organizations';
     /** Profile i uprawnienia: role użytkowników i ich nadawanie (wartość zostaje, bo pod nią zapisany jest postęp). */
     case Administrators = 'administrators';
     case Owners = 'owners';
-    case Audit = 'audit';
     case Legal = 'legal';
 
     /**
@@ -69,7 +69,7 @@ enum OnboardingStep: string
     public function permission(): Permission
     {
         return match ($this) {
-            self::Installation, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Settings, self::Legal => Permission::SettingsManage,
+            self::Installation, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Legal => Permission::SettingsManage,
             self::Organizations => Permission::OrganizationsManage,
             self::Owners => Permission::OwnersAssign,
             self::Administrators => Permission::UsersManage,
@@ -78,19 +78,17 @@ enum OnboardingStep: string
     }
 
     /**
-     * Krótka nazwa trasy strefy, na której wykonuje się krok (języki, kraje, waluty, kalendarz, stawki podatkowe i organizacje
-     * w samym kreatorze, pozostałe na swoich stronach).
+     * Krótka nazwa trasy strefy, na której wykonuje się krok (języki, kraje, waluty, kalendarz, stawki podatkowe, dziennik
+     * zdarzeń i organizacje w samym kreatorze, pozostałe na swoich stronach).
      */
     public function route(): string
     {
         return match ($this) {
             self::Installation => 'dashboard',
-            self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Organizations => 'onboarding.show',
-            self::Settings => 'settings.show',
+            self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Audit, self::Organizations => 'onboarding.show',
             self::Legal => 'legal-documents.index',
             self::Owners => 'owners.create',
             self::Administrators => 'administrators.index',
-            self::Audit => 'audit.index',
         };
     }
 
@@ -115,7 +113,6 @@ enum OnboardingStep: string
             self::Currencies => 'credit-card',
             self::Calendar => 'calendar',
             self::Taxes => 'invoice',
-            self::Settings => 'locale',
             self::Organizations => 'building',
             self::Administrators => 'id-card',
             self::Owners => 'user-plus',
@@ -128,7 +125,7 @@ enum OnboardingStep: string
      * Kamienie milowe, które razem zamykają krok; dokumenty prawne wymagają publikacji każdego dokumentu
      * z LegalDocumentType (polityka cookies, polityka prywatności, RODO). Instalacja systemu z kontem hero nie ma żadnego: robi ją wdrożenie, zanim ktokolwiek
      * wejdzie do panelu, więc krok 1 jest zrobiony od początku. Dziennik zdarzeń zamyka pierwsze otwarcie dziennika
-     * (AuditController).
+     * (strona dziennika albo zadanie w kreatorze, Panel\Http\AuditLogPage).
      *
      * @return list<string>
      */

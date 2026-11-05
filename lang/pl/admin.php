@@ -79,6 +79,7 @@ return [
     'audit_from' => 'Od',
     'audit_to' => 'Do',
     'audit_empty' => 'Brak zdarzeń.',
+    'audit_count' => 'Wpisy',
     'settings_title' => 'Ustawienia systemu',
     'settings_country' => 'Kraj domyślny',
     'settings_currency' => 'Waluta domyślna',

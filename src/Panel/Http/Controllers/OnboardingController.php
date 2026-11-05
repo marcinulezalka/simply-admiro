@@ -42,6 +42,7 @@ use Simplysmart\Admiro\Panel\Enums\RatePeriod;
 use Simplysmart\Admiro\Panel\Enums\Permission;
 use Simplysmart\Admiro\Panel\Http\AdminAudit;
 use Simplysmart\Admiro\Panel\Http\AdminContext;
+use Simplysmart\Admiro\Panel\Http\AuditLogPage;
 use Simplysmart\Admiro\Panel\Http\AdmiroNavigation;
 use Simplysmart\Admiro\Panel\Onboarding\DictionarySteps;
 use Simplysmart\Admiro\Panel\Onboarding\RateChart;
@@ -118,7 +119,7 @@ final readonly class OnboardingController
         return view('admiro::panel.onboarding.index', ['onboarding' => $this->progress->checklist($this->steps())]);
     }
 
-    public function show(Request $request, string $step, DictionaryList $dictionaries, DictionarySearch $search, InstallationGuide $guide, OrganizationList $organizations, OrganizationAssignments $assignments, OrganizationBadges $badges, AdmiroNavigation $navigation, RegionalSettingsSummary $regional, LocaleRouting $routing, ZoneAccounts $accounts, ZoneRoleNames $roleNames, DictionarySteps $dictionarySteps, TranslationTemplate $template, DefaultEntries $defaults, RateChart $rateChart): View
+    public function show(Request $request, string $step, DictionaryList $dictionaries, DictionarySearch $search, InstallationGuide $guide, OrganizationList $organizations, OrganizationAssignments $assignments, OrganizationBadges $badges, AdmiroNavigation $navigation, RegionalSettingsSummary $regional, LocaleRouting $routing, ZoneAccounts $accounts, ZoneRoleNames $roleNames, DictionarySteps $dictionarySteps, TranslationTemplate $template, DefaultEntries $defaults, RateChart $rateChart, AuditLogPage $auditPage): View
     {
         $steps = $this->steps();
         $current = $this->step($step, $steps);
@@ -127,9 +128,12 @@ final readonly class OnboardingController
             $this->progress->mark(OnboardingStep::Taxes->value);
         }
 
+        $audit = $current === OnboardingStep::Audit ? $auditPage->data($request) : [];
+
         $data = [
             'wizardActions' => $navigation->wizardActions($current),
             'checklist' => $this->progress->checklist($steps),
+            ...$audit,
             'current' => $current,
             'next' => $current->next($steps),
         ];
@@ -144,7 +148,7 @@ final readonly class OnboardingController
             $all = $dictionaries->entries(Dictionary::Languages);
             $defaultFirst = static fn(Language $language): array => [$language->is_default === true ? 0 : 1, $language->translatedName()];
             $enabled = $all->filter(static fn(Language $language): bool => $language->is_active === true)->sortBy($defaultFirst)->values();
-            $configured = collect($data['checklist'])->firstWhere('step', OnboardingStep::Settings)['done'] ?? false;
+            $configured = $this->progress->isMarked(OnboardingProgress::REGIONAL_MILESTONE);
             $regionals = [];
             $source = $defaults->language()->code ?? config()->string('app.locale');
             ['view' => $languageView, 'layout' => $languageLayout, 'chosen' => $languageLayoutChosen] = $this->workspace($request, true);

@@ -15,57 +15,17 @@ namespace Simplysmart\Admiro\Panel\Http\Controllers;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
-use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
-use Simplysmart\Admiro\Panel\Http\ManagedAccounts;
-use Simplysmart\Admiro\Panel\Onboarding\OnboardingProgress;
-use Simplysmart\Admiro\Queries\Audit\AuditLog;
-use Throwable;
+use Simplysmart\Admiro\Panel\Http\AuditLogPage;
 
 /**
  * Dziennik zdarzeń (`audit.view`): logowania, blokady, role i akcje administratorów, od najnowszych, z filtrami
- * strefy, zdarzenia i zakresu dat. Pierwsze otwarcie zamyka krok onboardingu „Dziennik zdarzeń”.
+ * strefy, zdarzenia i zakresu dat, w teczce (panel/audit/log, dane z AuditLogPage — wspólne z zadaniem „Dziennik
+ * zdarzeń” kreatora). Pierwsze otwarcie zamyka krok onboardingu „Dziennik zdarzeń”.
  */
 final readonly class AuditController
 {
-    private const int PER_PAGE = 50;
-
-    public function __invoke(Request $request, AuditLog $log, ManagedAccounts $managed, OnboardingProgress $progress): View
+    public function __invoke(Request $request, AuditLogPage $page): View
     {
-        $progress->mark(OnboardingStep::Audit->value);
-
-        $filters = [
-            'zone' => $this->string($request, 'zone'),
-            'event' => $this->string($request, 'event'),
-            'from' => $this->string($request, 'from'),
-            'to' => $this->string($request, 'to'),
-        ];
-
-        return view('admiro::panel.audit.index', [
-            'entries' => $log->page($filters['zone'], $filters['event'], $this->date($filters['from']), $this->date($filters['to']), self::PER_PAGE),
-            'events' => $log->events(),
-            'zones' => $managed->zones(),
-            'filters' => $filters,
-        ]);
-    }
-
-    private function string(Request $request, string $key): ?string
-    {
-        $value = $request->query($key);
-
-        return is_string($value) && $value !== '' ? $value : null;
-    }
-
-    private function date(?string $value): ?Carbon
-    {
-        if ($value === null) {
-            return null;
-        }
-
-        try {
-            return Carbon::createFromFormat('Y-m-d', $value) ?: null;
-        } catch (Throwable) {
-            return null;
-        }
+        return view('admiro::panel.audit.index', $page->data($request));
     }
 }
