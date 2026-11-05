@@ -78,10 +78,13 @@ final readonly class DictionarySteps
         $all = $this->dictionaries->entries($kind);
         $defaultFirst = static fn(Country|Currency $entry): array => [$entry->is_default === true ? 0 : 1, $entry->translatedName()];
         $enabled = $all->filter(static fn(Country|Currency $entry): bool => $entry->is_active === true)->sortBy($defaultFirst)->values();
-        $found = $term === ''
-            ? new Collection()
-            : ($kind === Dictionary::Currencies ? $this->search->currencies($term, self::SEARCH_LIMIT) : $this->search->countries($term, self::SEARCH_LIMIT));
         $year = CarbonImmutable::now()->year;
+        $found = match (true) {
+            $term === '' => new Collection(),
+            $kind === Dictionary::Currencies => $this->search->currencies($term, self::SEARCH_LIMIT),
+            $step === OnboardingStep::Calendar => $this->search->countries($term, self::SEARCH_LIMIT)->merge($this->search->countriesByHoliday($term, $year, self::SEARCH_LIMIT))->unique('id')->values(),
+            default => $this->search->countries($term, self::SEARCH_LIMIT),
+        };
         $facts = [];
 
         foreach ([...$enabled->all(), ...$found->all()] as $entry) {

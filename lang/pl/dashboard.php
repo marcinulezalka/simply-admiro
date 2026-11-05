@@ -176,6 +176,8 @@ return [
     'onboarding_taxes_panel' => 'Stawki podatkowe krajów',
     'onboarding_countries_search_label' => 'Szukaj kraju',
     'onboarding_countries_search_placeholder' => 'Niemcy, DE',
+    'onboarding_calendar_search_label' => 'Szukaj kraju albo święta',
+    'onboarding_calendar_search_placeholder' => 'Boże Narodzenie',
     'onboarding_currencies_search_label' => 'Szukaj waluty',
     'onboarding_currencies_search_placeholder' => 'euro, EUR',
     'onboarding_dictionary_results' => 'Wpisy pasujące do „:term”',

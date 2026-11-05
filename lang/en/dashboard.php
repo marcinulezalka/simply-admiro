@@ -176,6 +176,8 @@ return [
     'onboarding_taxes_panel' => 'Country tax rates',
     'onboarding_countries_search_label' => 'Search countries',
     'onboarding_countries_search_placeholder' => 'Germany, DE',
+    'onboarding_calendar_search_label' => 'Search for a country or holiday',
+    'onboarding_calendar_search_placeholder' => 'Christmas Day',
     'onboarding_currencies_search_label' => 'Search currencies',
     'onboarding_currencies_search_placeholder' => 'euro, EUR',
     'onboarding_dictionary_results' => 'Entries matching “:term”',

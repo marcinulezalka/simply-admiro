@@ -21,6 +21,7 @@ use Simplysmart\Admiro\Database\ColumnNames;
 use Simplysmart\Admiro\Database\LikePattern;
 use Simplysmart\Admiro\Models\Dictionaries\Country;
 use Simplysmart\Admiro\Models\Dictionaries\Currency;
+use Simplysmart\Admiro\Models\Dictionaries\Holiday;
 use Simplysmart\Admiro\Models\Dictionaries\Language;
 
 /**
@@ -69,6 +70,33 @@ final class DictionarySearch
             self::matchEntry($match, CodeColumns::ALPHA_2, $needle);
             $match->orWhereRaw('LOWER(' . CodeColumns::ALPHA_3 . ') LIKE ?', [$needle]);
         });
+
+        return self::ordered($query, ColumnNames::SORT_ORDER, $limit);
+    }
+
+    /**
+     * Kraje, które w roku `$year` mają święto o nazwie pasującej do `$term` (nazwa albo tłumaczenia), np. „Boże Narodzenie”.
+     *
+     * @return Collection<int, Country>
+     */
+    public function countriesByHoliday(string $term, int $year, int $limit): Collection
+    {
+        $needle = LikePattern::contains($term);
+
+        if ($needle === null) {
+            return new Collection();
+        }
+
+        $holidays = Holiday::query();
+        $holidays->select('country_id');
+        $holidays->whereYear('holiday_date', $year);
+        $holidays->where(static function (Builder $match) use ($needle): void {
+            $match->whereRaw('LOWER(' . ColumnNames::NAME . ') LIKE ?', [$needle])
+                ->orWhereRaw('LOWER(' . ColumnNames::JSON_I18N . ') LIKE ?', [$needle]);
+        });
+
+        $query = Country::query();
+        $query->whereIn('id', $holidays);
 
         return self::ordered($query, ColumnNames::SORT_ORDER, $limit);
     }
