@@ -24,8 +24,6 @@ return [
     'onboarding_hide_done' => 'Nie pokazuj zadań zrealizowanych',
     'onboarding_step' => 'Zadanie :number',
     'onboarding_steps' => 'Zadania onboardingu',
-    'onboarding_remaining' => 'Pozostałe zadania',
-    'onboarding_finished' => 'Zrobione',
     'onboarding_open' => 'Przejdź do: :name',
     'onboarding_states' => [
         'done' => 'Zrobione',

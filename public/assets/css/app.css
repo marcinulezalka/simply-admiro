@@ -1004,52 +1004,39 @@ button.ss-badge:focus-visible {
     flex-wrap: wrap;
     gap: var(--ss-space-3);
     align-items: center;
-    justify-content: space-between;
     padding-top: var(--ss-space-4);
     border-top: 1px solid var(--ss-color-border);
 }
 
-.ss-onboarding-wizard__footer-start {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--ss-space-3);
-    align-items: center;
-}
-
-/* Pozostałe niezakończone zadania jako przyciski z ikonami (nazwa w podpowiedzi i dla czytników ekranu). */
-.ss-onboarding-wizard__remaining {
+/* Pozostałe zadania w stopce jako przyciski z ikonami od lewej, w kolejności zadań, bez etykiet (nazwa i stan
+   w podpowiedzi i dla czytników ekranu): niezrobione wypełnione kolorem akcentu, zrobione — ikona na białym tle. */
+.ss-onboarding-wizard__tasks {
     display: flex;
     flex-wrap: wrap;
     gap: var(--ss-space-2);
     align-items: center;
-    margin-left: auto;
 }
 
-.ss-onboarding-wizard__remaining-label {
-    margin-right: var(--ss-space-1);
-    color: var(--ss-color-muted);
-    font-family: var(--ss-font-mono);
-    font-size: 0.75rem;
-}
-
-.ss-onboarding-wizard__remaining-link {
-    border: 1px solid var(--ss-color-border);
-}
-
-/* Zrobione zadania w stopce (lewa strona): ikony wypełnione kolorem akcentu. */
-.ss-onboarding-wizard__finished {
-    margin-left: 0;
-}
-
-.ss-icon-button.ss-onboarding-wizard__finished-link {
+.ss-icon-button.ss-onboarding-wizard__task-link {
     border: 1px solid var(--ss-color-accent);
     background: var(--ss-color-accent);
     color: var(--ss-color-on-accent);
 }
 
-.ss-icon-button.ss-onboarding-wizard__finished-link:hover {
+.ss-icon-button.ss-onboarding-wizard__task-link:hover {
     background: var(--ss-color-accent-hover);
     color: var(--ss-color-on-accent);
+}
+
+.ss-icon-button.ss-onboarding-wizard__task-link--done {
+    border-color: var(--ss-color-border-strong);
+    background: var(--ss-color-surface);
+    color: var(--ss-color-text);
+}
+
+.ss-icon-button.ss-onboarding-wizard__task-link--done:hover {
+    background: var(--ss-color-surface-muted);
+    color: var(--ss-color-text);
 }
 
 /*

@@ -24,8 +24,6 @@ return [
     'onboarding_hide_done' => 'Hide completed tasks',
     'onboarding_step' => 'Task :number',
     'onboarding_steps' => 'Onboarding tasks',
-    'onboarding_remaining' => 'Remaining tasks',
-    'onboarding_finished' => 'Done',
     'onboarding_open' => 'Go to: :name',
     'onboarding_states' => [
         'done' => 'Done',
