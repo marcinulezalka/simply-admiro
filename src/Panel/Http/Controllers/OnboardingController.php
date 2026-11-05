@@ -67,7 +67,9 @@ final readonly class OnboardingController
      */
     private const int ADMINISTRATORS = 100;
 
-    /** Widok obszaru roboczego „Język interfejsu” z ukrytymi (wyłączonymi) językami (`view=hidden`; domyślnie aktywne). */
+    /**
+     * Widok obszaru roboczego teczki (języki, kraje, waluty) z wyłączonymi wpisami (`view=hidden`; domyślnie aktywne).
+     */
     public const string HIDDEN_LANGUAGES = 'hidden';
 
     /**
@@ -119,8 +121,7 @@ final readonly class OnboardingController
             $configured = collect($data['checklist'])->firstWhere('step', OnboardingStep::Settings)['done'] ?? false;
             $regionals = [];
             $source = $defaults->language()->code ?? config()->string('app.locale');
-            $languageView = $request->string('view')->toString() === self::HIDDEN_LANGUAGES ? self::HIDDEN_LANGUAGES : 'active';
-            $layout = $request->string('layout')->toString();
+            ['view' => $languageView, 'layout' => $languageLayout, 'chosen' => $languageLayoutChosen] = $this->workspace($request, true);
 
             foreach ($enabled as $language) {
                 $regionals[$language->code] = $language->is_default === true && $configured ? $regional->summary() : $regional->forLanguage($language);
@@ -132,8 +133,8 @@ final readonly class OnboardingController
                 'enabled' => $enabled,
                 'hidden' => $all->filter(static fn(Language $language): bool => $language->is_active !== true)->sortBy(static fn(Language $language): string => $language->translatedName())->values(),
                 'languageView' => $languageView,
-                'languageLayout' => in_array($layout, self::LAYOUTS, true) ? $layout : ($languageView === self::HIDDEN_LANGUAGES ? 'grid' : 'list'),
-                'languageLayoutChosen' => in_array($layout, self::LAYOUTS, true),
+                'languageLayout' => $languageLayout,
+                'languageLayoutChosen' => $languageLayoutChosen,
                 'languages' => $term === '' ? new Collection() : $search->languages($term)->sortBy($defaultFirst)->values(),
                 'canManage' => $this->context->can(Permission::SettingsManage),
                 'regionals' => $regionals,
@@ -144,9 +145,13 @@ final readonly class OnboardingController
             ];
         }
 
-        if (in_array($current, [OnboardingStep::Countries, OnboardingStep::Currencies, OnboardingStep::Calendar, OnboardingStep::Taxes], true)) {
+        if (in_array($current, DictionarySteps::STEPS, true)) {
+            ['view' => $view, 'layout' => $layout, 'chosen' => $chosen] = $this->workspace($request, in_array($current, DictionarySteps::SWITCHABLE, true));
             $data += $dictionarySteps->data($current, $request->string('q')->trim()->toString()) + [
                 'canManage' => $this->context->can(Permission::SettingsManage),
+                'dictionaryView' => $view,
+                'dictionaryLayout' => $layout,
+                'dictionaryLayoutChosen' => $chosen,
             ];
         }
 
@@ -353,6 +358,21 @@ final readonly class OnboardingController
     private function json(array $data, string $filename): JsonResponse
     {
         return new JsonResponse($data, 200, ['Content-Disposition' => 'attachment; filename="' . $filename . '"'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+
+    /**
+     * Widok i układ obszaru roboczego teczki z adresu (`view`, `layout`): widok wyłączonych wpisów tylko tam, gdzie wpisy
+     * się włącza ($switchable); bez wybranego układu aktywne wpisy są listą, a wyłączone siatką.
+     *
+     * @return array{view: string, layout: string, chosen: bool}
+     */
+    private function workspace(Request $request, bool $switchable): array
+    {
+        $view = $switchable && $request->string('view')->toString() === self::HIDDEN_LANGUAGES ? self::HIDDEN_LANGUAGES : 'active';
+        $layout = $request->string('layout')->toString();
+        $chosen = in_array($layout, self::LAYOUTS, true);
+
+        return ['view' => $view, 'layout' => $chosen ? $layout : ($view === self::HIDDEN_LANGUAGES ? 'grid' : 'list'), 'chosen' => $chosen];
     }
 
     /**

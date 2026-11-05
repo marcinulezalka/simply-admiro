@@ -45,6 +45,16 @@ final readonly class DictionarySteps
 {
     private const int SEARCH_LIMIT = 30;
 
+    /**
+     * Zadania słownikowe kreatora (teczka wpisów słownika z faktami zadania).
+     */
+    public const array STEPS = [OnboardingStep::Countries, OnboardingStep::Currencies, OnboardingStep::Calendar, OnboardingStep::Taxes];
+
+    /**
+     * Zadania, w których wpisy się włącza i wyłącza (przełącznik w wierszu, widok wyłączonych wpisów w teczce).
+     */
+    public const array SWITCHABLE = [OnboardingStep::Countries, OnboardingStep::Currencies];
+
     public function __construct(
         private DictionaryList $dictionaries,
         private DictionarySearch $search,
@@ -82,6 +92,7 @@ final readonly class DictionarySteps
             'dictionary' => $kind,
             'all' => $all,
             'enabled' => $enabled,
+            'hidden' => $all->filter(static fn(Country|Currency $entry): bool => $entry->is_active !== true)->sortBy(static fn(Country|Currency $entry): string => $entry->translatedName())->values(),
             'found' => $found->sortBy($defaultFirst)->values(),
             'facts' => $facts,
             'year' => $year,

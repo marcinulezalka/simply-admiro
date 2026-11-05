@@ -1,11 +1,11 @@
-{{-- Kreator onboardingu (OnboardingController::show): nagłówek strony „Onboarding” z „Wstecz” nad tytułem (bez opisu), obok treści pionowa lista zadań jako karty-odnośniki (numer — dla zrobionych haczyk —, nazwa, opis tylko niezrobionych, a zrobione zamiast opisu „Zadanie N” krojem mono, i ikona; bieżące z aria-current="step"), karta bieżącego zadania: w nagłówku ikona, nazwa, a pod nią zamiast opisu plakietka stanu (obrys w kolorze stanu, OnboardingStepState::tone()) — u zrobionego zadania „Ostatnia aktualizacja” z datą zakończenia (completedAt, mono); w prawym górnym rogu wyszukiwarka zadania (organizacje), pod nagłówkiem wpis słownika zadania (OnboardingStep::wiki(), x-admiro::wiki-tip), potem treść, a w stopce po lewej wypełnione ikony zrobionych zadań, po prawej przyciski z ikonami pozostałych niezakończonych zadań (nazwa w podpowiedzi) prowadzące do nich. Zadanie „Instalacja systemu i konto hero”: instrukcja etapami z poleceniami (Panel\Onboarding\InstallationGuide, $installationGuide: list<array{key: string, commands: list<string>}>). Zadanie „Języki”: teczki obok siebie jak zakładki (.ss-folders; w stopkach liczniki i data ostatniej aktualizacji zadania — w nagłówku wtedy sam stan —, js/tabs.js; zakładka wybrana też kotwicą #translations-upload): „Język interfejsu” i — z uprawnieniem — „Tłumaczenia” (w pasie przycisków szablon do uzupełnienia, eksport tłumaczeń domyślnych i wszystkich oraz „Prześlij tłumaczenia” pokazywany dopiero po sprawdzeniu wybranych plików; przeciąganie plików JSON na cały arkusz, js/file-drop.js; po błędzie przesyłania wybrana); każda teczka (.ss-folder) w dwóch warstwach: tylna ciemniejsza — zakładka z samym tytułem i pod nią pas __toolbar z przełącznikiem widoku Aktywne / Niedostępne (ikona i napis) — i jaśniejszy arkusz __body z treścią — .ss-tabs--slider, js/view-switch.js podmienia #ss-languages-workspace, `view=hidden` ($languageView, $hidden: wyłączone języki) pokazuje siatkę kafelków z flagą, nazwą, kodem pod nią i przyciskiem zasilania —, wiersz języka domyślnego z plakietką „Domyślny” i ustawieniami regionalnymi — kraj, waluta, podatki, święta z $regional, RegionalSettingsSummary; dopóki zadanie „Ustawienia regionalne” nie jest zrobione ($regionalConfigured), odnośnik do niego w przerywanej ramce, a brakujące podatki albo święta w przerywanych ramkach z „Ustaw” —, pod nim pozostałe języki po jednym w wierszu, panel/onboarding/language-row), pole wyszukiwania języka (także po kraju) na żywo (data-ss-live-search, js/live-search.js podmienia tylko #ss-languages-results) i — po wpisaniu `q` — wyniki w panelach (domyślny język pierwszy) (flagi krajów języka, nazwa, nazwa własna i kod, przełącznik; panel z kotwicą #language-<kod>), przełączniki zapisują się od razu, bez przycisku zapisu (data-ss-autosubmit; język domyślny — domyślny i wymagany — ma zamiast przełącznika plakietkę „Domyślny”, język interfejsu zablokowany), „Zatwierdź i dalej” w stopce zamyka zadanie; przy „+” w wyszukiwarce menu z błyskawicą (.ss-search__quick) z importem (otwiera sekcję „Tłumaczenia” pod panelem: #translations-upload, OnboardingStep::TRANSLATIONS_ANCHOR; po błędzie przesyłania otwarta) i eksportem (onboarding.translations.export — szablony wszystkich włączonych języków w jednym JSON-ie) z przeciąganiem plików JSON (js/file-drop.js) do onboarding.translations.import. Zadanie „Organizacje”: wyszukiwarka bez etykiety w prawym górnym rogu karty z podpowiedziami (zakres katalogu) i menu „+” zakładania organizacji (admiro::search.actions); po wpisaniu `q` nad drzewem lista wyników; „Struktura organizacyjna” — wszystkie organizacje (licznik aktywne/wszystkie; wyłączone zostają w drzewie wyszarzone z plakietką stanu RecordStatus — wyłączenie niczego nie usuwa; domyślna organizacja operatora z plakietką „Domyślna” zamiast przełącznika) jako drzewo z cienkimi liniami i przeciąganiem (panel/onboarding/organization-row, Organizations\OrganizationTree, js/tree-dnd.js: jednostkę upuszczoną na aktywną organizację przenosi pod nią, na strefę pod drzewem — na najwyższy poziom; nazwa, nazwa skrócona i NIP, plakietki paczek — Organizations\OrganizationBadges, np. kooperacja —, strefy, właściciele jako awatary, przełącznik), wyniki `q` w panelach (#organization-<token>, nazwa prowadzi do edycji; wyłączoną organizację można przeciągnąć do drzewa aktywnych — ukryty formularz organizations.move z `activate` ją włącza i umieszcza pod celem albo na najwyższym poziomie), przełączniki zapisują się od razu; zadanie zamyka założenie organizacji. Zadania „Kraje”, „Waluty”, „Kalendarz i święta” i „Stawki podatkowe” (Panel\Onboarding\DictionarySteps) na wzór „Języków”: wyszukiwarka w rogu (zakres słowników), po wpisaniu `q` wyniki nad panelem, panel włączonych wpisów z licznikiem włączone/wszystkie (domyślny pierwszy, z plakietką), wiersz panel/onboarding/dictionary-row z faktami zadania i akcjami zapisywanymi od razu (przełącznik z gałką dla krajów i walut, kolumna synchronizacji kursów NBP przy walucie, „Pobierz święta” przy kraju — obie wracają do kreatora; bez kraju lub waluty domyślnej przerywane pole z odnośnikiem do zadania „Język i tłumaczenia”). Zadanie „Profile i uprawnienia”: wyszukiwarka administratorów w prawym górnym rogu (zakres katalogu), po wpisaniu `q` wyniki nad panelami (panel/onboarding/administrator-row), panel „Profile uprawnień” — kafelek każdej roli strefy z liczbą uprawnień i osób — i panel „Administratorzy” — wiersz każdego administratora z rolami jako przełącznikami z gałką ON / OFF zapisywanymi od razu (administrators.roles.toggle; własne konto tylko z plakietkami ról) i odnośnik do pełnej listy. Pozostałe zadania: opis i przejście do strony panelu. $checklist: list<array{step: OnboardingStep, number: int, state: OnboardingStepState, done: bool, completedAt: ?CarbonImmutable}>; $current, ?$next: OnboardingStep; dla języków $term: string, $enabled i $languages: Collection<int, Language>, $canManage: bool; dla organizacji $term, $organizations: Collection<int, Organization> (wyniki), $all: Collection<int, Organization> (wszystkie), $activeCount: int, $tree: list<array{organization: Organization, children: list<array>}> (OrganizationTree z $all), $assignments: array<int, array{zones: list<ZoneDefinition>, owners: list<array{zone: ZoneDefinition, account: ZoneAccount}>}> (OrganizationAssignments), $badges: array<int, list<array{label: string, tone: string}>> (OrganizationBadges), $canManage, $canAssignOwners: bool, $organizationActions: list<NavigationItem>; dla zadań słownikowych $term, $dictionary: Localization\Dictionary, $all, $enabled i $found: Collection<int, Country|Currency>, $facts: array<string, array>, $year: int, $canManage; dla profili $term, $administrators i $found: list<ZoneAccount>, $rolesOf: array<int|string, list<string>> (Auth\AccountKey konta → role), $availableRoles, $profiles z liczbą uprawnień z ZoneRoleNames::permissionCounts(): list<string>, $profiles: list<array{role: string, permissions: int, members: int}>, $self: ZoneAccount, $canManage: bool. --}}
+{{-- Kreator onboardingu (OnboardingController::show): nagłówek strony „Onboarding” z „Wstecz” nad tytułem (bez opisu), obok treści pionowa lista zadań jako karty-odnośniki (numer — dla zrobionych haczyk —, nazwa, opis tylko niezrobionych, a zrobione zamiast opisu „Zadanie N” krojem mono, i ikona; bieżące z aria-current="step"), karta bieżącego zadania: w nagłówku ikona, nazwa, a pod nią zamiast opisu plakietka stanu (obrys w kolorze stanu, OnboardingStepState::tone()) — u zrobionego zadania „Ostatnia aktualizacja” z datą zakończenia (completedAt, mono); w prawym górnym rogu wyszukiwarka zadania (organizacje) — na początku pola błyskawica z menu wszystkich szybkich akcji zadania (akcje dodawania z AdmiroNavigation::wizardActions(), w „Językach” pod linią import i eksport tłumaczeń), na końcu wyróżniony okrągły przycisk Enter zamiast lupy —, pod nagłówkiem wpis słownika zadania (OnboardingStep::wiki(), x-admiro::wiki-tip), potem treść, a w stopce po lewej wypełnione ikony zrobionych zadań, po prawej przyciski z ikonami pozostałych niezakończonych zadań (nazwa w podpowiedzi) prowadzące do nich. Zadanie „Instalacja systemu i konto hero”: instrukcja etapami z poleceniami (Panel\Onboarding\InstallationGuide, $installationGuide: list<array{key: string, commands: list<string>}>). Zadanie „Języki”: teczki obok siebie jak zakładki (.ss-folders; w stopkach liczniki i data ostatniej aktualizacji zadania — w nagłówku wtedy sam stan —, js/tabs.js; zakładka wybrana też kotwicą #translations-upload): „Język interfejsu” i — z uprawnieniem — „Tłumaczenia” (w pasie przycisków szablon do uzupełnienia, eksport tłumaczeń domyślnych i wszystkich oraz „Prześlij tłumaczenia” pokazywany dopiero po sprawdzeniu wybranych plików; przeciąganie plików JSON na cały arkusz, js/file-drop.js; po błędzie przesyłania wybrana); każda teczka (.ss-folder) w dwóch warstwach: tylna ciemniejsza — zakładka z samym tytułem i pod nią pas __toolbar z przełącznikiem widoku Aktywne / Niedostępne (ikona i napis) — i jaśniejszy arkusz __body z treścią — .ss-tabs--slider, js/view-switch.js podmienia #ss-languages-workspace, `view=hidden` ($languageView, $hidden: wyłączone języki) pokazuje siatkę kafelków z flagą, nazwą, kodem pod nią i przyciskiem zasilania —, wiersz języka domyślnego z plakietką „Domyślny” i ustawieniami regionalnymi — kraj, waluta, podatki, święta z $regional, RegionalSettingsSummary; dopóki zadanie „Ustawienia regionalne” nie jest zrobione ($regionalConfigured), odnośnik do niego w przerywanej ramce, a brakujące podatki albo święta w przerywanych ramkach z „Ustaw” —, pod nim pozostałe języki po jednym w wierszu, panel/onboarding/language-row), pole wyszukiwania języka (także po kraju) na żywo (data-ss-live-search, js/live-search.js podmienia tylko #ss-languages-results) i — po wpisaniu `q` — wyniki w panelach (domyślny język pierwszy) (flagi krajów języka, nazwa, nazwa własna i kod, przełącznik; panel z kotwicą #language-<kod>), przełączniki zapisują się od razu, bez przycisku zapisu (data-ss-autosubmit; język domyślny — domyślny i wymagany — ma zamiast przełącznika plakietkę „Domyślny”, język interfejsu zablokowany), „Zatwierdź i dalej” w stopce zamyka zadanie; w menu błyskawicy wyszukiwarki (.ss-search__quick) pod akcjami dodawania import (otwiera sekcję „Tłumaczenia” pod panelem: #translations-upload, OnboardingStep::TRANSLATIONS_ANCHOR; po błędzie przesyłania otwarta) i eksportem (onboarding.translations.export — szablony wszystkich włączonych języków w jednym JSON-ie) z przeciąganiem plików JSON (js/file-drop.js) do onboarding.translations.import. Zadanie „Organizacje”: wyszukiwarka bez etykiety w prawym górnym rogu karty z podpowiedziami (zakres katalogu) i zakładaniem organizacji w menu błyskawicy; po wpisaniu `q` nad drzewem lista wyników; „Struktura organizacyjna” — wszystkie organizacje (licznik aktywne/wszystkie; wyłączone zostają w drzewie wyszarzone z plakietką stanu RecordStatus — wyłączenie niczego nie usuwa; domyślna organizacja operatora z plakietką „Domyślna” zamiast przełącznika) jako drzewo z cienkimi liniami i przeciąganiem (panel/onboarding/organization-row, Organizations\OrganizationTree, js/tree-dnd.js: jednostkę upuszczoną na aktywną organizację przenosi pod nią, na strefę pod drzewem — na najwyższy poziom; nazwa, nazwa skrócona i NIP, plakietki paczek — Organizations\OrganizationBadges, np. kooperacja —, strefy, właściciele jako awatary, przełącznik), wyniki `q` w panelach (#organization-<token>, nazwa prowadzi do edycji; wyłączoną organizację można przeciągnąć do drzewa aktywnych — ukryty formularz organizations.move z `activate` ją włącza i umieszcza pod celem albo na najwyższym poziomie), przełączniki zapisują się od razu; zadanie zamyka założenie organizacji. Zadania „Kraje”, „Waluty”, „Kalendarz i święta” i „Stawki podatkowe” (Panel\Onboarding\DictionarySteps) na wzór „Języków”: wyszukiwarka w rogu (zakres słowników), po wpisaniu `q` wyniki nad teczką, teczka (.ss-folders) z zakładką-nagłówkiem zadania, pasem z przełącznikiem Aktywne / Niedostępne (tylko kraje i waluty, DictionarySteps::SWITCHABLE; `view=hidden` — kafelki wyłączonych wpisów z przełącznikiem) i układem lista / siatka (js/view-switch.js podmienia #ss-dictionary-workspace), arkuszem z włączonymi wpisami (domyślny pierwszy, z plakietką) i stopką z licznikami aktywnych i niedostępnych oraz datą ostatniej aktualizacji, wiersz panel/onboarding/dictionary-row z faktami zadania i akcjami zapisywanymi od razu (przełącznik z gałką dla krajów i walut, kolumna synchronizacji kursów NBP przy walucie, „Pobierz święta” przy kraju — obie wracają do kreatora; bez kraju lub waluty domyślnej przerywane pole z odnośnikiem do zadania „Język i tłumaczenia”). Zadanie „Profile i uprawnienia”: wyszukiwarka administratorów w prawym górnym rogu (zakres katalogu), po wpisaniu `q` wyniki nad panelami (panel/onboarding/administrator-row), panel „Profile uprawnień” — kafelek każdej roli strefy z liczbą uprawnień i osób — i panel „Administratorzy” — wiersz każdego administratora z rolami jako przełącznikami z gałką ON / OFF zapisywanymi od razu (administrators.roles.toggle; własne konto tylko z plakietkami ról) i odnośnik do pełnej listy. Pozostałe zadania: opis i przejście do strony panelu. $checklist: list<array{step: OnboardingStep, number: int, state: OnboardingStepState, done: bool, completedAt: ?CarbonImmutable}>; $current, ?$next: OnboardingStep; dla języków $term: string, $enabled i $languages: Collection<int, Language>, $canManage: bool; dla organizacji $term, $organizations: Collection<int, Organization> (wyniki), $all: Collection<int, Organization> (wszystkie), $activeCount: int, $tree: list<array{organization: Organization, children: list<array>}> (OrganizationTree z $all), $assignments: array<int, array{zones: list<ZoneDefinition>, owners: list<array{zone: ZoneDefinition, account: ZoneAccount}>}> (OrganizationAssignments), $badges: array<int, list<array{label: string, tone: string}>> (OrganizationBadges), $canManage, $canAssignOwners: bool, $organizationActions: list<NavigationItem>; dla zadań słownikowych $term, $dictionary: Localization\Dictionary, $all, $enabled, $hidden i $found: Collection<int, Country|Currency>, $dictionaryView, $dictionaryLayout: string, $dictionaryLayoutChosen: bool, $facts: array<string, array>, $year: int, $canManage; dla profili $term, $administrators i $found: list<ZoneAccount>, $rolesOf: array<int|string, list<string>> (Auth\AccountKey konta → role), $availableRoles, $profiles z liczbą uprawnień z ZoneRoleNames::permissionCounts(): list<string>, $profiles: list<array{role: string, permissions: int, members: int}>, $self: ZoneAccount, $canManage: bool. --}}
 @php
     $zone = 'admiro.';
     $stepTitle = static fn (\Simplysmart\Admiro\Panel\Enums\OnboardingStep $step): string => text('admiro::dashboard.onboarding_' . $step->value . '_title');
     $currentItem = collect($checklist)->firstWhere('step', $current);
     $currentState = $currentItem['state'] ?? \Simplysmart\Admiro\Panel\Enums\OnboardingStepState::NotStarted;
     $currentCompletedAt = $currentItem['completedAt'] ?? null;
-    $updateInFooter = $current === \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Languages;
+    $updateInFooter = in_array($current, [\Simplysmart\Admiro\Panel\Enums\OnboardingStep::Languages, ...\Simplysmart\Admiro\Panel\Onboarding\DictionarySteps::STEPS], true);
     $remaining = array_values(array_filter($checklist, static fn (array $item): bool => ! $item['done'] && $item['step'] !== $current));
     $finished = array_values(array_filter($checklist, static fn (array $item): bool => $item['done'] && $item['step'] !== $current));
 @endphp
@@ -57,30 +57,43 @@
                         default => null,
                     };
                 @endphp
+                @php($quickTranslations = $current === \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Languages && $canManage)
                 @if ($taskSearch !== null)
                     <form class="ss-search ss-onboarding-picker__search ss-onboarding-wizard__search" role="search" method="GET" action="{{ route($zone . 'onboarding.show', ['step' => $current->value]) }}" data-ss-search-suggest="{{ route($zone . 'search.suggest') }}">
                         <input type="hidden" name="in[]" value="{{ $taskSearch['scope']->value }}">
                         <label class="ss-sr-only" for="ss-{{ $taskSearch['id'] }}-search">{{ text('admiro::dashboard.onboarding_' . $taskSearch['id'] . '_search_label') }}</label>
-                        @if ($taskSearch['actions'] !== [])
-                            @include('admiro::search.actions', ['actions' => $taskSearch['actions']])
-                        @endif
-                        @if ($current === \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Languages && $canManage)
+                        @if ($taskSearch['actions'] !== [] || $quickTranslations)
                             <details class="ss-search__menu ss-search__actions ss-search__quick" data-ss-dropdown>
-                                <summary class="ss-search__menu-toggle" title="{{ text('admiro::dashboard.onboarding_translations_quick') }}">
+                                <summary class="ss-search__menu-toggle" title="{{ text('admiro::dashboard.onboarding_quick_actions') }}">
                                     <x-admiro::icon name="zap" class="ss-search__menu-icon" />
-                                    <span class="ss-sr-only">{{ text('admiro::dashboard.onboarding_translations_quick') }}</span>
+                                    <span class="ss-sr-only">{{ text('admiro::dashboard.onboarding_quick_actions') }}</span>
                                 </summary>
                                 <div class="ss-search__menu-panel">
-                                    <p class="ss-search__menu-title">{{ text('admiro::dashboard.onboarding_translations_quick') }}</p>
-                                    <ul class="ss-account-menu__list">
-                                        <li><a class="ss-account-menu__link" href="#{{ \Simplysmart\Admiro\Panel\Enums\OnboardingStep::TRANSLATIONS_ANCHOR }}" data-ss-dropdown-close><x-admiro::icon name="upload" class="ss-account-menu__icon" />{{ text('admiro::dashboard.onboarding_translations_import') }}</a></li>
-                                        <li><a class="ss-account-menu__link" href="{{ route($zone . 'onboarding.translations.export') }}" download data-ss-dropdown-close><x-admiro::icon name="download" class="ss-account-menu__icon" />{{ text('admiro::dashboard.onboarding_translations_export') }}</a></li>
-                                    </ul>
+                                    <p class="ss-search__menu-title">{{ text('admiro::dashboard.onboarding_quick_actions') }}</p>
+                                    @if ($taskSearch['actions'] !== [])
+                                        <ul class="ss-account-menu__list">
+                                            @foreach ($taskSearch['actions'] as $action)
+                                                <li><a class="ss-account-menu__link" href="{{ $action->url }}"><x-admiro::icon :name="$action->icon" class="ss-account-menu__icon" />{{ $action->label }}</a></li>
+                                            @endforeach
+                                        </ul>
+                                    @endif
+                                    @if ($taskSearch['actions'] !== [] && $quickTranslations)
+                                        <hr class="ss-search__menu-separator">
+                                    @endif
+                                    @if ($quickTranslations)
+                                        <ul class="ss-account-menu__list">
+                                            <li><a class="ss-account-menu__link" href="#{{ \Simplysmart\Admiro\Panel\Enums\OnboardingStep::TRANSLATIONS_ANCHOR }}" data-ss-dropdown-close><x-admiro::icon name="upload" class="ss-account-menu__icon" />{{ text('admiro::dashboard.onboarding_translations_import') }}</a></li>
+                                            <li><a class="ss-account-menu__link" href="{{ route($zone . 'onboarding.translations.export') }}" download data-ss-dropdown-close><x-admiro::icon name="download" class="ss-account-menu__icon" />{{ text('admiro::dashboard.onboarding_translations_export') }}</a></li>
+                                        </ul>
+                                    @endif
                                 </div>
                             </details>
                         @endif
-                        <x-admiro::icon name="search" class="ss-search__icon" />
                         <input class="ss-search__input" id="ss-{{ $taskSearch['id'] }}-search" name="q" type="search" value="{{ $term }}" placeholder="{{ text('admiro::dashboard.onboarding_' . $taskSearch['id'] . '_search_placeholder') }}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ss-{{ $taskSearch['id'] }}-suggestions" data-ss-search>
+                        <button class="ss-search__send ss-onboarding-wizard__search-submit" type="submit" title="{{ text('layout.search_submit') }}">
+                            <x-admiro::icon name="corner-down-left" class="ss-search__send-icon" />
+                            <span class="ss-sr-only">{{ text('layout.search_submit') }}</span>
+                        </button>
                         <div class="ss-search__suggestions" id="ss-{{ $taskSearch['id'] }}-suggestions" role="listbox" aria-label="{{ text('layout.search_suggestions') }}" hidden data-ss-search-suggestions></div>
                     </form>
                 @endif
@@ -321,7 +334,7 @@
                         </div>
                     @endif
                 </section>
-            @elseif (in_array($current, [\Simplysmart\Admiro\Panel\Enums\OnboardingStep::Countries, \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Currencies, \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Calendar, \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Taxes], true))
+            @elseif (in_array($current, \Simplysmart\Admiro\Panel\Onboarding\DictionarySteps::STEPS, true))
                 @if ($term !== '')
                     <section class="ss-onboarding-picker__list" aria-labelledby="ss-dictionary-results-title">
                         <h3 class="ss-card__title" id="ss-dictionary-results-title">{{ text('admiro::dashboard.onboarding_dictionary_results', ['term' => $term]) }}</h3>
@@ -337,34 +350,102 @@
                     </section>
                 @endif
 
-                <section class="ss-card ss-card--muted ss-onboarding-languages" aria-labelledby="ss-dictionary-title">
-                    <header class="ss-onboarding-languages__header ss-onboarding-dictionary__header">
-                        <h3 class="ss-card__title" id="ss-dictionary-title">{{ text('admiro::dashboard.onboarding_' . $current->value . '_panel') }} <span class="ss-badge" title="{{ text('admiro::dashboard.onboarding_dictionary_count', ['active' => $enabled->count(), 'all' => $all->count()]) }}">{{ $enabled->count() }}/{{ $all->count() }}</span></h3>
-                    </header>
-                    @if ($defaultMissing && in_array($current, [\Simplysmart\Admiro\Panel\Enums\OnboardingStep::Countries, \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Currencies], true))
-                        <a class="ss-onboarding-dictionary__missing" href="{{ route($zone . 'onboarding.show', ['step' => \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Languages->value]) }}">
-                            <x-admiro::icon name="locale" class="ss-onboarding-dictionary__missing-icon" />
-                            <span>
-                                <span class="ss-onboarding-dictionary__missing-title">{{ text('admiro::dashboard.onboarding_' . $current->value . '_default_missing') }}</span>
-                                <span class="ss-table__sub">{{ text('admiro::dashboard.onboarding_default_missing_hint') }}</span>
-                            </span>
-                        </a>
-                    @endif
-                    @foreach (['dictionary', 'holiday', 'sync_from'] as $errorField)
-                        @error($errorField)
-                            <p class="ss-field__error" role="alert">{{ $message }}</p>
-                        @enderror
-                    @endforeach
-                    @if ($enabled->isEmpty())
-                        <p class="ss-muted">{{ text('admiro::dashboard.onboarding_dictionary_empty') }}</p>
-                    @else
-                        <ul class="ss-onboarding-languages__rows">
-                            @foreach ($enabled as $entry)
-                                @include('admiro::panel.onboarding.dictionary-row', ['prefix' => 'enabled'])
-                            @endforeach
-                        </ul>
-                    @endif
-                </section>
+                @php($switchable = in_array($current, \Simplysmart\Admiro\Panel\Onboarding\DictionarySteps::SWITCHABLE, true))
+                @php($dictionaryUrl = fn (string $view, ?string $layout): string => route($zone . 'onboarding.show', array_filter(['step' => $current->value, 'view' => $view === 'active' ? null : $view, 'layout' => $layout === null || $layout === ($view === 'active' ? 'list' : 'grid') ? null : $layout])))
+                <div class="ss-folders">
+                    <div class="ss-folders__tabs">
+                        <h3 class="ss-folder__tab" id="ss-dictionary-title" aria-current="page"><x-admiro::icon :name="$current->icon()" class="ss-folder__tab-icon" /><span class="ss-card__title">{{ text('admiro::dashboard.onboarding_' . $current->value . '_panel') }}</span></h3>
+                    </div>
+
+                    <section class="ss-folder" id="ss-folder-dictionary" aria-labelledby="ss-dictionary-title">
+                        <div class="ss-folder__back">
+                            <div class="ss-folder__toolbar">
+                                @if ($switchable)
+                                    <nav class="ss-tabs ss-tabs--slider ss-onboarding-languages__views" id="ss-dictionary-views" aria-label="{{ text('admiro::dashboard.onboarding_languages_views') }}" data-ss-view-switch="ss-dictionary-workspace">
+                                        @foreach (['active' => 'eye', 'hidden' => 'eye-off'] as $view => $icon)
+                                            <a class="ss-tabs__link" href="{{ $dictionaryUrl($view, $dictionaryLayoutChosen ? $dictionaryLayout : null) }}" aria-current="{{ $dictionaryView === $view ? 'true' : 'false' }}" data-ss-view><x-admiro::icon :name="$icon" class="ss-tabs__icon" />{{ text('admiro::dashboard.onboarding_languages_view_' . $view) }}</a>
+                                        @endforeach
+                                    </nav>
+                                @endif
+                                <nav class="ss-tabs ss-tabs--slider ss-onboarding-languages__views ss-onboarding-languages__views--icons ss-folder__toolbar-end" id="ss-dictionary-layouts" aria-label="{{ text('admiro::dashboard.onboarding_languages_layouts') }}" data-ss-view-switch="ss-dictionary-workspace">
+                                    @foreach (['list' => 'list', 'grid' => 'grid'] as $layout => $icon)
+                                        <a class="ss-tabs__link" href="{{ $dictionaryUrl($dictionaryView, $layout) }}" title="{{ text('admiro::dashboard.onboarding_languages_layout_' . $layout) }}" aria-current="{{ $dictionaryLayout === $layout ? 'true' : 'false' }}" data-ss-view><x-admiro::icon :name="$icon" class="ss-tabs__icon" /><span class="ss-sr-only">{{ text('admiro::dashboard.onboarding_languages_layout_' . $layout) }}</span></a>
+                                    @endforeach
+                                </nav>
+                            </div>
+                            <div class="ss-folder__body">
+                                @if ($defaultMissing && $switchable)
+                                    <a class="ss-onboarding-dictionary__missing" href="{{ route($zone . 'onboarding.show', ['step' => \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Languages->value]) }}">
+                                        <x-admiro::icon name="locale" class="ss-onboarding-dictionary__missing-icon" />
+                                        <span>
+                                            <span class="ss-onboarding-dictionary__missing-title">{{ text('admiro::dashboard.onboarding_' . $current->value . '_default_missing') }}</span>
+                                            <span class="ss-table__sub">{{ text('admiro::dashboard.onboarding_default_missing_hint') }}</span>
+                                        </span>
+                                    </a>
+                                @endif
+                                @foreach (['dictionary', 'holiday', 'sync_from'] as $errorField)
+                                    @error($errorField)
+                                        <p class="ss-field__error" role="alert">{{ $message }}</p>
+                                    @enderror
+                                @endforeach
+                                <div class="ss-onboarding-languages__workspace" id="ss-dictionary-workspace">
+                                    @if ($dictionaryView === 'hidden')
+                                        @if ($hidden->isEmpty())
+                                            <p class="ss-muted">{{ text('admiro::dashboard.onboarding_dictionary_hidden_empty') }}</p>
+                                        @else
+                                            <ul @class(['ss-onboarding-languages__grid', 'ss-onboarding-languages__grid--list' => $dictionaryLayout === 'list'])>
+                                                @foreach ($hidden as $entry)
+                                                    @php($isCurrency = $entry instanceof \Simplysmart\Admiro\Models\Dictionaries\Currency)
+                                                    @php($code = $isCurrency ? $entry->alpha_code_3 : $entry->alpha_code_2)
+                                                    <li class="ss-onboarding-languages__tile" id="hidden-{{ $isCurrency ? 'currency' : 'country' }}-{{ $code }}">
+                                                        <span class="ss-onboarding-languages__tile-main">
+                                                            @if ($isCurrency)
+                                                                <span class="ss-onboarding-dictionary__code">{{ $code }}</span>
+                                                            @else
+                                                                <span class="ss-onboarding-picker__flags" aria-hidden="true">
+                                                                    @if ($entry->flag_icon !== null)
+                                                                        <x-admiro::flag :icon="$entry->flag_icon" />
+                                                                    @endif
+                                                                </span>
+                                                            @endif
+                                                            <span class="ss-onboarding-languages__tile-text">
+                                                                <span class="ss-onboarding-picker__name">{{ $entry->translatedName() }}</span>
+                                                                <span class="ss-table__sub">{{ $code }}</span>
+                                                            </span>
+                                                        </span>
+                                                        @if ($canManage)
+                                                            <form method="POST" action="{{ route($zone . 'dictionaries.toggle', ['dictionary' => $isCurrency ? 'currencies' : 'countries', 'code' => $code]) }}" data-ss-autosubmit>
+                                                                @csrf
+                                                                <x-admiro::switch :id="'hidden-' . $code . '-switch'" :label="text('admiro::dashboard.onboarding_dictionary_switch', ['name' => $entry->translatedName()])" :checked="false" hide-label knob />
+                                                            </form>
+                                                        @endif
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        @endif
+                                    @elseif ($enabled->isEmpty())
+                                        <p class="ss-muted">{{ text('admiro::dashboard.onboarding_dictionary_empty') }}</p>
+                                    @else
+                                        <ul @class(['ss-onboarding-languages__rows', 'ss-onboarding-languages__rows--grid' => $dictionaryLayout === 'grid'])>
+                                            @foreach ($enabled as $entry)
+                                                @include('admiro::panel.onboarding.dictionary-row', ['prefix' => 'enabled'])
+                                            @endforeach
+                                        </ul>
+                                    @endif
+                                </div>
+                            </div>
+                            <footer class="ss-folder__footer">
+                                <span class="ss-folder__count" title="{{ text('admiro::dashboard.onboarding_dictionary_count', ['active' => $enabled->count(), 'all' => $all->count()]) }}"><x-admiro::icon name="eye" class="ss-folder__count-icon" />{{ text('admiro::dashboard.onboarding_languages_view_active') }} <span class="ss-badge">{{ local_number($enabled->count()) }}</span></span>
+                                @if ($switchable)
+                                    <span class="ss-folder__count"><x-admiro::icon name="eye-off" class="ss-folder__count-icon" />{{ text('admiro::dashboard.onboarding_languages_view_hidden') }} <span class="ss-badge">{{ local_number($hidden->count()) }}</span></span>
+                                @endif
+                                @if ($currentCompletedAt !== null)
+                                    <span class="ss-folder__count ss-folder__updated"><x-admiro::icon name="history" class="ss-folder__count-icon" />{{ text('admiro::dashboard.onboarding_last_update') }} <time datetime="{{ $currentCompletedAt->toIso8601String() }}">{{ local_date($currentCompletedAt, 'D MMM YYYY') }}</time></span>
+                                @endif
+                            </footer>
+                        </div>
+                    </section>
+                </div>
             @elseif ($current === \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Administrators)
                 @if ($term !== '')
                     <section class="ss-onboarding-picker__list" aria-labelledby="ss-admins-all-title">

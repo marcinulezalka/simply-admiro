@@ -954,7 +954,8 @@ button.ss-badge:focus-visible {
 }
 
 /* Wyszukiwarka zadania (np. organizacje) w prawym górnym rogu karty; na wąskim ekranie pod tytułem. Obramowanie jak
-   globalna wyszukiwarka i przełącznik widoku panelu: pigułka z cienką ramką na szarym tle. */
+   globalna wyszukiwarka i przełącznik widoku panelu: pigułka z cienką ramką na szarym tle; po lewej błyskawica
+   szybkich akcji, po prawej przycisk Enter. */
 .ss-shell .ss-onboarding-wizard__search {
     flex: 0 1 24rem;
     margin: 0 0 0 auto;
@@ -977,6 +978,12 @@ button.ss-badge:focus-visible {
     .ss-shell .ss-onboarding-wizard__search {
         flex-basis: 100%;
     }
+}
+
+/* Wyszukiwanie zadania wysyła wyróżniony okrągły przycisk Enter po prawej (zamiast lupy po lewej); szybkie akcje
+   zadania są pod błyskawicą na początku pola. */
+.ss-onboarding-wizard__search-submit {
+    border-radius: var(--ss-radius-pill);
 }
 
 /* Data zakończenia w plakietce stanu, po nazwie stanu, krojem mono. */
@@ -1869,6 +1876,11 @@ a.ss-onboarding-organizations__missing:hover {
 /* Zakładka-odnośnik (.ss-folders__tabs jako <nav>, każda zakładka to osobna strona): bieżąca z aria-current="page". */
 a.ss-folder__tab {
     text-decoration: none;
+}
+
+/* Jedyna zakładka teczki jako nagłówek (np. zadania słownikowe kreatora): bez kursora przycisku. */
+h3.ss-folder__tab {
+    cursor: default;
 }
 
 .ss-folder__tab[aria-current="page"],
