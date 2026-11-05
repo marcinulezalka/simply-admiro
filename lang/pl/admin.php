@@ -119,6 +119,7 @@ return [
     'exchange_rates_all' => 'wszystkie',
     'exchange_rates_from' => 'Od',
     'exchange_rates_to' => 'Do',
+    'exchange_rates_page' => 'Strona :page z :pages',
     'exchange_rates_empty' => 'Brak kursów — pobierz je z NBP.',
     'exchange_rates_sync' => 'Pobierz z NBP',
     'exchange_rates_sync_lead' => 'Kursy z tabeli A za wybrany okres (dni bez publikacji są pomijane).',

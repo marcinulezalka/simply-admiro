@@ -456,7 +456,7 @@
                     </section>
 
                     @if ($withRates)
-                        <section class="ss-folder ss-onboarding-rates" id="ss-folder-rates" role="tabpanel" aria-labelledby="ss-rates-title" data-ss-tab-panel>
+                        <section class="ss-folder" id="ss-folder-rates" role="tabpanel" aria-labelledby="ss-rates-title" data-ss-tab-panel>
                             <div class="ss-folder__back">
                                 <div class="ss-folder__toolbar">
                                     <a class="ss-button ss-button--sm ss-folder__toolbar-end" href="{{ route($zone . 'exchange-rates.index') }}"><x-admiro::icon name="credit-card" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_currencies_rates_all') }}</a>
@@ -466,45 +466,12 @@
                                         <p class="ss-field__error" role="alert">{{ $message }}</p>
                                     @enderror
                                     @if ($canManage)
-                                        <form class="ss-onboarding-rates__sync" method="POST" action="{{ route($zone . 'exchange-rates.sync') }}">
-                                            @csrf
-                                            <input type="hidden" name="onboarding" value="{{ $current->value }}">
-                                            <input type="hidden" name="folder" value="{{ \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::RATES_FOLDER }}">
-                                            <div class="ss-onboarding-rates__sync-text">
-                                                <span class="ss-onboarding-picker__name">{{ text('admiro::admin.exchange_rates_sync') }}</span>
-                                                <span class="ss-table__sub">{{ text('admiro::admin.exchange_rates_sync_lead') }}</span>
-                                            </div>
-                                            <x-admiro::input id="ss-rates-sync-from" name="sync_from" type="date" :label="text('admiro::admin.exchange_rates_from')" :value="old('sync_from', now()->subDays(7)->toDateString())" required />
-                                            <x-admiro::input id="ss-rates-sync-to" name="sync_to" type="date" :label="text('admiro::admin.exchange_rates_to')" :value="old('sync_to', now()->toDateString())" required />
-                                            <button class="ss-button ss-button--primary" type="submit"><x-admiro::icon name="refresh" class="ss-button__icon" />{{ text('admiro::admin.exchange_rates_sync_action') }}</button>
-                                        </form>
+                                        @include('admiro::panel.exchange-rates.sync-form', ['idPrefix' => 'ss-onboarding-rates', 'onboarding' => $current->value, 'folder' => \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::RATES_FOLDER])
                                     @endif
                                     @if ($latestRates->isEmpty())
                                         <p class="ss-muted">{{ text('admiro::admin.exchange_rates_empty') }}</p>
                                     @else
-                                        <div class="ss-table-wrap">
-                                            <table class="ss-table">
-                                                <caption class="ss-sr-only">{{ text('admiro::dashboard.onboarding_currencies_rates_latest') }}</caption>
-                                                <thead>
-                                                    <tr>
-                                                        <th scope="col">{{ text_data(\Simplysmart\Admiro\Models\Dictionaries\ExchangeRate::class, 'rate_date') }}</th>
-                                                        <th scope="col">{{ text_data(\Simplysmart\Admiro\Models\Dictionaries\ExchangeRate::class, 'currency_id') }}</th>
-                                                        <th scope="col">{{ text_data(\Simplysmart\Admiro\Models\Dictionaries\ExchangeRate::class, 'rate') }}</th>
-                                                        <th scope="col">{{ text_data(\Simplysmart\Admiro\Models\Dictionaries\ExchangeRate::class, 'source') }}</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    @foreach ($latestRates as $rate)
-                                                        <tr>
-                                                            <td class="ss-table__number">{{ local_date($rate->rate_date) }}</td>
-                                                            <th scope="row">{{ $rate->currency->alpha_code_3 }}</th>
-                                                            <td class="ss-table__number">{{ $rate->rate }}</td>
-                                                            <td><span class="ss-badge">{{ $rate->source->label() }}</span>@if ($rate->table_number !== null) <span class="ss-muted">{{ $rate->table_number }}</span>@endif</td>
-                                                        </tr>
-                                                    @endforeach
-                                                </tbody>
-                                            </table>
-                                        </div>
+                                        @include('admiro::panel.exchange-rates.table', ['rates' => $latestRates, 'canDelete' => false, 'caption' => text('admiro::dashboard.onboarding_currencies_rates_latest')])
                                     @endif
                                 </div>
                                 <footer class="ss-folder__footer">

@@ -119,6 +119,7 @@ return [
     'exchange_rates_all' => 'all',
     'exchange_rates_from' => 'From',
     'exchange_rates_to' => 'To',
+    'exchange_rates_page' => 'Page :page of :pages',
     'exchange_rates_empty' => 'No rates — fetch them from NBP.',
     'exchange_rates_sync' => 'Fetch from NBP',
     'exchange_rates_sync_lead' => 'Table A rates for the chosen period (days without publication are skipped).',

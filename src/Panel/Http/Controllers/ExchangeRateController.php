@@ -124,7 +124,7 @@ final readonly class ExchangeRateController
         try {
             $manual->removeManual($found);
         } catch (ExchangeRatesRejected) {
-            return $this->back()->withErrors(['rate' => text('admiro::admin.exchange_rate_rejected')]);
+            return $this->back()->withErrors(['rate_remove' => text('admiro::admin.exchange_rate_rejected')]);
         }
 
         $this->audit->record('exchange rate removed', context: ['currency' => $found->currency->alpha_code_3, 'date' => $found->rate_date->toDateString()]);
