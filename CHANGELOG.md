@@ -54,6 +54,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Fixed
 
+- Potwierdzanie usunięcia przycisku dosuniętego w prawo na pasku teczki (np. „Usuń awatar”): po kliknięciu przycisk zostaje w tym samym miejscu i rozmiarze (margines `.ss-folder__toolbar-end` przejmuje owinięcie `.ss-confirm`).
 - Krok „Kraje” onboardingu nie wywraca się na krajach, których strefy czasowe ICU podaje pod dawnymi nazwami (np. Argentyna `America/Buenos_Aires`, Indie `Asia/Calcutta`), a systemowa baza stref PHP ich nie zna: czas lokalny liczy przesunięcie z ICU.
 - Ikona w komunikacie `.ss-notice` ma rozmiar tekstu zamiast 2.5rem.
 - Autozapis formularza (`form[data-ss-autosubmit]`) działa też dla pól powiązanych z formularzem atrybutem `form`, a „Anuluj” w karcie dwustanowej nie wysyła zdarzenia zmiany dla niezmienionych pól (np. przełącznik z autozapisem w karcie nie przeładowuje strony).

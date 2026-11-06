@@ -7732,6 +7732,21 @@ a.ss-notification:focus-visible {
     min-width: 0;
 }
 
+/* Przycisk z klasą położenia (np. .ss-folder__toolbar-end — dosunięty w prawo na pasku teczki) po owinięciu zostaje
+   w tym miejscu: margines przejmuje owinięcie, przyciski w środku go nie mają, więc nie rosną i nie przesuwają się. */
+.ss-confirm:has(> .ss-folder__toolbar-end) {
+    margin-left: auto;
+}
+
+.ss-confirm > .ss-folder__toolbar-end {
+    margin-left: 0;
+}
+
+.ss-folder__toolbar > .ss-confirm,
+.ss-folder__footer > .ss-confirm {
+    align-self: center;
+}
+
 .ss-confirm__submit {
     position: relative;
     z-index: 1;
