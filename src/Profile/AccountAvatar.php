@@ -16,17 +16,21 @@ namespace Simplysmart\Admiro\Profile;
 use Illuminate\Config\Repository;
 use Illuminate\Contracts\Filesystem\Factory as FilesystemFactory;
 use Illuminate\Contracts\Filesystem\Filesystem;
+use Illuminate\Contracts\Routing\UrlGenerator;
 use Illuminate\Http\UploadedFile;
 use InvalidArgumentException;
 use Simplysmart\Admiro\Database\ColumnNames;
 use Simplysmart\Admiro\Enums\BrandAsset;
+use Simplysmart\Admiro\Http\AccountRoutes;
 use Simplysmart\Admiro\Mail\BrandFile;
 use Simplysmart\Admiro\Models\ZoneAccount;
+use Simplysmart\Admiro\Zones\ZoneDefinition;
 
 /**
  * Zdjęcie awatara konta strefy — jedyne miejsce jego zmiany. Plik leży na prywatnym dysku `admiro.account_avatar.disk`
  * (`accounts/<strefa>/<token>/avatar-<skrót>.<rozszerzenie>`), a wpis `json_attributes.avatar` (ścieżka, MIME) zmienia
- * się przez model, więc trafia do historii tabeli kont. Bez zdjęcia awatar pokazuje inicjały w kolorze konta.
+ * się przez model, więc trafia do historii tabeli kont. Bez zdjęcia awatar pokazuje inicjały w kolorze konta. Adres
+ * zdjęcia (url()) podają profil i layouty stref (awatar w menu konta i stopce), więc wgrane zdjęcie widać w całym systemie.
  */
 final readonly class AccountAvatar
 {
@@ -38,6 +42,9 @@ final readonly class AccountAvatar
     /** Największy rozmiar zdjęcia w KB (reguła walidacji `max`). */
     public const int MAX_KILOBYTES = 2048;
 
+    /** Parametr adresu podglądu z wersją zdjęcia (url()). */
+    public const string VERSION_PARAMETER = 'v';
+
     private const string PATH = 'path';
 
     private const string MIME = 'mime';
@@ -47,6 +54,7 @@ final readonly class AccountAvatar
     public function __construct(
         private FilesystemFactory $filesystems,
         private Repository $config,
+        private UrlGenerator $urls,
     ) {}
 
     /**
@@ -101,6 +109,17 @@ final readonly class AccountAvatar
         $path = $this->entry($account)[self::PATH] ?? null;
 
         return $path === null ? null : substr(hash('xxh3', $path), 0, 8);
+    }
+
+    /**
+     * Adres podglądu zdjęcia zalogowanego konta (trasa account.avatar strefy, z wersją pliku) albo null, gdy konto nie
+     * ma zdjęcia — wtedy awatar pokazuje inicjały.
+     */
+    public function url(ZoneDefinition $zone, ZoneAccount $account): ?string
+    {
+        $version = $this->version($account);
+
+        return $version === null ? null : $this->urls->route($zone->routeName(AccountRoutes::AVATAR), [self::VERSION_PARAMETER => $version]);
     }
 
     /**

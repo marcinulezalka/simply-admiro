@@ -54,9 +54,6 @@ final readonly class ProfileController
     /** Fraza wyszukiwarki zdarzeń konta w nagłówku profilu. */
     public const string SEARCH_FIELD = 'q';
 
-    /** Parametr wersji w adresie zdjęcia awatara (nowy plik — nowy adres). */
-    private const string AVATAR_VERSION = 'v';
-
     private const int NAME_MAX_LENGTH = 255;
 
     public function __construct(
@@ -72,14 +69,13 @@ final readonly class ProfileController
         $profile = $this->current->require();
         $term = $request->query(self::SEARCH_FIELD);
         $term = is_string($term) && trim($term) !== '' ? trim($term) : null;
-        $avatarVersion = $avatar->version($profile);
 
         return view('admiro::account.profile', [
             'profile' => $profile,
             'term' => $term,
             'lastEvent' => $audit->forAccount($zone->name, AccountKey::of($profile), 1)->first(),
             'events' => $audit->forAccount($zone->name, AccountKey::of($profile), self::EVENTS, $term, AuditEventLabel::matching($audit->events(), $term, $zone)),
-            'avatarUrl' => $avatarVersion === null ? null : route($zone->routeName(AccountRoutes::AVATAR), [self::AVATAR_VERSION => $avatarVersion]),
+            'avatarUrl' => $avatar->url($zone, $profile),
             'colors' => AvatarColor::cases(),
             'locales' => $this->locale->isSelectable() ? $this->locale->choices() : [],
             'currentLocale' => $this->locale->of($profile),
