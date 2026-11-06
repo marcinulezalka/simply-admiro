@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace Simplysmart\Admiro\Auth\Listeners;
 
+use Simplysmart\Admiro\Models\ZoneAccount;
+use Simplysmart\Admiro\Zones\ContextKeys;
+use Illuminate\Contracts\Session\Session;
 use Illuminate\Contracts\Mail\Mailer;
 use Illuminate\Contracts\Routing\UrlGenerator;
 use Illuminate\Support\Carbon;
@@ -35,6 +38,8 @@ final readonly class SendTrustedDeviceMails
         private UrlGenerator $url,
         private ZoneRegistry $zones,
         private MailOrganization $organizations,
+        private ContextKeys $keys,
+        private Session $session,
     ) {}
 
     public function handle(TrustedDeviceRegistered|AccountAccessRevoked $event): void
@@ -44,7 +49,8 @@ final readonly class SendTrustedDeviceMails
         $organization = $this->organizations->for($zone, $account);
 
         if ($event instanceof TrustedDeviceRegistered) {
-            $devices = $this->url->route($zone->routeName(AccountRoutes::SECURITY)) . '#' . AccountRoutes::SECTION_DEVICES;
+            $parameters = $zone->contextInUrl && $account instanceof ZoneAccount ? [ContextKeys::PARAMETER => $this->keys->current($zone, $account, $this->session)] : [];
+            $devices = $this->url->route($zone->routeName(AccountRoutes::SECURITY), $parameters) . '#' . AccountRoutes::SECTION_DEVICES;
             $this->mailer->to($account->emailAddress())->queue(new NewTrustedDeviceMail($zone->name, $organization, $account->displayName(), $event->deviceName, Carbon::now(), $devices));
         } elseif ($event->reason === AccessRevocationReason::DeviceTokenReused) {
             $this->mailer->to($account->emailAddress())->queue(new DeviceTokenReusedMail($zone->name, $organization, $account->displayName()));

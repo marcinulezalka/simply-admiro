@@ -350,8 +350,10 @@ strefa bez `teams` — organizacja operatora, strefa z `teams` — jedyna aktywn
   (np. właściciel, kierownik, sprzedawca). Przełącznik w layoucie: grupa „Rola” (`$roles`, `$currentRole`), gdy konto ma
   co najmniej dwie role.
 - **Kontekst w adresie** (`context_in_url`, tylko z `role_contexts`; `Zones\ContextKeys`): trasy dla zalogowanych
-  z plików strefy mają przed ścieżką klucz kontekstu (`/<slug>/<klucz>/board`; trasy logowania i konta Core — bez
-  klucza). Klucz to 10 znaków szesnastkowych HMAC strefy, konta, organizacji i roli z klucza pochodnego `APP_KEY`
+  z plików strefy i strony konta Core (profil, bezpieczeństwo, personalizacja, wiki, zadania i ich akcje,
+  `/<slug>/<klucz>/account/profile`) mają przed ścieżką klucz kontekstu (`/<slug>/<klucz>/board`); bez klucza są trasy
+  logowania, blokada i odblokowanie ekranu oraz przełączanie organizacji, kontekstu i roli. Link w mailu o nowym
+  zaufanym urządzeniu ma klucz bieżącego kontekstu (`ContextKeys::current()`). Klucz to 10 znaków szesnastkowych HMAC strefy, konta, organizacji i roli z klucza pochodnego `APP_KEY`
   (etykieta `zone-context`): w adresie nie ma nazw organizacji ani ról, a ten sam kontekst ma u każdego konta inny
   klucz. `UseCurrentTeam` rozpoznaje klucz (organizacja i rola trafiają też do sesji, więc strony konta znają ostatni
   kontekst), usuwa parametr przed kontrolerem i ustawia `URL::defaults()` — `route('<strefa>.…')` działa bez zmian

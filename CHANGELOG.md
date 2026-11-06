@@ -94,6 +94,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Changed
 
+- W strefie z `context_in_url` strony konta (profil, bezpieczeństwo, personalizacja, wiki konta, zadania TODO i ich akcje) mają klucz kontekstu w adresie jak pozostałe strony zalogowanego (`/<slug>/<klucz>/account/profile`); bez klucza zostają blokada i odblokowanie ekranu oraz przełączanie organizacji, kontekstu i roli. Link w mailu o nowym zaufanym urządzeniu ma klucz bieżącego kontekstu.
 - Onboarding i ustawienia panelu to jeden obszar ustawień pod `/{kontekst}/settings`: przegląd zadań `settings.index`, zadanie `settings.show` (`settings/{krok}`), dokumenty prawne `settings/legal/{dokument}`, typy jednostek `settings/unit-types`, aktualizacje słowników `settings/dictionary-updates`, a akcje słowników, kursów, świąt i stawek VAT pod `settings/…`; trasy `onboarding.*` nazywają się teraz `settings.*`; akcje wracają zawsze do zadania (zakładka z pola `folder`).
 - Dashboard nie jest wynikiem wyszukiwania stron panelu; strony konta (Mój profil, Bezpieczeństwo, Personalizacja) są tylko w menu konta w stopce.
 - Karta Onboardingu na dashboardzie admiro jest mniejsza i dopasowana do tekstów (`.ss-onboarding-card--compact`, wariant `x-admiro::checklist.card`).

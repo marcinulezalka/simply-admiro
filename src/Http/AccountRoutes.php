@@ -28,6 +28,7 @@ use Simplysmart\Admiro\Http\Controllers\Account\WikiController;
 use Simplysmart\Admiro\Http\Controllers\Account\ProfileController;
 use Simplysmart\Admiro\Http\Controllers\Account\RoleSwitchController;
 use Simplysmart\Admiro\Zones\AccessTier;
+use Simplysmart\Admiro\Zones\ContextKeys;
 use Simplysmart\Admiro\Zones\ZoneDefinition;
 
 /**
@@ -37,7 +38,9 @@ use Simplysmart\Admiro\Zones\ZoneDefinition;
  * i przywrócenie domyślnego), w strefie z zaufanymi urządzeniami ich odwołanie, w strefie
  * z zespołami przełączenie organizacji, a w strefie z `role_contexts` przełączenie aktywnej roli; do tego zadania TODO konta (komenda `todo:` z pola komend menu błyskawicy i przełączenie
  * wykonania z listy pod powiadomieniami). Każda zmiana (poza wyglądem i przełączeniem wykonania zadania — wiele kliknięć) ma limit
- * `admiro.sign-in`.
+ * `admiro.sign-in`. W strefie z `context_in_url` strony konta i ich akcje mają przed `account/` klucz kontekstu
+ * (`{context}`, Zones\ContextKeys) jak pozostałe strony zalogowanego; bez klucza zostają blokada i odblokowanie ekranu
+ * oraz przełączanie organizacji, kontekstu i roli (zmieniają kontekst albo działają niezależnie od niego).
  */
 final readonly class AccountRoutes
 {
@@ -132,16 +135,33 @@ final readonly class AccountRoutes
     {
         $throttle = 'throttle:' . SignInRoutes::THROTTLE;
 
-        $this->router->middleware(AccessTier::Authenticated->middleware($zone))->prefix(self::PREFIX)->group(function () use ($zone, $throttle): void {
+        $middleware = AccessTier::Authenticated->middleware($zone);
+        $keyed = $zone->contextInUrl
+            ? ['middleware' => $middleware, 'prefix' => '{' . ContextKeys::PARAMETER . '}/' . self::PREFIX, 'where' => [ContextKeys::PARAMETER => ContextKeys::PATTERN]]
+            : ['middleware' => $middleware, 'prefix' => self::PREFIX];
+
+        $this->router->middleware($middleware)->prefix(self::PREFIX)->group(function () use ($zone, $throttle): void {
+            $this->router->post('lock', [ScreenLockController::class, 'lock'])->name(self::LOCK);
+            $this->router->get('unlock', [ScreenLockController::class, 'show'])->name(self::UNLOCK);
+            $this->router->post('unlock', [ScreenLockController::class, 'unlock'])->middleware($throttle)->name(self::UNLOCK_STORE);
+
+            if ($zone->teams) {
+                $this->router->post('organization', OrganizationSwitchController::class)->middleware($throttle)->name(self::ORGANIZATION_SWITCH);
+                $this->router->post('context', ContextSwitchController::class)->middleware($throttle)->name(self::CONTEXT_SWITCH);
+            }
+
+            if ($zone->roleContexts) {
+                $this->router->post('role', RoleSwitchController::class)->middleware($throttle)->name(self::ROLE_SWITCH);
+            }
+        });
+
+        $this->router->group($keyed, function () use ($zone, $throttle): void {
             $this->router->get('profile', [ProfileController::class, 'show'])->name(self::PROFILE);
             $this->router->put('profile', [ProfileController::class, 'update'])->middleware($throttle)->name(self::PROFILE_UPDATE);
             $this->router->get('avatar', [AvatarController::class, 'show'])->name(self::AVATAR);
             $this->router->post('avatar', [AvatarController::class, 'store'])->middleware($throttle)->name(self::AVATAR_STORE);
             $this->router->delete('avatar', [AvatarController::class, 'destroy'])->middleware($throttle)->name(self::AVATAR_DESTROY);
             $this->router->get('security', [SecurityController::class, 'show'])->name(self::SECURITY);
-            $this->router->post('lock', [ScreenLockController::class, 'lock'])->name(self::LOCK);
-            $this->router->get('unlock', [ScreenLockController::class, 'show'])->name(self::UNLOCK);
-            $this->router->post('unlock', [ScreenLockController::class, 'unlock'])->middleware($throttle)->name(self::UNLOCK_STORE);
             $this->router->view('appearance', self::APPEARANCE_VIEW)->name(self::APPEARANCE);
             $this->router->get('wiki', WikiController::class)->name(self::WIKI);
             $this->router->post('tasks', [TaskController::class, 'store'])->middleware($throttle)->name(self::TASKS_STORE);
@@ -164,15 +184,6 @@ final readonly class AccountRoutes
             if ($zone->appearance->account) {
                 $this->router->put('appearance', [AppearanceController::class, 'update'])->name(self::APPEARANCE_UPDATE);
                 $this->router->delete('appearance', [AppearanceController::class, 'destroy'])->name(self::APPEARANCE_RESET);
-            }
-
-            if ($zone->teams) {
-                $this->router->post('organization', OrganizationSwitchController::class)->middleware($throttle)->name(self::ORGANIZATION_SWITCH);
-                $this->router->post('context', ContextSwitchController::class)->middleware($throttle)->name(self::CONTEXT_SWITCH);
-            }
-
-            if ($zone->roleContexts) {
-                $this->router->post('role', RoleSwitchController::class)->middleware($throttle)->name(self::ROLE_SWITCH);
             }
         });
     }

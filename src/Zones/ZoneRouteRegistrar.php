@@ -32,7 +32,8 @@ use Simplysmart\Admiro\Localization\LocaleRouting;
  * trasę plików fontów (`<strefa>.font`).
  * Strefa z logowaniem dostaje też trasy logowania (Http\SignInRoutes) i konta (Http\AccountRoutes) z Core.
  * W strefie z `context_in_url` trasy dla zalogowanych z plików strefy mają przed ścieżką klucz kontekstu
- * (`{context}`, Zones\ContextKeys); trasy logowania i konta Core są bez klucza.
+ * (`{context}`, Zones\ContextKeys); trasy logowania Core są bez klucza, a konta — z kluczem poza blokadą ekranu
+ * i przełączaniem kontekstu (Http\AccountRoutes).
  */
 final readonly class ZoneRouteRegistrar
 {
