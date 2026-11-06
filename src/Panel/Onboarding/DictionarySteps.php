@@ -48,11 +48,6 @@ final readonly class DictionarySteps
     private const int SEARCH_LIMIT = 30;
 
     /**
-     * Najwięcej ostatnich kursów w zakładce „Kursy walut i synchronizacja” (pełna lista na stronie kursów).
-     */
-    private const int LATEST_RATES = 20;
-
-    /**
      * Zadania słownikowe kreatora (teczka wpisów słownika z faktami zadania).
      */
     public const array STEPS = [OnboardingStep::Countries, OnboardingStep::Currencies, OnboardingStep::Calendar, OnboardingStep::Taxes];
@@ -98,12 +93,11 @@ final readonly class DictionarySteps
             }
         }
 
-        $rates = $kind === Dictionary::Currencies ? $this->rates->page(null, null, null, self::LATEST_RATES) : null;
+        $rates = $kind === Dictionary::Currencies ? $this->rates->page(null, null, null, 1) : null;
 
         return [
             'term' => $term,
             'dictionary' => $kind,
-            'latestRates' => new Collection($rates === null ? [] : $rates->items()),
             'ratesCount' => $rates?->total() ?? 0,
             'all' => $all,
             'enabled' => $enabled,

@@ -1,19 +1,17 @@
-{{-- Wykres kursów walut (Panel\Onboarding\RateChart) w zakładce „Kursy walut i synchronizacja” zadania „Waluty”: nad wykresem filtr okresu (1 dzień, 1 tydzień, 1 miesiąc, 1 rok — .ss-tabs--slider, js/view-switch.js podmienia #ss-rates-workspace) i zakres dat; legenda zawsze widoczna (próbka koloru, kod, nazwa, ostatni kurs w zł i zmiana w okresie — tekst w kolorach tekstu, kolor niesie tylko próbka); SVG z jedną osią: zmiana w procentach od pierwszego kursu waluty w okresie (waluty mają różne skale), wyciszona siatka, linia zera, linie 2 px w kolorach --ss-chart-<slot>, punkt na końcu linii z obwódką tła, przy końcu kod waluty (do czterech walut), punkty z podpowiedzią (<title>: waluta, dzień, kurs, zmiana) i większym polem najechania; pod wykresem tabela danych do rozwinięcia (panel/exchange-rates/table). Bez kursów — komunikat. $chart: wynik RateChart::build(), $periodUrl: Closure(RatePeriod): string. --}}
+{{-- Wykres kursów walut (Panel\Onboarding\RateChart) w zakładce „Kursy walut i synchronizacja” zadania „Waluty” — obszar #ss-rates-workspace podmieniany przez js/view-switch.js przełącznikami na pasku teczki (Wykres / Dane, okres 1 dzień, 1 tydzień, 1 miesiąc, 1 rok): nad wykresem zakres dat; legenda zawsze widoczna (próbka koloru, kod, nazwa, ostatni kurs w zł i zmiana w okresie — tekst w kolorach tekstu, kolor niesie tylko próbka); SVG z jedną osią: zmiana w procentach od pierwszego kursu waluty w okresie (waluty mają różne skale), wyciszona siatka, linia zera, linie 2 px w kolorach --ss-chart-<slot>, punkt na końcu linii z obwódką tła, przy końcu kod waluty (do czterech walut), punkty z podpowiedzią (<title>: waluta, dzień, kurs, zmiana) i większym polem najechania; z $data zamiast wykresu tabela danych okresu (panel/exchange-rates/table). Bez kursów — komunikat. $chart: wynik RateChart::build(), $data: bool (widok „Dane”). --}}
 @php($plot = $chart['plot'])
+@php($data ??= false)
 @php($right = $chart['width'] - $plot['right'])
 <div class="ss-rate-chart" id="ss-rates-workspace">
     <div class="ss-rate-chart__filters">
-        <nav class="ss-tabs ss-tabs--slider ss-onboarding-languages__views ss-rate-chart__periods" aria-label="{{ text('admiro::dashboard.onboarding_rates_periods') }}" data-ss-view-switch="ss-rates-workspace">
-            @foreach (\Simplysmart\Admiro\Panel\Enums\RatePeriod::cases() as $period)
-                <a class="ss-tabs__link" href="{{ $periodUrl($period) }}" aria-current="{{ $chart['period'] === $period ? 'true' : 'false' }}" data-ss-view>{{ $period->label() }}</a>
-            @endforeach
-        </nav>
         @if ($chart['from'] !== null && $chart['to'] !== null)
             <span class="ss-table__sub ss-number">{{ local_date($chart['from'], 'D MMM YYYY') }} – {{ local_date($chart['to'], 'D MMM YYYY') }}</span>
         @endif
     </div>
 
-    @if ($chart['series'] === [])
+    @if ($data && count($chart['rates']) > 0)
+        @include('admiro::panel.exchange-rates.table', ['rates' => $chart['rates'], 'canDelete' => false, 'caption' => text('admiro::dashboard.onboarding_currencies_rates_latest')])
+    @elseif ($data || $chart['series'] === [])
         <p class="ss-muted">{{ text('admiro::admin.exchange_rates_empty') }}</p>
     @else
         <ul class="ss-rate-chart__legend" aria-label="{{ text('admiro::dashboard.onboarding_rates_legend') }}">
@@ -56,10 +54,5 @@
             </svg>
             <figcaption class="ss-table__sub">{{ text('admiro::dashboard.onboarding_rates_caption') }}@if ($chart['hidden'] > 0) {{ text('admiro::dashboard.onboarding_rates_hidden', ['count' => $chart['hidden']]) }}@endif</figcaption>
         </figure>
-
-        <details class="ss-rate-chart__data">
-            <summary class="ss-link">{{ text('admiro::dashboard.onboarding_rates_table') }}</summary>
-            @include('admiro::panel.exchange-rates.table', ['rates' => $chart['rates'], 'canDelete' => false, 'caption' => text('admiro::dashboard.onboarding_currencies_rates_latest')])
-        </details>
     @endif
 </div>

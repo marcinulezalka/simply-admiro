@@ -90,6 +90,13 @@ final readonly class OnboardingController
      */
     public const string RATES_FOLDER = 'rates';
 
+    /** Widok zakładki „Kursy walut i synchronizacja” (`rates_view`): wykres (domyślnie) albo dane w tabeli. */
+    public const string RATES_VIEW = 'rates_view';
+
+    public const string RATES_VIEW_CHART = 'chart';
+
+    public const string RATES_VIEW_DATA = 'data';
+
     /**
      * Wartość FOLDER dla zakładki „Pobierz święta” zadania „Kalendarz i święta” (powrót po pobraniu świąt).
      */
@@ -208,7 +215,8 @@ final readonly class OnboardingController
             if ($current === OnboardingStep::Currencies) {
                 $data += [
                     'rateChart' => $rateChart->build(RatePeriod::fromQuery($request->string('period')->toString())),
-                    'ratePeriodChosen' => $request->filled('period'),
+                    'ratePeriodChosen' => $request->filled('period') || $request->filled(self::RATES_VIEW),
+                    'rateView' => $request->query(self::RATES_VIEW) === self::RATES_VIEW_DATA ? self::RATES_VIEW_DATA : self::RATES_VIEW_CHART,
                 ];
             }
         }
