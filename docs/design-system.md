@@ -548,17 +548,18 @@ wariant layoutu z `app_layout` strefy (`Enums\AppLayout`, prop `variant`): `side
 przełączniki z ikonami `SearchScope::$icon` — i zaokrąglony przycisk szukania ze strzałką Entera zamiast skrótu „/”; podpowiedzi i menu nad
 polem), po prawej jedna wspólna ramka narzędzi
 (`.ss-workspace-footer__tools`: obwódka bez podziałek, przyciski w środku bez własnych ramek; każdy
-dalej otwiera swój panel) — przełącznik kontekstu `x-admiro::app.context-switch` (menu nad stopką; konteksty z
+dalej otwiera swój panel) — wybór kontekstu nie jest osobnym przyciskiem: stoi w menu konta (awatar) pod separatorem
+`.ss-account-menu__separator`, nad wylogowaniem (`x-admiro::app.context-list`, `.ss-workspace-footer__account-panel--contexts`
+— szersze, przewijane; menu konta ma wtedy id `#ss-context-switch`; konteksty z
 `Zones\ZoneContexts`: w strefie z `role_contexts` tylko organizacje, jednostki i departamenty, w których konto ma rolę, każda jako grupa z nazwą i ikoną rodzaju (organizacja i jednostka `building`, departament `grid`; nazwa rodzaju w podpowiedzi) z rolami konta — rola administracyjna (delegująca inne role) z wypełnionym ludzikiem `user-filled`, pozostałe z konturem `user`, jedno
-kliknięcie — `account.context.switch` — ustawia organizację i rolę), zegar (`x-admiro::app.calendar`: ikona kalendarza, duża godzina krojem mono i mniejsza data „27.10.2026”, odświeżane
+kliknięcie — `account.context.switch` — ustawia organizację i rolę); w ramce narzędzi zegar (`x-admiro::app.calendar`: ikona kalendarza, duża godzina krojem mono i mniejsza data „27.10.2026”, odświeżane
 co minutę, z licznikiem nieprzeczytanych powiadomień; `js/calendar-panel.js`, `View\Calendar\CalendarMonth` z `CalendarMonths`),
 który otwiera z prawej, na wysokość obszaru treści, panel boczny `.ss-side-panel` z sekcjami obok siebie w dwóch kolumnach (na wąskim ekranie jedna pod drugą) —
 rozsuwanymi razem, zwijanymi osobno (`<details open>` z chevronem): powiadomienia (`x-admiro::app.notification-tabs`: przełącznik kategorii
 `.ss-tabs--slider` — powiadomienia, komunikaty systemowe — toasty bieżącej strony —, skrzynka e-mail i, gdy strefa je daje przez
 `Contracts\ZoneNotifications`, ostatnie wpisy dziennika zdarzeń) i kalendarz (miesiąc `.ss-mini-calendar`, dni wolne z kropką,
-podgląd wybranego dnia); na dole trzy podpisane wiersze `.ss-side-panel__tools` (`js/theme.js`): ustawienia (koło zębate),
-tryby kolorów (jasny/ciemny, motywy wysokiego kontrastu WCAG) oraz rozmiar i powiększenie (A, AA, pomniejsz −, powiększ + —
-`[data-ss-preference-step]` o jeden stopień rozmiaru tekstu); koło zębate prowadzi do ustawień (pierwszy skrót
+podgląd wybranego dnia); na dole wiersz `.ss-side-panel__tools` z samym kołem zębatym ustawień (tryby kolorów i rozmiar tekstu są
+na stronie „Personalizacja”); koło zębate prowadzi do ustawień (pierwszy skrót
 strefy z ikoną `settings`, np. ustawienia globalne; bez niego ustawienia konta). Dzwonka i szybkich ustawień w stopce nie ma); globalna wyszukiwarka `View\Navigation\SearchBox` na środku top baru (formularz GET, skrót „/”; opcjonalnie zakresy
 „Szukaj w” — `SearchScope`, checkboksy `in[]` w menu przy polu — i podpowiedzi w trakcie pisania z `suggestUrl`:
 fragment HTML z widoku `admiro::search.suggestions` z grupami `SearchResultGroup` i wynikami `SearchResult` z flagami

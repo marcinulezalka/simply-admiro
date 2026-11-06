@@ -9579,6 +9579,20 @@ a.ss-notification:focus-visible {
     min-width: 15rem;
 }
 
+/* Wybór kontekstu w menu konta stopki Workspace: oddzielony liniami (.ss-account-menu__separator i kreska nad
+   wylogowaniem), menu szersze, a długa lista kontekstów przewija się w panelu. */
+.ss-account-menu__separator {
+    margin: var(--ss-space-1) 0;
+    border: 0;
+    border-top: 1px solid var(--ss-color-border);
+}
+
+.ss-workspace-footer__account-panel--contexts {
+    width: min(22rem, calc(100vw - 2 * var(--ss-space-4)));
+    max-height: min(70vh, 40rem);
+    overflow-y: auto;
+}
+
 .ss-workspace-footer__sign-out {
     margin: var(--ss-space-1) 0 0;
     padding-top: var(--ss-space-1);
