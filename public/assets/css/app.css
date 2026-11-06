@@ -2187,8 +2187,6 @@ a.ss-folder__tab {
     margin-top: var(--ss-space-2);
 }
 
-
-
 /* Trend kursu waluty w wierszu zadania „Waluty”: strzałka w górę zielona, w dół czerwona, bez zmian — wyciszona kreska;
    kierunek ma też tekst dla czytników ekranu, a liczba stoi w kolorze tekstu. */
 .ss-trend {
