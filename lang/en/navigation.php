@@ -17,7 +17,6 @@ return [
     'favorites' => 'Favorites',
     'board' => 'Workspace board',
     'system_settings' => 'Settings',
-    'sitemap' => 'Application map',
     'wiki' => 'Wiki',
     'groups' => [
         'zones' => 'Zones and accounts',

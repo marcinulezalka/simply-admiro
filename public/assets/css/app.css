@@ -9404,46 +9404,9 @@ a.ss-notification:focus-visible {
     justify-self: end;
 }
 
-/* Mapa strony jako siatka komórek z cienkimi liniami między nimi (grupa = komórka, bez zewnętrznej ramki: komórki
-   wychodzą o 1px poza siatkę, która je przycina); kolumny dopasowują się do szerokości, więc grupy zwykle mieszczą się
-   w jednym, najwyżej dwóch rzędach, a odstępy w komórkach są zwarte. */
-.ss-workspace-footer__sitemap {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    margin-top: var(--ss-space-3);
-    overflow: hidden;
-    border-top: 1px dashed var(--ss-color-border-strong);
-}
-
-.ss-workspace-footer__column {
-    min-width: 0;
-    margin: 0 -1px -1px 0;
-    padding: var(--ss-space-3) var(--ss-space-4);
-    border-right: 1px solid var(--ss-color-border);
-    border-bottom: 1px solid var(--ss-color-border);
-}
-
-/* Ze skryptem stopka jest przyklejona do dołu okna; otwarta mapa strony odkleja ją, więc rozsuwa się w dół na końcu
-   strony (bez skryptu mapa jest widoczna, a stopka zostaje na końcu). */
-.ss-shell--js .ss-workspace-footer:not(.ss-workspace-footer--open) {
+/* Ze skryptem stopka jest przyklejona do dołu okna (bez skryptu zostaje na końcu strony). */
+.ss-shell--js .ss-workspace-footer {
     position: sticky;
-}
-
-.ss-workspace-footer__link {
-    display: inline-flex;
-    gap: var(--ss-space-2);
-    align-items: center;
-}
-
-.ss-workspace-footer__link-icon {
-    flex: none;
-    width: 1rem;
-    height: 1rem;
-    color: var(--ss-color-muted);
-}
-
-.ss-workspace-footer__links [aria-current="page"] {
-    font-weight: 600;
 }
 
 /* Telefon: wyszukiwarka na całą szerokość w pierwszym rzędzie, pod nią konto i ramka narzędzi. */
@@ -9668,32 +9631,6 @@ a.ss-notification:focus-visible {
 
 .ss-notifications--right .ss-notifications__list {
     max-height: none;
-}
-
-.ss-workspace-footer__sitemap[hidden] {
-    display: none;
-}
-
-.ss-workspace-footer__heading {
-    margin: 0 0 var(--ss-space-2);
-    color: var(--ss-color-muted);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-.ss-workspace-footer__links {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ss-space-1);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.ss-workspace-footer__child {
-    padding-left: var(--ss-space-3);
 }
 
 /**

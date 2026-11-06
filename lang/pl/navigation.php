@@ -17,7 +17,6 @@ return [
     'favorites' => 'Ulubione',
     'board' => 'Pulpit roboczy',
     'system_settings' => 'Ustawienia',
-    'sitemap' => 'Mapa aplikacji',
     'wiki' => 'Wiki',
     'groups' => [
         'zones' => 'Strefy i konta',

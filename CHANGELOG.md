@@ -52,6 +52,10 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 - Szybkie akcje teczek `x-admiro::folder-actions`: ikona błyskawicy za zakładkami teczek z „Zapisz” (formularz wybranej teczki) i „Anuluj”.
 - Wpisy wiki mogą mieć instrukcję „Jak korzystać” (`wiki.<klucz>.usage`).
 
+### Removed
+
+- Mapa aplikacji w stopce layoutu Workspace (z pozycją „Mapa aplikacji” w menu konta, `NavigationItem::SITEMAP_ANCHOR`, stylami `.ss-workspace-footer__sitemap` i rozsuwaniem w `js/app-shell.js`) oraz odnośniki prawne w tej stopce; strony z `Contracts\ZoneSitemap::sitemap()` zostają w wyszukiwarce.
+
 ### Fixed
 
 - Strona „Personalizacja” (i każda trasa `Route::view` w strefie) nie przekierowuje już zalogowanego konta na logowanie i pulpit: `ZoneSessionConfigurator` podstawia sesję strefy pod `session.store`, więc guard strefy widzi zalogowanie, także gdy domyślną sesję aplikacji rozwiązano przed middleware strefy.
@@ -88,7 +92,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Changed
 
-- Mapa aplikacji w stopce (Workspace) nie pokazuje już dashboardu, odnośnika „Mapa aplikacji” ani grupy konta (Mój profil, Bezpieczeństwo, Personalizacja) — strony konta są w menu konta w stopce; dashboard nie jest też wynikiem wyszukiwania stron panelu.
+- Dashboard nie jest wynikiem wyszukiwania stron panelu; strony konta (Mój profil, Bezpieczeństwo, Personalizacja) są tylko w menu konta w stopce.
 - Karta Onboardingu na dashboardzie admiro jest mniejsza i dopasowana do tekstów (`.ss-onboarding-card--compact`, wariant `x-admiro::checklist.card`).
 - Mniejszy awatar konta w stopce layoutów (rozmiar `sm`).
 - Wgrane zdjęcie awatara jest awatarem konta w całym systemie: menu konta, stopka i nagłówek layoutów stref pokazują je zamiast inicjałów (`Profile\AccountAvatar::url()`, wspólny adres podglądu dla profilu i layoutów).

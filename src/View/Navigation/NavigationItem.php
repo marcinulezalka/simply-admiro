@@ -20,9 +20,6 @@ namespace Simplysmart\Admiro\View\Navigation;
  */
 final readonly class NavigationItem
 {
-    /** Identyfikator mapy strony w stopce layoutu Workspace; pozycja z adresem `#` + ten identyfikator rozsuwa mapę. */
-    public const string SITEMAP_ANCHOR = 'ss-sitemap';
-
     /** Identyfikator przełącznika kontekstu (x-admiro::app.context-switch); odnośnik `#` + ten identyfikator go otwiera. */
     public const string CONTEXT_SWITCH_ANCHOR = 'ss-context-switch';
 
