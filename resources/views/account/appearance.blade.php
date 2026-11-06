@@ -1,9 +1,10 @@
-{{-- Ustawienia wyglądu w jednej teczce (.ss-appearance): na pasku, gdzie zapisują się wybory (przeglądarka albo konto, z rolą), i — gdy strefa zapisuje wygląd w koncie — „Przywróć domyślne”; w arkuszu opcje jako białe kafelki (.ss-appearance__option), w stopce informacja, że zmiany działają od razu. W lewej kolumnie nawigacja stron konta (x-admiro::account.nav). Wygląd w ustawieniach konta „Personalizacja” (trasa account.appearance, Route::view) w kolejności: szerokość treści (układ), motyw (x-admiro::theme-toggle: jasny, ciemny, kontrasty WCAG), kolorystyka (gdy strefa ma `palettes`, x-admiro::palette-switch), krój pisma (gdy strefa ma `font_styles`) i rozmiar tekstu (x-admiro::preference-toggle, View\AppearanceChoices). Pod tytułem, gdzie trafiają wybory: w strefie z `appearance.account` od razu do konta, osobno dla każdej roli (js/theme.js → account.appearance.update; domyślny wygląd aplikacji nadpisany wyborami konta w aktywnej roli, Profile\AccountAppearance) z przyciskiem przywrócenia domyślnego wyglądu (DELETE account.appearance.reset), inaczej do przeglądarki. $zone daje Core. --}}
+{{-- Ustawienia wyglądu w podstawowym kontenerze stron konta (x-admiro::account.panel, bez wyszukiwarki; w stopce ikony pozostałych stron konta), w nim jedna teczka (.ss-appearance): na pasku, gdzie zapisują się wybory (przeglądarka albo konto, z rolą), i — gdy strefa zapisuje wygląd w koncie — „Przywróć domyślne”; w arkuszu opcje jako białe kafelki (.ss-appearance__option), w stopce informacja, że zmiany działają od razu. W lewej kolumnie nawigacja stron konta (x-admiro::account.nav). Wygląd w ustawieniach konta „Personalizacja” (trasa account.appearance, Route::view) w kolejności: szerokość treści (układ), motyw (x-admiro::theme-toggle: jasny, ciemny, kontrasty WCAG), kolorystyka (gdy strefa ma `palettes`, x-admiro::palette-switch), krój pisma (gdy strefa ma `font_styles`) i rozmiar tekstu (x-admiro::preference-toggle, View\AppearanceChoices). Pod tytułem, gdzie trafiają wybory: w strefie z `appearance.account` od razu do konta, osobno dla każdej roli (js/theme.js → account.appearance.update; domyślny wygląd aplikacji nadpisany wyborami konta w aktywnej roli, Profile\AccountAppearance) z przyciskiem przywrócenia domyślnego wyglądu (DELETE account.appearance.reset), inaczej do przeglądarki. $zone daje Core. --}}
 @php($choices = app(\Simplysmart\Admiro\View\AppearanceChoices::class))
 @php($fontStyles = $choices->fontStyles($zone))
 @php($inAccount = $zone->appearance->account)
 <x-admiro::zone.layout :title="text('account.appearance_title')">
     <x-admiro::account.nav :zone="$zone">
+    <x-admiro::account.panel :zone="$zone" id="ss-appearance" class="ss-appearance-panel" icon="contrast" :title="text('account.appearance_title')">
     <div class="ss-folders ss-appearance">
         <div class="ss-folders__tabs">
             <h2 class="ss-folder__tab ss-folder__tab--title" id="appearance-folder-title"><x-admiro::icon name="contrast" class="ss-folder__tab-icon" />{{ text('account.appearance_title') }}</h2>
@@ -64,5 +65,6 @@
             </div>
         </section>
     </div>
+    </x-admiro::account.panel>
     </x-admiro::account.nav>
 </x-admiro::zone.layout>

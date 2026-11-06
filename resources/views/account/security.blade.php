@@ -36,7 +36,7 @@
 @endphp
 <x-admiro::zone.layout :title="text('account.security_title')">
     <x-admiro::account.nav :zone="$zone">
-        <x-admiro::account.panel id="ss-security" class="ss-security-panel" icon="shield-check" :title="text('account.security_title')" :action="route($zone->routeName($routes::SECURITY))" :term="$term" :search-label="text('account.history_search_label')" :search-placeholder="text('account.events_search_placeholder')" :quick="$quick" :info-title="text('account.changes_title')">
+        <x-admiro::account.panel :zone="$zone" id="ss-security" class="ss-security-panel" icon="shield-check" :title="text('account.security_title')" :action="route($zone->routeName($routes::SECURITY))" :term="$term" :search-label="text('account.history_search_label')" :search-placeholder="text('account.events_search_placeholder')" :quick="$quick" :info-title="text('account.changes_title')">
             <x-slot:info>
                 <dl class="ss-onboarding-wizard__facts">
                     <div class="ss-onboarding-wizard__fact">

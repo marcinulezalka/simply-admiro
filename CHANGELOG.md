@@ -86,6 +86,8 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Changed
 
+- Strony konta (profil, bezpieczeństwo, wygląd) w jednym kontenerze `x-admiro::account.panel` ze stopką jak w kreatorze: od lewej ikony pozostałych stron konta i wylogowania, bez etykiet; wygląd też w tym kontenerze (bez wyszukiwarki — `action` jest teraz opcjonalne; komponent dostaje `zone`).
+- Karta `x-admiro::folder-card editable` w edycji: „Zapisz” po prawej, na końcu wiersza (przed nim „Anuluj”).
 - Zakładka „Kursy walut i synchronizacja” zadania „Waluty”: na pasku z lewej przełącznik Wykres / Dane (`rates_view`, zamiast „Pokaż dane w tabeli” pod wykresem) i szybkie okresy 1 dzień / tydzień / miesiąc / rok (wcześniej nad wykresem), „Wszystkie kursy” z ikoną wykresu; pobranie kursów z NBP (od, do) przeniesione do menu błyskawicy wyszukiwarki zadania; w stopce bez daty ostatniego kursu.
 - Profil konta: „Zdarzenia konta” jako niezależny box obok kontenera „Profil konta”; pole upuszczania zdjęcia na resztę szerokości i wysokość wizytówki; „Usuń zdjęcie” to teraz „Usuń awatar”, a z „Edytuj” (zamiast ołówka na wizytówce) stoi na pasku teczki „Dane konta” nad treścią.
 - Teczki w jasnym motywie: tylna warstwa, nieaktywne zakładki i obrys są odrobinę ciemniejsze, żeby teczki i karty z zakładkami nie zlewały się z tłem strony.
