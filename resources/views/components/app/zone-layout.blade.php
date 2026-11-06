@@ -41,7 +41,7 @@
                     @if ($account !== null)
                         <details class="ss-account-menu ss-workspace-footer__account" data-ss-dropdown>
                             <summary class="ss-workspace-footer__account-toggle">
-                                <x-admiro::avatar :name="$account['name']" :image="$account['image'] ?? null" :color="$account['color'] ?? null" :accent="! isset($account['color'])" />
+                                <x-admiro::avatar :name="$account['name']" :image="$account['image'] ?? null" :color="$account['color'] ?? null" :accent="! isset($account['color'])" size="sm" />
                                 <span class="ss-workspace-footer__account-text">
                                     <span class="ss-workspace-footer__account-name">{{ $account['name'] }}</span>
                                     @if (filled($account['identifier'] ?? null))

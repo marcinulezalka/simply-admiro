@@ -77,13 +77,14 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
     }
 
     /**
-     * Mapa strony w stopce layoutu (i strony panelu w globalnej wyszukiwarce): pulpit i onboarding, strefy i konta,
-     * organizacje, system oraz grupy ustawień; Core dokłada po nich grupę konta.
+     * Mapa strony w stopce layoutu (i strony panelu w globalnej wyszukiwarce): grupa „System” bez dashboardu i bez
+     * odnośnika do samej mapy, strefy i konta, organizacje oraz grupy ustawień. Strony konta (profil, bezpieczeństwo,
+     * personalizacja) są w menu konta, nie w mapie.
      */
     public function sitemap(): array
     {
         return $this->nonEmpty([
-            $this->startGroup(),
+            $this->startGroup(inSitemap: true),
             new NavigationGroup(text('admiro::navigation.groups.zones'), $this->items(
                 $this->itemIf(Permission::ZonesView, 'zones.index', 'admiro::admin.zones_title', 'zones', 'zones.*'),
                 $this->itemIf(Permission::OwnersAssign, 'owners.create', 'admiro::admin.owner_title', 'user-plus', 'owners.*'),
@@ -230,16 +231,17 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
 
     /**
      * Grupa „System”: status aplikacji (pulpit), ulubione, pulpit roboczy, onboarding, mapa aplikacji (rozsuwa mapę strony w stopce, NavigationItem::SITEMAP_ANCHOR), wiki (słownik pojęć),
-     * dziennik zdarzeń i ustawienia (na stronach ustawień menu boczne przełącza się na menu ustawień z powrotem).
+     * dziennik zdarzeń i ustawienia (na stronach ustawień menu boczne przełącza się na menu ustawień z powrotem). W mapie
+     * strony (inSitemap) bez pulpitu i bez odnośnika do samej mapy.
      */
-    private function startGroup(): NavigationGroup
+    private function startGroup(bool $inSitemap = false): NavigationGroup
     {
         return new NavigationGroup(text('admiro::navigation.groups.system'), $this->items(
-            $this->item('dashboard', 'admiro::navigation.status', 'home'),
+            $inSitemap ? null : $this->item('dashboard', 'admiro::navigation.status', 'home'),
             $this->item('favorites', 'admiro::navigation.favorites', 'heart'),
             $this->item('board', 'admiro::navigation.board', 'board'),
             $this->itemIf(Permission::SettingsManage, 'onboarding.index', 'admiro::dashboard.onboarding_title', 'rocket', 'onboarding.*'),
-            new NavigationItem(text('admiro::navigation.sitemap'), '#' . NavigationItem::SITEMAP_ANCHOR, 'sitemap'),
+            $inSitemap ? null : new NavigationItem(text('admiro::navigation.sitemap'), '#' . NavigationItem::SITEMAP_ANCHOR, 'sitemap'),
             $this->item('wiki', 'admiro::navigation.wiki', 'help-circle'),
             $this->itemIf(Permission::AuditView, 'audit.index', 'admiro::admin.audit_title', 'history', 'audit.*'),
             $this->itemIf(Permission::SettingsView, 'settings.show', 'admiro::navigation.system_settings', 'settings', 'settings.*'),

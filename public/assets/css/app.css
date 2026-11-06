@@ -488,6 +488,48 @@
     transition: transform 0.15s ease;
 }
 
+/*
+ * .ss-onboarding-card--compact — mniejsza karta dopasowana do tekstów (np. Onboarding na dashboardzie admiro):
+ * szerokość z treści zamiast stałych 40rem, ciaśniejsze odstępy, mniejsza ikona, tytuł i ikona w tle.
+ */
+.ss-onboarding-card.ss-onboarding-card--compact {
+    width: fit-content;
+    max-width: min(100%, 28rem);
+    gap: var(--ss-space-2);
+    padding: var(--ss-space-3) var(--ss-space-4);
+}
+
+.ss-onboarding-card--compact .ss-onboarding-card__watermark {
+    top: -1.5rem;
+    right: -1.5rem;
+    width: 8rem;
+    height: 8rem;
+}
+
+.ss-onboarding-card--compact .ss-onboarding-card__icon {
+    width: 2rem;
+    height: 2rem;
+    padding: 0.375rem;
+}
+
+.ss-onboarding-card--compact .ss-onboarding-card__title {
+    font-size: 1rem;
+}
+
+.ss-onboarding-card--compact .ss-onboarding-card__lead {
+    max-width: 38ch;
+    font-size: 0.875rem;
+}
+
+.ss-onboarding-card--compact .ss-onboarding-card__progress,
+.ss-onboarding-card--compact .ss-onboarding-card__action {
+    margin-top: 0;
+}
+
+.ss-onboarding-card--compact .ss-onboarding-card__action {
+    font-size: 0.875rem;
+}
+
 /* Wskaźnik procentu w kółku po prawej od etykiety i paska (ring). */
 .ss-onboarding-card__progress--ring {
     display: grid;

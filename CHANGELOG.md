@@ -88,6 +88,9 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Changed
 
+- Mapa aplikacji w stopce (Workspace) nie pokazuje już dashboardu, odnośnika „Mapa aplikacji” ani grupy konta (Mój profil, Bezpieczeństwo, Personalizacja) — strony konta są w menu konta w stopce; dashboard nie jest też wynikiem wyszukiwania stron panelu.
+- Karta Onboardingu na dashboardzie admiro jest mniejsza i dopasowana do tekstów (`.ss-onboarding-card--compact`, wariant `x-admiro::checklist.card`).
+- Mniejszy awatar konta w stopce layoutów (rozmiar `sm`).
 - Wgrane zdjęcie awatara jest awatarem konta w całym systemie: menu konta, stopka i nagłówek layoutów stref pokazują je zamiast inicjałów (`Profile\AccountAvatar::url()`, wspólny adres podglądu dla profilu i layoutów).
 - Strona „Personalizacja” w teczkach z zakładkami jak „Bezpieczeństwo”: „Motyw” (jasny / ciemny), „Dostępność WCAG” (wysoki kontrast — czerń na bieli, żółty na czarnym — i rozmiar tekstu A / AA / AAA), „Szerokość treści”, „Kolorystyka” i „Krój pisma” (gdy strefa je ma) oraz „Wiki” z osobnymi wpisami słownika zamiast podpowiedzi na kartach; gdzie zapisują się wybory i „Przywróć domyślny wygląd” są w dropdownie ikony nagłówka. `x-admiro::theme-toggle` ma opcję `labels` (etykiety obok ikon).
 - Strony konta (profil, bezpieczeństwo, wygląd) w jednym kontenerze `x-admiro::account.panel` ze stopką jak w kreatorze: od lewej ikony pozostałych stron konta i wylogowania, bez etykiet; wygląd też w tym kontenerze (bez wyszukiwarki — `action` jest teraz opcjonalne; komponent dostaje `zone`).

@@ -541,7 +541,7 @@ w nawigacji design systemu mają te same linie), zwijane do ikon
 i rozwijane przyciskiem w top barze (stan w `localStorage`), na telefonie wysuwane z boku (tło i Esc zamykają);
 wariant layoutu z `app_layout` strefy (`Enums\AppLayout`, prop `variant`): `sidebar` jak wyżej albo `workspace`
 (`.ss-shell--workspace`: bez menu bocznego i top baru — nawigacja jest tylko w stopce; menu strefy trafia do mapy
-strony (strefa z `Contracts\ZoneSitemap`: `sitemap()` i grupa konta); pod treścią przyklejona do dołu, biała, półprzezroczysta stopka `.ss-workspace-footer`: po lewej konto (awatar, imię i nazwisko,
+strony (strefa z `Contracts\ZoneSitemap`: `sitemap()` — bez dashboardu, odnośnika do samej mapy i stron konta, które są w menu konta); pod treścią przyklejona do dołu, biała, półprzezroczysta stopka `.ss-workspace-footer`: po lewej konto (awatar, imię i nazwisko,
 `.ss-workspace-footer__account`) z menu nad stopką — konto, ustawienia, mapa aplikacji, profile społecznościowe strefy
 `social_links` i wylogowanie na dole — po lewej nic więcej; globalna wyszukiwarka na środku w stylu okna czatu (`x-admiro::app.search compose`,
 `.ss-search--compose`: szare tło, „+” z akcjami dodawania `SearchBox::$actions` (partial `admiro::search.actions`: nagłówek „Dodaj” `.ss-search__menu-title` oddzielony linią od pozycji), suwaki zakresów zamiast lupy —
