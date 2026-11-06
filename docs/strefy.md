@@ -123,7 +123,7 @@ Status: rejestracja stref, sesja, język, nagłówki, zaufane proxy; logowanie k
 
 - **Guard i provider**: `ZoneGuardRegistrar` dopisuje do `config/auth` guard `session` i provider `eloquent`. Plik `config/auth.php` aplikacji zostaje bez zmian.
 - **Grupa middleware** `zone.<nazwa>` zastępuje grupę `web`. Kolejność: `EncryptCookies` → `AddQueuedCookiesToResponse` → `UseZone` → `BlockAiAgents` → `StartSession` → `ShareErrorsFromSession` → CSRF bez ciasteczka `XSRF-TOKEN` → `SetLocale` → `RecordHistoryActor` → `UseCurrentTeam` → `SubstituteBindings` → `SecurityHeaders`.
-- **Sesja** (`UseZone`, `ZoneSessionConfigurator`): ciasteczko `<nazwa>_session`, poza środowiskiem `local` zawsze `secure`.
+- **Sesja** (`UseZone`, `ZoneSessionConfigurator`): ciasteczko `<nazwa>_session`, poza środowiskiem `local` zawsze `secure`. Magazyn sesji strefy jest też singletonem `session.store` (z niego guard strefy czyta zalogowanie), nawet gdy coś rozwiązało go przed middleware — np. `ViewController` trasy `Route::view`.
   - Strefa z logowaniem: tabela `<nazwa>_sessions`, czas życia `ZONE_SESSION_LIFETIME` (30 min), wygaśnięcie po zamknięciu przeglądarki, `SameSite=Strict`, szyfrowanie.
   - Strefa publiczna: `SameSite=Lax`, pozostałe ustawienia z `config/session.php`.
   - Po odpowiedzi config sesji, domyślny guard i `CurrentZone` wracają do stanu aplikacji.

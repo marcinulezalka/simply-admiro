@@ -78,6 +78,7 @@ final class ZonesServiceProvider extends ServiceProvider
         $this->app->extend('session', fn(): ZoneSessionManager => new ZoneSessionManager($this->app));
 
         $this->app->singleton(ZoneSessionConfigurator::class, fn(Application $app): ZoneSessionConfigurator => new ZoneSessionConfigurator(
+            $app,
             $app->make(Repository::class),
             $this->zoneSessionManager($app),
             (array) $app->make(Repository::class)->get('session', []),
