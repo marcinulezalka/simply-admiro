@@ -77,6 +77,7 @@ final readonly class ProfileController
         return view('admiro::account.profile', [
             'profile' => $profile,
             'term' => $term,
+            'lastEvent' => $audit->forAccount($zone->name, AccountKey::of($profile), 1)->first(),
             'events' => $audit->forAccount($zone->name, AccountKey::of($profile), self::EVENTS, $term, AuditEventLabel::matching($audit->events(), $term, $zone)),
             'avatarUrl' => $avatarVersion === null ? null : route($zone->routeName(AccountRoutes::AVATAR), [self::AVATAR_VERSION => $avatarVersion]),
             'colors' => AvatarColor::cases(),

@@ -1,2 +1,2 @@
-{{-- Niebieska zakładka „Wiki” w rzędzie zakładek teczek zadania kreatora (.ss-folder__tab--wiki, js/tabs.js); panel to panel/onboarding/wiki-folder. $id: string (klucz w id: ss-<id>-wiki-title, ss-folder-<id>-wiki). --}}
-<button class="ss-folder__tab ss-folder__tab--wiki" type="button" role="tab" id="ss-{{ $id }}-wiki-title" aria-controls="ss-folder-{{ $id }}-wiki" aria-selected="false" data-ss-tab><x-admiro::icon name="info" class="ss-folder__tab-icon" /><span class="ss-card__title">{{ text('layout.wiki') }}</span></button>
+{{-- Niebieska zakładka „Wiki” w rzędzie zakładek teczek zadania kreatora (x-admiro::folder-wiki-tab); panel to panel/onboarding/wiki-folder. $id: string. --}}
+<x-admiro::folder-wiki-tab :id="$id" />

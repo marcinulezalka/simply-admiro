@@ -1,49 +1,36 @@
-{{-- W lewej kolumnie nawigacja stron konta (x-admiro::account.nav). Profil zalogowanego konta (ProfileController) w podstawowym kontenerze kart jak zadanie kreatora (.ss-card .ss-onboarding-wizard__panel): w nagłówku ikona, tytuł „Profil konta” i w prawym górnym rogu wyszukiwarka zdarzeń konta (`q`, z błyskawicą szybkich akcji: zdjęcie awatara, edycja danych, pozostałe strony konta; okrągły Enter na końcu), pod nim dwie kolumny treści (.ss-profile-layout; węziej jedna pod drugą). Główna: teczka „Dane konta” w dwóch stanach (x-admiro::folder-card editable, js/edit-card.js): podgląd to wizytówka konta (.ss-business-card .ss-profile-card: duży awatar w kolorze konta, podpis strefy krojem mono, imię i nazwisko, e-mail, język interfejsu, bieżąca organizacja z rolami i etykieta — ikona etykiety z napisem w kolorze konta) z ołówkiem „Edytuj” w rogu (edit-button false — bez drugiego ołówka karty), obok niej pole upuszczania zdjęcia awatara (.ss-drop-zone, js/file-drop.js; pole pliku powiązane atrybutem form z formularzem #ss-profile-avatar-form poza formularzem danych, wysyłanym od razu po wyborze — data-ss-autosubmit; „Usuń zdjęcie”, gdy jest), a po nim formularz — imię i nazwisko, e-mail tylko do odczytu, język interfejsu (gdy włączonych jest kilka) i kolor awatara — z „Zapisz” i „Anuluj”; po błędzie walidacji karta otwiera się od razu w edycji. W strefie z `teams` teczka „Moje organizacje” z rolami i przełączaniem. Prawa: teczka „Zdarzenia konta” na jednolitym tle arkusza — ostatnie (z `q` pasujące do frazy) wpisy dziennika konta (AuditLog::forAccount(): logowania, PIN, urządzenia i działania konta) z czytelną nazwą, datą i godziną oraz IP, w stopce ich liczba. $profile: ZoneAccount, $colors: list<AvatarColor>, $locales: list<string> (puste = bez wyboru), $currentLocale: ?string, $organizations: list<array{organization: Organization, roles: list<string>, current: bool}>, $events: Collection<AuditEvent>, $term: ?string, $avatarUrl: ?string (null = bez zdjęcia, inicjały); $zone daje Core. --}}
+{{-- W lewej kolumnie nawigacja stron konta (x-admiro::account.nav). Profil zalogowanego konta (ProfileController) w dwóch kolumnach (.ss-profile-layout; węziej jedna pod drugą). Lewa: podstawowy kontener stron konta (x-admiro::account.panel): ikona z dropdownem „Ostatnie zmiany” (zmiana profilu, ostatnie zdarzenie konta, konto od), tytuł „Profil konta” i w prawym górnym rogu wyszukiwarka zdarzeń konta (`q`, z błyskawicą szybkich akcji: zdjęcie awatara, pozostałe strony konta; okrągły Enter na końcu), a w nim teczka „Dane konta” w dwóch stanach (x-admiro::folder-card editable, js/edit-card.js): podgląd to wizytówka konta (.ss-business-card .ss-profile-card: duży awatar w kolorze konta, podpis strefy krojem mono, imię i nazwisko, e-mail, język interfejsu, bieżąca organizacja z rolami i etykieta — ikona etykiety z napisem w kolorze konta) z ołówkiem „Edytuj” w rogu (edit-button false — bez drugiego ołówka karty), obok niej — na resztę szerokości i wysokość wizytówki — pole upuszczania zdjęcia awatara (.ss-drop-zone, js/file-drop.js; pole pliku powiązane atrybutem form z formularzem #ss-profile-avatar-form poza formularzem danych, wysyłanym od razu po wyborze — data-ss-autosubmit; „Usuń awatar” w stopce teczki, gdy zdjęcie jest), a po nim formularz — imię i nazwisko, e-mail tylko do odczytu, język interfejsu (gdy włączonych jest kilka) i kolor awatara — z „Zapisz” i „Anuluj”; po błędzie walidacji karta otwiera się od razu w edycji. W strefie z `teams` teczka „Moje organizacje” z rolami i przełączaniem. Prawa, poza kontenerem jako niezależny box: teczka „Zdarzenia konta” na jednolitym tle arkusza — ostatnie (z `q` pasujące do frazy) wpisy dziennika konta (AuditLog::forAccount(): logowania, PIN, urządzenia i działania konta) z czytelną nazwą, datą i godziną oraz IP, w stopce ich liczba. $profile: ZoneAccount, $colors: list<AvatarColor>, $locales: list<string> (puste = bez wyboru), $currentLocale: ?string, $organizations: list<array{organization: Organization, roles: list<string>, current: bool}>, $events: Collection<AuditEvent>, $term: ?string, $avatarUrl: ?string (null = bez zdjęcia, inicjały), $lastEvent: ?AuditEvent; $zone daje Core. --}}
 @php
     $controller = \Simplysmart\Admiro\Http\Controllers\Account\ProfileController::class;
     $editing = $errors->hasAny([$controller::NAME_FIELD, $controller::LOCALE_FIELD, $controller::COLOR_FIELD]);
     $currentMembership = collect($organizations)->firstWhere('current', true);
     $accountPages = app(\Simplysmart\Admiro\Zones\ZoneSettingsMenu::class)->accountItems($zone);
     $avatarController = \Simplysmart\Admiro\Http\Controllers\Account\AvatarController::class;
+    $quick = [
+        ['url' => '#ss-profile-avatar', 'icon' => 'image', 'label' => text('account.avatar_upload'), 'close' => true],
+        ...collect($accountPages)->reject(static fn ($page): bool => $page->current)->map(static fn ($page): array => ['url' => $page->url, 'icon' => $page->icon, 'label' => $page->label])->values()->all(),
+    ];
     $languageName = $currentLocale !== null ? \Locale::getDisplayLanguage($currentLocale, $currentLocale) : text('account.language_auto');
 @endphp
 <x-admiro::zone.layout :title="text('account.profile_title')">
     <x-admiro::account.nav :zone="$zone">
-        <section class="ss-card ss-onboarding-wizard__panel ss-profile" aria-labelledby="ss-profile-title">
-            <div class="ss-onboarding-wizard__header">
-                <x-admiro::icon name="user" class="ss-icon--tile" />
-                <div class="ss-onboarding-wizard__heading">
-                    <h2 class="ss-onboarding-wizard__title" id="ss-profile-title">{{ text('account.profile_panel') }}</h2>
-                </div>
-                <form class="ss-search ss-onboarding-picker__search ss-onboarding-wizard__search" role="search" method="GET" action="{{ route($zone->routeName(\Simplysmart\Admiro\Http\AccountRoutes::PROFILE)) }}">
-                    <label class="ss-sr-only" for="ss-profile-search">{{ text('account.events_search_label') }}</label>
-                    <details class="ss-search__menu ss-search__actions ss-search__quick" data-ss-dropdown>
-                        <summary class="ss-search__menu-toggle" title="{{ text('account.quick_actions') }}">
-                            <x-admiro::icon name="zap" class="ss-search__menu-icon" />
-                            <span class="ss-sr-only">{{ text('account.quick_actions') }}</span>
-                        </summary>
-                        <div class="ss-search__menu-panel">
-                            <p class="ss-search__menu-title">{{ text('account.quick_actions') }}</p>
-                            <ul class="ss-account-menu__list">
-                                <li><a class="ss-account-menu__link" href="#ss-profile-avatar" data-ss-dropdown-close><x-admiro::icon name="image" class="ss-account-menu__icon" />{{ text('account.avatar_upload') }}</a></li>
-                                @foreach ($accountPages as $page)
-                                    @unless ($page->current)
-                                        <li><a class="ss-account-menu__link" href="{{ $page->url }}"><x-admiro::icon :name="$page->icon" class="ss-account-menu__icon" />{{ $page->label }}</a></li>
-                                    @endunless
-                                @endforeach
-                            </ul>
-                        </div>
-                    </details>
-                    <input class="ss-search__input" id="ss-profile-search" name="{{ $controller::SEARCH_FIELD }}" type="search" value="{{ $term ?? '' }}" placeholder="{{ text('account.events_search_placeholder') }}" autocomplete="off">
-                    <button class="ss-search__send ss-onboarding-wizard__search-submit" type="submit" title="{{ text('layout.search_submit') }}">
-                        <x-admiro::icon name="corner-down-left" class="ss-search__send-icon" />
-                        <span class="ss-sr-only">{{ text('layout.search_submit') }}</span>
-                    </button>
-                </form>
-            </div>
-
         <div class="ss-profile-layout">
-            <div class="ss-profile-layout__main">
+            <x-admiro::account.panel id="ss-profile" class="ss-profile ss-profile-layout__main" icon="user" :title="text('account.profile_panel')" :action="route($zone->routeName(\Simplysmart\Admiro\Http\AccountRoutes::PROFILE))" :term="$term" :search-label="text('account.events_search_label')" :search-placeholder="text('account.events_search_placeholder')" :quick="$quick" :info-title="text('account.changes_title')">
+                <x-slot:info>
+                    <dl class="ss-onboarding-wizard__facts">
+                        <div class="ss-onboarding-wizard__fact">
+                            <dt>{{ text('account.changes_profile') }}</dt>
+                            <dd class="ss-number">@if ($profile->updated_at !== null)<time datetime="{{ $profile->updated_at->toIso8601String() }}">{{ local_date($profile->updated_at, 'D MMM YYYY') }} {{ $profile->updated_at->format('H:i') }}</time>@else<span class="ss-muted">{{ text('account.changes_none') }}</span>@endif</dd>
+                        </div>
+                        <div class="ss-onboarding-wizard__fact">
+                            <dt>{{ text('account.changes_event') }}</dt>
+                            <dd>@if ($lastEvent !== null){{ \Simplysmart\Admiro\View\AuditEventLabel::of($lastEvent->event, $zone) }} <span class="ss-table__sub ss-number"><time datetime="{{ $lastEvent->occurred_at->toIso8601String() }}">{{ local_date($lastEvent->occurred_at, 'D MMM YYYY') }} {{ $lastEvent->occurred_at->format('H:i') }}</time></span>@else<span class="ss-muted">{{ text('account.changes_none') }}</span>@endif</dd>
+                        </div>
+                        <div class="ss-onboarding-wizard__fact">
+                            <dt>{{ text('account.changes_since') }}</dt>
+                            <dd class="ss-number">@if ($profile->created_at !== null)<time datetime="{{ $profile->created_at->toIso8601String() }}">{{ local_date($profile->created_at, 'D MMM YYYY') }}</time>@else<span class="ss-muted">{{ text('account.changes_none') }}</span>@endif</dd>
+                        </div>
+                    </dl>
+                </x-slot:info>
                 <form method="POST" action="{{ route($zone->routeName(\Simplysmart\Admiro\Http\AccountRoutes::PROFILE_UPDATE)) }}">
                     @csrf
                     @method('PUT')
@@ -75,9 +62,6 @@
                             @error($avatarController::FILE) <p class="ss-field__error" role="alert">{{ $message }}</p> @enderror
                             <span class="ss-profile-avatar__actions">
                                 <button class="ss-button ss-button--sm" type="submit" form="ss-profile-avatar-form" data-ss-autosubmit-fallback><x-admiro::icon name="upload" class="ss-button__icon" />{{ text('account.avatar_upload') }}</button>
-                                @if ($avatarUrl !== null)
-                                    <button class="ss-button ss-button--sm" type="submit" form="ss-profile-avatar-destroy"><x-admiro::icon name="trash" class="ss-button__icon" />{{ text('account.avatar_remove') }}</button>
-                                @endif
                             </span>
                         </div>
                         </div>
@@ -102,6 +86,9 @@
                         </fieldset>
                         <x-slot:footer>
                             <span class="ss-folder__count"><x-admiro::icon name="zones" class="ss-folder__count-icon" />{{ text('account.profile_zone') }} <span class="ss-badge">{{ $zone->name }}</span></span>
+                            @if ($avatarUrl !== null)
+                                <button class="ss-button ss-button--sm ss-folder__toolbar-end" type="submit" form="ss-profile-avatar-destroy"><x-admiro::icon name="trash" class="ss-button__icon" />{{ text('account.avatar_remove') }}</button>
+                            @endif
                         </x-slot:footer>
                     </x-admiro::folder-card>
                 </form>
@@ -150,7 +137,7 @@
                         </section>
                     </div>
                 @endif
-            </div>
+            </x-admiro::account.panel>
 
             <aside class="ss-profile-layout__aside" aria-labelledby="ss-profile-events-title">
                 <div class="ss-folders">
@@ -181,6 +168,5 @@
                 </div>
             </aside>
         </div>
-        </section>
     </x-admiro::account.nav>
 </x-admiro::zone.layout>

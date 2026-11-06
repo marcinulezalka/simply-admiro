@@ -6,6 +6,8 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Added
 
+- Podstawowy kontener stron konta `x-admiro::account.panel` (ikona z dropdownem informacji — slot `info` —, tytuł, wyszukiwarka z szybkimi akcjami): profil z dropdownem „Ostatnie zmiany” i strona bezpieczeństwa z wyszukiwarką historii konta (`q`, `AccountHistory::recent()` z frazą; z frazą wybrana jest zakładka „Historia”).
+- Zakładka „Wiki” teczek jako komponenty Core `x-admiro::folder-wiki-tab` i `x-admiro::folder-wiki` (partiale kreatora `panel/onboarding/wiki-tab` i `wiki-folder` z nich korzystają); na stronie bezpieczeństwa na końcu zakładek z zasadami logowania i opisami PIN-u, adresu awaryjnego, urządzeń, wylogowania wszędzie i historii zamiast tekstów na paskach i w arkuszach.
 - Zdjęcie awatara konta w każdej strefie: pole upuszczania obok wizytówki w profilu (PNG, JPG, WEBP do 2048 KB, wysyłka od razu po upuszczeniu albo wyborze, usunięcie), trasy `account.avatar`, `account.avatar.store`, `account.avatar.destroy` i `Profile\AccountAvatar` (prywatny dysk `ADMIRO_ACCOUNT_AVATAR_DISK`, domyślnie `local`); awatar na wizytówce pokazuje zdjęcie zamiast inicjałów.
 - Profil konta w podstawowym kontenerze karty jak zadanie kreatora: nagłówek z ikoną i tytułem, w prawym górnym rogu wyszukiwarka zdarzeń konta (`q`, także po czytelnej nazwie zdarzenia; `AuditLog::forAccount()` z frazą) z błyskawicą szybkich akcji i okrągłym Enter.
 - `View\AuditEventLabel::matching()`: zdarzenia, których czytelna nazwa zawiera frazę (wspólne dla dziennika zdarzeń i profilu).
@@ -83,6 +85,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Changed
 
+- Profil konta: „Zdarzenia konta” jako niezależny box obok kontenera „Profil konta”; pole upuszczania zdjęcia na resztę szerokości i wysokość wizytówki; „Usuń zdjęcie” to teraz „Usuń awatar” w stopce teczki „Dane konta”.
 - Teczki w jasnym motywie: tylna warstwa, nieaktywne zakładki i obrys są odrobinę ciemniejsze, żeby teczki i karty z zakładkami nie zlewały się z tłem strony.
 - Wizytówka w profilu konta: zamiast linii „Twój awatar” (powielała dane powyżej) etykieta — ikona etykiety i napis „Etykieta” w kolorze konta.
 - Wyszukiwarka zadań kreatora onboardingu: akcje z menu „+” są w menu błyskawicy obok (razem z importem i eksportem tłumaczeń w „Językach”), a lupę po lewej zastąpił wyróżniony przycisk Enter po prawej.

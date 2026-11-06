@@ -45,14 +45,27 @@ final class AccountHistory
     public const int LIMIT = 15;
 
     /**
+     * Ostatnie zdarzenia konta; z frazą tylko te, których nazwa w dzienniku albo czytelna nazwa (AuditEventLabel) ją
+     * zawiera (wyszukiwarka w nagłówku strony bezpieczeństwa).
+     *
      * @return Collection<int, AuditEvent>
      */
-    public function recent(string $zone, int|string $accountId, int $limit = self::LIMIT): Collection
+    public function recent(string $zone, int|string $accountId, int $limit = self::LIMIT, ?string $search = null): Collection
     {
+        $events = self::EVENTS;
+
+        if ($search !== null && trim($search) !== '') {
+            $fragment = mb_strtolower(trim($search));
+            $events = array_values(array_unique([
+                ...AuditEventLabel::matching(self::EVENTS, $search),
+                ...array_filter(self::EVENTS, static fn(string $event): bool => str_contains($event, $fragment)),
+            ]));
+        }
+
         $query = AuditEvent::query();
         $query->where('zone', $zone);
         $query->where('account_id', (string) $accountId);
-        $query->whereIn('event', self::EVENTS);
+        $query->whereIn('event', $events);
         $query->orderByDesc('id');
         $query->limit($limit);
 

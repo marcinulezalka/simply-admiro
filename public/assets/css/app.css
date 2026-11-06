@@ -2393,7 +2393,8 @@ a.ss-folder__tab {
     color: var(--ss-avatar-pink-fg);
 }
 
-/* Podgląd „Danych konta”: wizytówka i obok pole upuszczania zdjęcia awatara (węziej pod wizytówką). */
+/* Podgląd „Danych konta”: wizytówka w swojej szerokości, a obok pole upuszczania zdjęcia awatara — na całą resztę
+   szerokości i wysokość wizytówki, więc razem równo wypełniają wiersz (węziej pole schodzi pod wizytówkę). */
 .ss-profile-preview {
     display: flex;
     flex-wrap: wrap;
@@ -2402,12 +2403,12 @@ a.ss-folder__tab {
 }
 
 .ss-profile-preview .ss-profile-card {
-    flex: 1 1 22rem;
+    flex: 0 1 32rem;
 }
 
 .ss-profile-avatar {
     display: flex;
-    flex: 0 1 14rem;
+    flex: 1 1 14rem;
     flex-direction: column;
     gap: var(--ss-space-2);
     min-width: 12rem;
@@ -2421,6 +2422,40 @@ a.ss-folder__tab {
     display: flex;
     flex-wrap: wrap;
     gap: var(--ss-space-2);
+}
+
+.ss-profile-avatar__actions:not(:has(> :not([hidden]))) {
+    display: none;
+}
+
+/* Objaśnienia strony bezpieczeństwa w teczce „Wiki” (x-admiro::folder-wiki): tytuł z ikoną nad tekstem, wpisy w siatce. */
+.ss-security-wiki {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: var(--ss-space-4);
+    margin: 0;
+}
+
+.ss-security-wiki__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ss-space-1);
+}
+
+.ss-security-wiki__title {
+    display: inline-flex;
+    gap: var(--ss-space-2);
+    align-items: center;
+    font-weight: 600;
+}
+
+.ss-security-wiki__icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.ss-security-wiki__text {
+    margin: 0;
 }
 
 /* Arkusz teczki na jednolitym tle (bez kropek), np. lista zdarzeń konta w profilu. */

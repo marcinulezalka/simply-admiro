@@ -1,4 +1,4 @@
-{{-- W lewej kolumnie nawigacja stron konta (x-admiro::account.nav). Bezpieczeństwo zalogowanego konta (SecurityController) w teczkach z zakładkami (.ss-folders, js/tabs.js; zakładkę wybiera kotwica sekcji z przekierowania kontrolera — #pin, #recovery, #devices, #lock — a po błędzie walidacji adresu awaryjnego serwer): „PIN” — na pasku zasady logowania strefy (zakres PIN-u, kod z e-maila przy każdym logowaniu albo tylko na nowym urządzeniu), w arkuszu wysłanie kodu i zmiana PIN-u (kod z e-maila, obecny i nowy PIN w zakresie strefy; x-admiro::pin-field z klawiaturą ekranową); „Adres awaryjny” — zapasowy e-mail do resetu PIN-u (kod na nowy adres, potwierdzenie, usunięcie; $recoveryEmail, $pendingRecoveryEmail: ?string); „Zaufane urządzenia” (gdy strefa je ma) z odwołaniem pojedynczo i wszystkich, w stopce ich liczba; „Wyloguj wszędzie” — zamknięcie sesji na wszystkich urządzeniach; „Historia” — ostatnie zdarzenia konta (Queries\Audit\AccountHistory, bez adresów IP). Arkusze formularzy na białej karcie (.ss-security__sheet). $currentPinLength, $pinLength: Auth\PinLength; $codeLength: int; $devices: ?list<Auth\Devices\TrustedDeviceRecord> (null = strefa bez zaufanych urządzeń); $currentSelector: ?string; $history: Collection<int, Models\AuditEvent>; $zone daje Core. --}}
+{{-- W lewej kolumnie nawigacja stron konta (x-admiro::account.nav). Bezpieczeństwo zalogowanego konta (SecurityController) w podstawowym kontenerze stron konta (x-admiro::account.panel: ikona z dropdownem ostatnich zmian — ostatnie zdarzenie, adres awaryjny, liczba zaufanych urządzeń —, tytuł i wyszukiwarka historii konta `q` z szybkimi akcjami — zakładki strony i pozostałe strony konta; z frazą wybrana jest zakładka „Historia”), w nim teczki z zakładkami (.ss-folders, js/tabs.js; zakładkę wybiera kotwica sekcji z przekierowania kontrolera — #pin, #recovery, #devices, #lock — a po błędzie walidacji adresu awaryjnego serwer): „PIN” — w arkuszu wysłanie kodu i zmiana PIN-u (kod z e-maila, obecny i nowy PIN w zakresie strefy; x-admiro::pin-field z klawiaturą ekranową); „Adres awaryjny” — zapasowy e-mail do resetu PIN-u (kod na nowy adres, potwierdzenie, usunięcie; $recoveryEmail, $pendingRecoveryEmail: ?string); „Zaufane urządzenia” (gdy strefa je ma) z odwołaniem pojedynczo i wszystkich, w stopce ich liczba; „Wyloguj wszędzie” — zamknięcie sesji na wszystkich urządzeniach; „Historia” — ostatnie zdarzenia konta (Queries\Audit\AccountHistory, bez adresów IP; z `q` pasujące do frazy); na końcu niebieska zakładka „Wiki” (x-admiro::folder-wiki-tab, x-admiro::folder-wiki) z objaśnieniami zamiast tekstów na paskach i w arkuszach: zasady logowania strefy (zakres PIN-u, kod z e-maila przy każdym logowaniu albo tylko na nowym urządzeniu) i opisy PIN-u, adresu awaryjnego, urządzeń, wylogowania wszędzie i historii. Arkusze formularzy na białej karcie (.ss-security__sheet). $currentPinLength, $pinLength: Auth\PinLength; $codeLength: int; $devices: ?list<Auth\Devices\TrustedDeviceRecord> (null = strefa bez zaufanych urządzeń); $currentSelector: ?string; $history: Collection<int, Models\AuditEvent>, $lastEvent: ?Models\AuditEvent, $term: ?string; $zone daje Core. --}}
 @php
     $routes = \Simplysmart\Admiro\Http\AccountRoutes::class;
     $codeField = static fn (string $id, string $name, string $label, string $type, string $autocomplete, int $min, int $max, bool $keypad = true) => compact('id', 'name', 'label', 'type', 'autocomplete', 'min', 'max', 'keypad');
@@ -8,8 +8,10 @@
         $codeField('security-pin', 'pin', text('account.new_pin'), 'password', 'new-password', $pinLength->min, $pinLength->max),
         $codeField('security-pin-confirmation', 'pin_confirmation', text('sign_in.pin_confirmation'), 'password', 'new-password', $pinLength->min, $pinLength->max),
     ];
+    $historyKey = \Simplysmart\Admiro\Http\Controllers\Account\SecurityController::SECTION_HISTORY;
     $open = match (true) {
         $errors->hasAny(['recovery_email', 'recovery_code']) => $routes::SECTION_RECOVERY,
+        $term !== null => $historyKey,
         default => $routes::SECTION_PIN,
     };
     $tabs = array_filter([
@@ -17,26 +19,54 @@
         $routes::SECTION_RECOVERY => ['icon' => 'mail', 'title' => text('account.recovery.title')],
         $routes::SECTION_DEVICES => $devices !== null ? ['icon' => 'smartphone', 'title' => text('account.devices_title')] : null,
         $routes::SECTION_LOCK => ['icon' => 'log-out', 'title' => text('account.sign_out_everywhere')],
-        'history' => ['icon' => 'history', 'title' => text('account.history.title')],
+        $historyKey => ['icon' => 'history', 'title' => text('account.history.title')],
+    ]);
+    $quick = [
+        ...array_map(static fn (string $key, array $tab): array => ['url' => '#' . $key, 'icon' => $tab['icon'], 'label' => $tab['title'], 'close' => true], array_keys($tabs), $tabs),
+        ...collect(app(\Simplysmart\Admiro\Zones\ZoneSettingsMenu::class)->accountItems($zone))->reject(static fn ($page): bool => $page->current)->map(static fn ($page): array => ['url' => $page->url, 'icon' => $page->icon, 'label' => $page->label])->values()->all(),
+    ];
+    $wiki = array_filter([
+        ['icon' => 'shield-check', 'title' => text('account.sign_in_policy_title'), 'text' => text($devices === null ? 'account.sign_in_policy_always' : 'account.sign_in_policy_devices', ['min' => $pinLength->min, 'max' => $pinLength->max])],
+        ['icon' => 'lock', 'title' => text('account.pin_title'), 'text' => text('account.pin_intro', ['min' => $pinLength->min, 'max' => $pinLength->max])],
+        ['icon' => 'mail', 'title' => text('account.recovery.title'), 'text' => text('account.recovery.intro')],
+        $devices !== null ? ['icon' => 'smartphone', 'title' => text('account.devices_title'), 'text' => text('account.devices_hint')] : null,
+        ['icon' => 'log-out', 'title' => text('account.sign_out_everywhere'), 'text' => text('account.sign_out_everywhere_hint')],
+        ['icon' => 'history', 'title' => text('account.history.title'), 'text' => text('account.history.lead')],
     ]);
 @endphp
 <x-admiro::zone.layout :title="text('account.security_title')">
     <x-admiro::account.nav :zone="$zone">
+        <x-admiro::account.panel id="ss-security" class="ss-security-panel" icon="shield-check" :title="text('account.security_title')" :action="route($zone->routeName($routes::SECURITY))" :term="$term" :search-label="text('account.history_search_label')" :search-placeholder="text('account.events_search_placeholder')" :quick="$quick" :info-title="text('account.changes_title')">
+            <x-slot:info>
+                <dl class="ss-onboarding-wizard__facts">
+                    <div class="ss-onboarding-wizard__fact">
+                        <dt>{{ text('account.changes_event') }}</dt>
+                        <dd>@if ($lastEvent !== null){{ \Simplysmart\Admiro\Queries\Audit\AccountHistory::label($lastEvent) }} <span class="ss-table__sub ss-number"><time datetime="{{ $lastEvent->occurred_at->toIso8601String() }}">{{ local_date($lastEvent->occurred_at, 'D MMM YYYY') }} {{ $lastEvent->occurred_at->format('H:i') }}</time></span>@else<span class="ss-muted">{{ text('account.changes_none') }}</span>@endif</dd>
+                    </div>
+                    <div class="ss-onboarding-wizard__fact">
+                        <dt>{{ text('account.recovery.title') }}</dt>
+                        <dd>{{ $recoveryEmail ?? text('account.recovery.none') }}</dd>
+                    </div>
+                    @if ($devices !== null)
+                        <div class="ss-onboarding-wizard__fact">
+                            <dt>{{ text('account.devices_title') }}</dt>
+                            <dd class="ss-number">{{ local_number(count($devices)) }}</dd>
+                        </div>
+                    @endif
+                </dl>
+            </x-slot:info>
         <div class="ss-folders ss-security" data-ss-tabs>
             <div class="ss-folders__tabs" role="tablist" aria-label="{{ text('account.security_title') }}" hidden data-ss-tabs-list>
                 @foreach ($tabs as $key => ['icon' => $icon, 'title' => $title])
                     <button class="ss-folder__tab" type="button" role="tab" id="security-{{ $key }}-title" aria-controls="{{ $key }}" aria-selected="{{ $open === $key ? 'true' : 'false' }}" data-ss-tab><x-admiro::icon :name="$icon" class="ss-folder__tab-icon" /><span class="ss-card__title">{{ $title }}</span></button>
                 @endforeach
+                <x-admiro::folder-wiki-tab id="security" />
             </div>
 
             <section class="ss-folder" id="{{ $routes::SECTION_PIN }}" role="tabpanel" aria-labelledby="security-{{ $routes::SECTION_PIN }}-title" data-ss-tab-panel>
                 <div class="ss-folder__back">
-                    <div class="ss-folder__toolbar">
-                        <span class="ss-muted"><strong>{{ text('account.sign_in_policy_title') }}:</strong> {{ text($devices === null ? 'account.sign_in_policy_always' : 'account.sign_in_policy_devices', ['min' => $pinLength->min, 'max' => $pinLength->max]) }}</span>
-                    </div>
                     <div class="ss-folder__body">
                         <div class="ss-security__sheet">
-                            <p class="ss-muted">{{ text('account.pin_intro', ['min' => $pinLength->min, 'max' => $pinLength->max]) }}</p>
                             <form method="POST" action="{{ route($zone->routeName($routes::PIN_CODE)) }}">
                                 @csrf
                                 <button class="ss-button" type="submit"><x-admiro::icon name="mail" class="ss-button__icon" />{{ text('account.send_code') }}</button>
@@ -61,9 +91,6 @@
 
             <section class="ss-folder" id="{{ $routes::SECTION_RECOVERY }}" role="tabpanel" aria-labelledby="security-{{ $routes::SECTION_RECOVERY }}-title" data-ss-tab-panel>
                 <div class="ss-folder__back">
-                    <div class="ss-folder__toolbar">
-                        <span class="ss-muted">{{ text('account.recovery.intro') }}</span>
-                    </div>
                     <div class="ss-folder__body">
                         <div class="ss-security__sheet">
                             @if ($recoveryEmail !== null)
@@ -107,16 +134,15 @@
             @if ($devices !== null)
                 <section class="ss-folder ss-security-lock" id="{{ $routes::SECTION_DEVICES }}" role="tabpanel" aria-labelledby="security-{{ $routes::SECTION_DEVICES }}-title" data-ss-tab-panel>
                     <div class="ss-folder__back">
+                        @if ($devices !== [])
                         <div class="ss-folder__toolbar">
-                            <span class="ss-muted">{{ text('account.devices_hint') }}</span>
-                            @if ($devices !== [])
                                 <form class="ss-folder__toolbar-end" method="POST" action="{{ route($zone->routeName($routes::DEVICES_REVOKE_ALL)) }}">
                                     @csrf
                                     @method('DELETE')
                                     <button class="ss-button ss-button--sm" type="submit">{{ text('account.devices_revoke_all') }}</button>
                                 </form>
-                            @endif
                         </div>
+                        @endif
                         <div class="ss-folder__body">
                             @if ($devices === [])
                                 <p class="ss-muted">{{ text('account.devices_empty') }}</p>
@@ -149,7 +175,6 @@
                 <div class="ss-folder__back">
                     <div class="ss-folder__body">
                         <div class="ss-security__sheet">
-                            <p class="ss-muted">{{ text('account.sign_out_everywhere_hint') }}</p>
                             <form method="POST" action="{{ route($zone->routeName($routes::SIGN_OUT_EVERYWHERE)) }}">
                                 @csrf
                                 @method('DELETE')
@@ -160,14 +185,11 @@
                 </div>
             </section>
 
-            <section class="ss-folder" id="history" role="tabpanel" aria-labelledby="security-history-title" data-ss-tab-panel>
+            <section class="ss-folder" id="{{ $historyKey }}" role="tabpanel" aria-labelledby="security-history-title" data-ss-tab-panel>
                 <div class="ss-folder__back">
-                    <div class="ss-folder__toolbar">
-                        <span class="ss-muted">{{ text('account.history.lead') }}</span>
-                    </div>
                     <div class="ss-folder__body">
                         @if ($history->isEmpty())
-                            <p class="ss-muted">{{ text('account.history.empty') }}</p>
+                            <p class="ss-muted">{{ $term !== null ? text('account.events_none_found', ['term' => $term]) : text('account.history.empty') }}</p>
                         @else
                             <div class="ss-table-wrap">
                                 <table class="ss-table">
@@ -196,6 +218,18 @@
                     </footer>
                 </div>
             </section>
+
+            <x-admiro::folder-wiki id="security">
+                <dl class="ss-security-wiki">
+                    @foreach ($wiki as $entry)
+                        <div class="ss-security-wiki__item">
+                            <dt class="ss-security-wiki__title"><x-admiro::icon :name="$entry['icon']" class="ss-security-wiki__icon" />{{ $entry['title'] }}</dt>
+                            <dd class="ss-security-wiki__text">{{ $entry['text'] }}</dd>
+                        </div>
+                    @endforeach
+                </dl>
+            </x-admiro::folder-wiki>
         </div>
+        </x-admiro::account.panel>
     </x-admiro::account.nav>
 </x-admiro::zone.layout>

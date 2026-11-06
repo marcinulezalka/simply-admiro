@@ -34,11 +34,18 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 /**
  * Bezpieczeństwo zalogowanego konta na jednej stronie: zmiana PIN-u (sekcja `pin`), zapasowy adres e-mail
  * (sekcja `recovery`, RecoveryEmailController), zaufane urządzenia
- * (sekcja `devices`, gdy strefa je ma), ostatnie zdarzenia konta i wylogowanie ze wszystkich urządzeń.
+ * (sekcja `devices`, gdy strefa je ma), ostatnie zdarzenia konta z wyszukiwarką frazy (`q`) i wylogowanie ze wszystkich
+ * urządzeń.
  * Dawne adresy sekcji (`account.pin`, `account.devices`) przekierowują do kotwicy na tej stronie.
  */
 final readonly class SecurityController
 {
+    /** Fraza wyszukiwarki historii konta w nagłówku strony (z frazą wybrana jest zakładka „Historia”). */
+    public const string SEARCH_FIELD = 'q';
+
+    /** Kotwica zakładki „Historia”. */
+    public const string SECTION_HISTORY = 'history';
+
     public function __construct(
         private CurrentZone $zone,
         private CurrentAccount $account,
@@ -50,6 +57,8 @@ final readonly class SecurityController
         $zone = $this->zone->get();
         $settings = $zone->auth();
         $accountId = $this->account->id() ?? throw new AccessDeniedHttpException();
+        $term = $request->query(self::SEARCH_FIELD);
+        $term = is_string($term) && trim($term) !== '' ? trim($term) : null;
 
         return view('admiro::account.security', [
             'currentPinLength' => PinLength::accepted(),
@@ -57,7 +66,9 @@ final readonly class SecurityController
             'codeLength' => $settings->codeLength,
             'devices' => $settings->trustedDevicesEnabled ? $devices->activeFor($accountId) : null,
             'currentSelector' => $settings->trustedDevicesEnabled ? $cookie->read($zone, $request)?->selector : null,
-            'history' => $history->recent($zone->name, $accountId),
+            'term' => $term,
+            'history' => $history->recent($zone->name, $accountId, search: $term),
+            'lastEvent' => $history->recent($zone->name, $accountId, 1)->first(),
             'recoveryEmail' => $this->account->require()->recoveryEmail(),
             'pendingRecoveryEmail' => $recovery->pending($request),
         ]);

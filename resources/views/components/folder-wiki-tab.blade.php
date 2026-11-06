@@ -1,0 +1,3 @@
+{{-- Niebieska zakładka „Wiki” na końcu rzędu zakładek teczek (.ss-folder__tab--wiki, js/tabs.js); panel to x-admiro::folder-wiki z tym samym id. id: string (klucz w id: ss-<id>-wiki-title, ss-folder-<id>-wiki), selected: bool. --}}
+@props(['id', 'selected' => false])
+<button class="ss-folder__tab ss-folder__tab--wiki" type="button" role="tab" id="ss-{{ $id }}-wiki-title" aria-controls="ss-folder-{{ $id }}-wiki" aria-selected="{{ $selected ? 'true' : 'false' }}" data-ss-tab><x-admiro::icon name="info" class="ss-folder__tab-icon" /><span class="ss-card__title">{{ text('layout.wiki') }}</span></button>
