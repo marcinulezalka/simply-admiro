@@ -2306,13 +2306,6 @@ a.ss-folder__tab {
     background: var(--ss-color-surface);
 }
 
-/* Ołówek „Edytuj” w prawym górnym rogu wizytówki (podgląd karty „Dane konta”). */
-.ss-profile-card__edit {
-    position: absolute;
-    top: var(--ss-space-3);
-    right: var(--ss-space-3);
-}
-
 .ss-profile-card__identity {
     display: flex;
     flex-direction: column;
