@@ -14,12 +14,10 @@ declare(strict_types=1);
 namespace Simplysmart\Admiro\Panel\Http\Controllers;
 
 use Carbon\CarbonImmutable;
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
 use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
-use Simplysmart\Admiro\Panel\Enums\Permission;
 use Simplysmart\Admiro\Panel\Http\AdminAudit;
 use Simplysmart\Admiro\Panel\Http\AdminContext;
 use Simplysmart\Admiro\Holidays\HolidaySync;
@@ -27,14 +25,13 @@ use Simplysmart\Admiro\Holidays\HolidaysRejected;
 use Simplysmart\Admiro\Holidays\HolidaysUnavailable;
 use Simplysmart\Admiro\Holidays\ManualHolidays;
 use Simplysmart\Admiro\Models\Dictionaries\Country;
-use Simplysmart\Admiro\Queries\Dictionaries\DefaultEntries;
 use Simplysmart\Admiro\Queries\Dictionaries\HolidaysIn;
 use Simplysmart\Admiro\Queries\Dictionaries\LocalizationChoices;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * Święta i dni wolne kraju w roku (`settings.view`; domyślnie kraj aplikacji i bieżący rok): pobranie z kalendarza
- * świąt, dzień wolny ręczny i usunięcie wpisu ręcznego (`settings.manage`, w dzienniku zdarzeń).
+ * Akcje świąt i dni wolnych z zadania „Kalendarz i święta” obszaru ustawień (`settings.manage`, w dzienniku zdarzeń):
+ * pobranie z kalendarza świąt, dzień wolny ręczny i usunięcie wpisu ręcznego; dni wolne pokazuje zakładka zadania.
  */
 final readonly class HolidayController
 {
@@ -49,21 +46,6 @@ final readonly class HolidayController
         private AdminAudit $audit,
         private Redirector $redirect,
     ) {}
-
-    public function index(Request $request, DefaultEntries $defaults): View
-    {
-        $code = $request->query('country');
-        $country = (is_string($code) && $code !== '' ? $this->choices->country($code) : null) ?? $defaults->country();
-        $year = $this->year($request->query('year'));
-
-        return view('admiro::panel.holidays.index', [
-            'countries' => $this->choices->countries(),
-            'country' => $country,
-            'year' => $year,
-            'holidays' => $country === null ? collect() : $this->holidays->year($country, $year),
-            'canManage' => $this->context->can(Permission::SettingsManage),
-        ]);
-    }
 
     public function sync(Request $request, HolidaySync $sync): RedirectResponse
     {
@@ -129,16 +111,15 @@ final readonly class HolidayController
         return max(self::MIN_YEAR, min($year, CarbonImmutable::today()->year + self::MAX_YEARS_AHEAD));
     }
 
+    /**
+     * Powrót do zadania „Kalendarz i święta” w obszarze ustawień: z pola `folder` na jego zakładkę
+     * (OnboardingController::HOLIDAYS_FOLDER albo HOLIDAY_ADD_FOLDER), inaczej na „Kalendarz” kraju i roku.
+     */
     private function back(Country $country, int $year): RedirectResponse
     {
-        $step = OnboardingStep::tryFrom(request()->string('onboarding')->toString());
+        $folder = request()->string('folder')->toString();
+        $back = $this->redirect->route($this->context->zone()->routeName('settings.show'), ['step' => OnboardingStep::Calendar->value, 'holidays_country' => $country->alpha_code_2, 'holidays_year' => $year]);
 
-        if ($step !== OnboardingStep::Calendar) {
-            return $this->redirect->route($this->context->zone()->routeName('holidays.index'), ['country' => $country->alpha_code_2, 'year' => $year]);
-        }
-
-        $back = $this->redirect->route($this->context->zone()->routeName('onboarding.show'), ['step' => $step->value]);
-
-        return request()->string('folder')->toString() === OnboardingController::HOLIDAYS_FOLDER ? $back->with(OnboardingController::FOLDER, OnboardingController::HOLIDAYS_FOLDER) : $back;
+        return in_array($folder, [OnboardingController::HOLIDAYS_FOLDER, OnboardingController::HOLIDAY_ADD_FOLDER], true) ? $back->with(OnboardingController::FOLDER, $folder) : $back;
     }
 }

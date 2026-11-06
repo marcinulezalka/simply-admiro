@@ -7,14 +7,14 @@
         text('admiro::dashboard.onboarding_' . $item['step']->value . '_title'),
         text('admiro::dashboard.onboarding_' . $item['step']->value . '_lead'),
         $item['step']->icon(),
-        route('admiro.onboarding.show', ['step' => $item['step']->value]),
+        route('admiro.' . $item['step']->wizardRoute()[0], $item['step']->wizardRoute()[1]),
         $item['done'],
         text('admiro::dashboard.onboarding_step', ['number' => (string) $item['number']]) . ($item['state'] !== \Simplysmart\Admiro\Panel\Enums\OnboardingStepState::NotStarted ? ' · ' . $item['state']->label() : ''),
         $item['state']->label(),
         $item['state']->tone(),
     ), $onboarding);
 @endphp
-<x-admiro::zone.layout :title="text('admiro::dashboard.onboarding_title')">
+<x-admiro::zone.layout :title="text('admiro::navigation.system_settings')">
     @if ($onboarding !== [])
         <x-slot:actions class="ss-context__actions--progress">
             <x-admiro::checklist.progress :items="$items" :label="text('admiro::dashboard.onboarding_progress', ['done' => (string) $doneCount, 'total' => (string) $total])" :hide-done-label="text('admiro::dashboard.onboarding_hide_done')" list-id="ss-onboarding-steps" storage-key="ss-onboarding-hide-done" />
@@ -22,7 +22,7 @@
     @endif
 
     @if ($onboarding !== [] && $doneCount === $total)
-        <p class="ss-notice">{{ text('admiro::dashboard.onboarding_complete') }} <a class="ss-link" href="{{ route('admiro.onboarding.show', ['step' => $onboarding[0]['step']->value]) }}">{{ text('admiro::dashboard.onboarding_review') }}</a></p>
+        <p class="ss-notice">{{ text('admiro::dashboard.onboarding_complete') }} <a class="ss-link" href="{{ route('admiro.' . $onboarding[0]['step']->wizardRoute()[0], $onboarding[0]['step']->wizardRoute()[1]) }}">{{ text('admiro::dashboard.onboarding_review') }}</a></p>
     @endif
 
     @if ($onboarding !== [])

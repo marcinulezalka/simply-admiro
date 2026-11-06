@@ -1,4 +1,4 @@
-{{-- Kreator onboardingu (OnboardingController::show): nagłówek strony „Onboarding” z „Wstecz” nad tytułem (bez opisu), obok treści pionowa lista zadań jako karty-odnośniki (numer — dla zrobionych haczyk —, nazwa, opis tylko niezrobionych, a zrobione zamiast opisu „Zadanie N” krojem mono, i ikona; bieżące z aria-current="step"), karta bieżącego zadania: w nagłówku ikona, nazwa, bez plakietki stanu pod nią (stan jest w dropdownie ikony); ikona zadania otwiera dropdown z informacjami: numer zadania z liczbą wszystkich, stan i ostatnia aktualizacja (completedAt, mono; bez niej „Jeszcze nie ukończono”); w prawym górnym rogu wyszukiwarka zadania (organizacje) — na początku pola błyskawica z menu wszystkich szybkich akcji zadania (akcje dodawania z AdmiroNavigation::wizardActions(), w „Językach” pod linią import i eksport tłumaczeń), na końcu wyróżniony okrągły przycisk Enter zamiast lupy —, pod nagłówkiem wpis słownika zadania (OnboardingStep::wiki(), x-admiro::wiki-tip), potem treść, a w stopce od lewej, bez etykiet, przyciski z ikonami pozostałych zadań w ich kolejności (bez bieżącego; nazwa, numer i stan w podpowiedzi i dla czytników ekranu): zrobione — ikona na białym tle, niezrobione — wypełnione kolorem akcentu. Zadanie „Instalacja systemu i konto hero”: instrukcja etapami z poleceniami (Panel\Onboarding\InstallationGuide, $installationGuide: list<array{key: string, commands: list<string>}>). Zadanie „Języki”: teczki obok siebie jak zakładki (.ss-folders; w stopkach liczniki i data ostatniej aktualizacji zadania — w nagłówku wtedy sam stan —, js/tabs.js; zakładka wybrana też kotwicą #translations-upload): „Język interfejsu” i — z uprawnieniem — „Tłumaczenia” (w pasie przycisków szablon do uzupełnienia, eksport tłumaczeń domyślnych i wszystkich oraz „Prześlij tłumaczenia” pokazywany dopiero po sprawdzeniu wybranych plików; przeciąganie plików JSON na cały arkusz, js/file-drop.js; po błędzie przesyłania wybrana); każda teczka (.ss-folder) w dwóch warstwach: tylna ciemniejsza — zakładka z samym tytułem i pod nią pas __toolbar z przełącznikiem widoku Aktywne / Niedostępne (ikona i napis) — i jaśniejszy arkusz __body z treścią — .ss-tabs--slider, js/view-switch.js podmienia #ss-languages-workspace, `view=hidden` ($languageView, $hidden: wyłączone języki) pokazuje siatkę kafelków z flagą, nazwą, kodem pod nią i przyciskiem zasilania —, wiersz języka domyślnego z plakietką „Domyślny” i ustawieniami regionalnymi — kraj, waluta, podatki, święta z $regional, RegionalSettingsSummary; dopóki ustawienia regionalne nie są zapisane ($regionalConfigured — kamień milowy OnboardingProgress::REGIONAL_MILESTONE, nie zadanie), propozycja, a brakujące podatki albo święta w przerywanych ramkach z „Ustaw” —, pod nim pozostałe języki po jednym w wierszu, panel/onboarding/language-row), pole wyszukiwania języka (także po kraju) na żywo (data-ss-live-search, js/live-search.js podmienia tylko #ss-languages-results) i — po wpisaniu `q` — wyniki w panelach (domyślny język pierwszy) (flagi krajów języka, nazwa, nazwa własna i kod, przełącznik; panel z kotwicą #language-<kod>), przełączniki zapisują się od razu, bez przycisku zapisu (data-ss-autosubmit; język domyślny — domyślny i wymagany — ma zamiast przełącznika plakietkę „Domyślny”, język interfejsu zablokowany), „Zatwierdź i dalej” w stopce zamyka zadanie; w menu błyskawicy wyszukiwarki (.ss-search__quick) pod akcjami dodawania import (otwiera sekcję „Tłumaczenia” pod panelem: #translations-upload, OnboardingStep::TRANSLATIONS_ANCHOR; po błędzie przesyłania otwarta) i eksportem (onboarding.translations.export — szablony wszystkich włączonych języków w jednym JSON-ie) z przeciąganiem plików JSON (js/file-drop.js) do onboarding.translations.import. Zadanie „Organizacje”: wyszukiwarka bez etykiety w prawym górnym rogu karty z podpowiedziami (zakres katalogu) i zakładaniem organizacji w menu błyskawicy; po wpisaniu `q` nad drzewem lista wyników; w teczce (.ss-folders) „Struktura organizacyjna” — wszystkie organizacje (w stopce liczba aktywnych i wszystkich; wyłączone zostają w drzewie wyszarzone z plakietką stanu RecordStatus — wyłączenie niczego nie usuwa; domyślna organizacja operatora z plakietką „Domyślna” zamiast przełącznika) jako drzewo z cienkimi liniami i przeciąganiem (panel/onboarding/organization-row, Organizations\OrganizationTree, js/tree-dnd.js: jednostkę upuszczoną na aktywną organizację przenosi pod nią, na strefę pod drzewem — na najwyższy poziom; nazwa, nazwa skrócona i NIP, plakietki paczek — Organizations\OrganizationBadges, np. kooperacja —, strefy, właściciele jako awatary, przełącznik), wyniki `q` w panelach (#organization-<token>, nazwa prowadzi do edycji; wyłączoną organizację można przeciągnąć do drzewa aktywnych — ukryty formularz organizations.move z `activate` ją włącza i umieszcza pod celem albo na najwyższym poziomie), przełączniki zapisują się od razu; obok niebieska zakładka „Wiki” (panel/onboarding/wiki-tab, wiki-folder) zamiast alertu pod nagłówkiem; zadanie zamyka już samo wejście (OnboardingStep::CLOSED_ON_OPENING). Zadania „Kraje”, „Waluty”, „Kalendarz i święta” i „Stawki podatkowe” (Panel\Onboarding\DictionarySteps) na wzór „Języków”: wyszukiwarka w rogu (zakres słowników; w kalendarzu kraje także po nazwie święta, własna etykieta i przykład), po wpisaniu `q` wyniki nad teczką, teczka (.ss-folders) z zakładką-nagłówkiem zadania, pasem z przełącznikiem Aktywne / Niedostępne (tylko kraje i waluty, DictionarySteps::SWITCHABLE; `view=hidden` — kafelki wyłączonych wpisów z przełącznikiem) i układem lista / siatka (js/view-switch.js podmienia #ss-dictionary-workspace), arkuszem z włączonymi wpisami (domyślny pierwszy, z plakietką) i stopką z licznikami aktywnych i niedostępnych oraz datą ostatniej aktualizacji; w „Walutach” teczka „Waluty i kursy” ma obok zakładkę „Kursy walut i synchronizacja” (js/tabs.js; wybrana po pobraniu kursów — sesja FOLDER = RATES_FOLDER — albo po błędzie pobrania): na pasku z lewej przełącznik Wykres / Dane (`rates_view`, OnboardingController::RATES_VIEW; $rateView) i szybkie okresy 1 dzień, tydzień, miesiąc, rok (`period`) — oba podmieniają #ss-rates-workspace (js/view-switch.js) —, z prawej „Wszystkie kursy” z ikoną wykresu; w arkuszu wykres kursów aktywnych walut albo tabela ich kursów z okresu (panel/onboarding/rate-chart, $rateChart z Panel\Onboarding\RateChart; z `period` albo `rates_view` w adresie — $ratePeriodChosen — zakładka jest wybrana), pobranie z NBP za okres w menu błyskawicy wyszukiwarki zadania (pola od / do powiązane atrybutem form z ukrytym formularzem #ss-rates-sync — exchange-rates.sync z `onboarding` i `folder`) i w stopce liczba kursów ($ratesCount, bez daty aktualizacji), wiersz panel/onboarding/dictionary-row z faktami zadania i akcjami zapisywanymi od razu (przełącznik z gałką dla krajów i walut, trend kursu waluty — strzałka w górę zielona, w dół czerwona —; dodatkowe zakładki teczki z $extraTabs — klucz, ikona, tytuł, czy wybrana; bez wybranej pierwsza —: w „Kalendarzu i świętach” „Pobierz święta <rok>” — kraj spośród włączonych i rok, holidays.sync z `onboarding` i `folder`, powrót na tę zakładkę przez FOLDER = HOLIDAYS_FOLDER albo po błędzie `holiday` — i „Kalendarz” — na pasku kraj i rok (`holidays_country`, `holidays_year`, wtedy zakładka wybrana) i „Pełny kalendarz”, w arkuszu dni wolne (panel/holidays/table, $calendarCountry, $calendarYear, $calendarHolidays z DictionarySteps::calendar()), w stopce ich liczba; w „Stawkach podatkowych” „Stawki VAT: <kraj>” — kraj wybrany na pasku (`tax_country`, wtedy zakładka wybrana; jego wiersz w pierwszej zakładce wyróżniony tłem); samo otwarcie zadania zamyka je (OnboardingProgress::mark()), tabela panel/dictionaries/tax-rates-table z zakończeniem stawki (bez odnośnika do strony stawek — ta sama treść jest w zakładce), w stopce liczba stawek i obowiązujących — i „Nowa stawka” (panel/dictionaries/tax-rate-form); oba formularze wracają do kreatora z tym krajem i zakładką (TAX_RATES_FOLDER, TAX_ADD_FOLDER), a po błędzie otwiera się zakładka, której dotyczy (z kilku wybranych — ostatnia); bez kraju lub waluty domyślnej przerywane pole z odnośnikiem do zadania „Język i tłumaczenia”). Zadanie „Jednostki miar” (po stawkach podatkowych): teczka z wyborem kraju na pasku (`units_country`, spośród włączonych; domyślnie kraj domyślny) i tabelą jednostek kraju (symbol, nazwa, rodzaj, kod UN/ECE — DictionarySteps::units(), Queries\Dictionaries\MeasureUnits), w stopce ich liczba; samo wejście zamyka zadanie. Zadanie „Dziennik zdarzeń” (w miejscu dawnych „Ustawień regionalnych”): teczka panel/audit/log jak na stronie dziennika — w prawym górnym rogu zwykła wyszukiwarka zadania (fraza `q`, bez podpowiedzi, bieżące filtry jako ukryte pola) z zakresami dat w błyskawicy (AuditLogPage::periods() przez AdmiroNavigation::wizardActions()), w menu błyskawicy pod zakresami wyszukiwanie szczegółowe (daty, zdarzenie, strefa — panel/audit/filter-field), w stopce liczba wpisów; dane z Panel\Http\AuditLogPage ($entries, $events, $zones, $filters), a samo otwarcie zamyka zadanie. Zadanie „Profile i uprawnienia”: wyszukiwarka administratorów w prawym górnym rogu (zakres katalogu), po wpisaniu `q` wyniki nad panelami (panel/onboarding/administrator-row), teczki (.ss-folders, js/tabs.js) „Administratorzy” — wiersz każdego administratora z rolami jako przełącznikami z gałką ON / OFF zapisywanymi od razu (administrators.roles.toggle; własne konto tylko z plakietkami ról), w stopce liczba administratorów i tych z rolą; to zadanie zastępuje dawną listę administratorów — i „Profile uprawnień” — kafelek każdej roli strefy z liczbą uprawnień i osób, w stopce liczba profili — oraz niebieska zakładka „Wiki” z wpisem słownika zadania (panel/onboarding/wiki-tab, wiki-folder; zamiast alertu pod nagłówkiem). Pozostałe zadania: opis i przejście do strony panelu. $checklist: list<array{step: OnboardingStep, number: int, state: OnboardingStepState, done: bool, completedAt: ?CarbonImmutable}>; $current, ?$next: OnboardingStep; dla języków $term: string, $enabled i $languages: Collection<int, Language>, $canManage: bool; dla organizacji $term, $organizations: Collection<int, Organization> (wyniki), $all: Collection<int, Organization> (wszystkie), $activeCount: int, $tree: list<array{organization: Organization, children: list<array>}> (OrganizationTree z $all), $assignments: array<int, array{zones: list<ZoneDefinition>, owners: list<array{zone: ZoneDefinition, account: ZoneAccount}>}> (OrganizationAssignments), $badges: array<int, list<array{label: string, tone: string}>> (OrganizationBadges), $canManage, $canAssignOwners: bool, $organizationActions: list<NavigationItem>; dla zadań słownikowych $term, $dictionary: Localization\Dictionary, $all, $enabled, $hidden i $found: Collection<int, Country|Currency>, $dictionaryView, $dictionaryLayout: string, $dictionaryLayoutChosen: bool, $facts: array<string, array>, $year: int, $canManage; dla profili $term, $administrators i $found: list<ZoneAccount>, $rolesOf: array<int|string, list<string>> (Auth\AccountKey konta → role), $availableRoles, $profiles z liczbą uprawnień z ZoneRoleNames::permissionCounts(): list<string>, $profiles: list<array{role: string, permissions: int, members: int}>, $self: ZoneAccount, $canManage: bool. --}}
+{{-- Zadanie obszaru ustawień, dawny kreator onboardingu (OnboardingController::show, a zadania z własnym kontrolerem — OnboardingStep::OWN_ROUTES — przez Panel\Onboarding\WizardPage z partialem `embed`): nagłówek strony „Onboarding” z „Wstecz” nad tytułem (bez opisu), obok treści pionowa lista zadań jako karty-odnośniki (numer — dla zrobionych haczyk —, nazwa, opis tylko niezrobionych, a zrobione zamiast opisu „Zadanie N” krojem mono, i ikona; bieżące z aria-current="step"), karta bieżącego zadania: w nagłówku ikona, nazwa, bez plakietki stanu pod nią (stan jest w dropdownie ikony); ikona zadania otwiera dropdown z informacjami: numer zadania z liczbą wszystkich, stan i ostatnia aktualizacja (completedAt, mono; bez niej „Jeszcze nie ukończono”); w prawym górnym rogu wyszukiwarka zadania (organizacje) — na początku pola błyskawica z menu wszystkich szybkich akcji zadania (akcje dodawania z AdmiroNavigation::wizardActions(), w „Językach” pod linią import i eksport tłumaczeń), na końcu wyróżniony okrągły przycisk Enter zamiast lupy —, pod nagłówkiem wpis słownika zadania (OnboardingStep::wiki(), x-admiro::wiki-tip), potem treść, a w stopce od lewej, bez etykiet, przyciski z ikonami pozostałych zadań w ich kolejności (bez bieżącego; nazwa, numer i stan w podpowiedzi i dla czytników ekranu): zrobione — ikona na białym tle, niezrobione — wypełnione kolorem akcentu. Zadanie „Instalacja systemu i konto hero”: instrukcja etapami z poleceniami (Panel\Onboarding\InstallationGuide, $installationGuide: list<array{key: string, commands: list<string>}>). Zadanie „Języki”: teczki obok siebie jak zakładki (.ss-folders; w stopkach liczniki i data ostatniej aktualizacji zadania — w nagłówku wtedy sam stan —, js/tabs.js; zakładka wybrana też kotwicą #translations-upload): „Język interfejsu” i — z uprawnieniem — „Tłumaczenia” (w pasie przycisków szablon do uzupełnienia, eksport tłumaczeń domyślnych i wszystkich oraz „Prześlij tłumaczenia” pokazywany dopiero po sprawdzeniu wybranych plików; przeciąganie plików JSON na cały arkusz, js/file-drop.js; po błędzie przesyłania wybrana); każda teczka (.ss-folder) w dwóch warstwach: tylna ciemniejsza — zakładka z samym tytułem i pod nią pas __toolbar z przełącznikiem widoku Aktywne / Niedostępne (ikona i napis) — i jaśniejszy arkusz __body z treścią — .ss-tabs--slider, js/view-switch.js podmienia #ss-languages-workspace, `view=hidden` ($languageView, $hidden: wyłączone języki) pokazuje siatkę kafelków z flagą, nazwą, kodem pod nią i przyciskiem zasilania —, wiersz języka domyślnego z plakietką „Domyślny” i ustawieniami regionalnymi — kraj, waluta, podatki, święta z $regional, RegionalSettingsSummary; dopóki ustawienia regionalne nie są zapisane ($regionalConfigured — kamień milowy OnboardingProgress::REGIONAL_MILESTONE, nie zadanie), propozycja, a brakujące podatki albo święta w przerywanych ramkach z „Ustaw” —, pod nim pozostałe języki po jednym w wierszu, panel/onboarding/language-row), pole wyszukiwania języka (także po kraju) na żywo (data-ss-live-search, js/live-search.js podmienia tylko #ss-languages-results) i — po wpisaniu `q` — wyniki w panelach (domyślny język pierwszy) (flagi krajów języka, nazwa, nazwa własna i kod, przełącznik; panel z kotwicą #language-<kod>), przełączniki zapisują się od razu, bez przycisku zapisu (data-ss-autosubmit; język domyślny — domyślny i wymagany — ma zamiast przełącznika plakietkę „Domyślny”, język interfejsu zablokowany), „Zatwierdź i dalej” w stopce zamyka zadanie; w menu błyskawicy wyszukiwarki (.ss-search__quick) pod akcjami dodawania import (otwiera sekcję „Tłumaczenia” pod panelem: #translations-upload, OnboardingStep::TRANSLATIONS_ANCHOR; po błędzie przesyłania otwarta) i eksportem (settings.translations.export — szablony wszystkich włączonych języków w jednym JSON-ie) z przeciąganiem plików JSON (js/file-drop.js) do settings.translations.import. Zadanie „Organizacje”: wyszukiwarka bez etykiety w prawym górnym rogu karty z podpowiedziami (zakres katalogu) i zakładaniem organizacji w menu błyskawicy; po wpisaniu `q` nad drzewem lista wyników; w teczce (.ss-folders) „Struktura organizacyjna” — wszystkie organizacje (w stopce liczba aktywnych i wszystkich; wyłączone zostają w drzewie wyszarzone z plakietką stanu RecordStatus — wyłączenie niczego nie usuwa; domyślna organizacja operatora z plakietką „Domyślna” zamiast przełącznika) jako drzewo z cienkimi liniami i przeciąganiem (panel/onboarding/organization-row, Organizations\OrganizationTree, js/tree-dnd.js: jednostkę upuszczoną na aktywną organizację przenosi pod nią, na strefę pod drzewem — na najwyższy poziom; nazwa, nazwa skrócona i NIP, plakietki paczek — Organizations\OrganizationBadges, np. kooperacja —, strefy, właściciele jako awatary, przełącznik), wyniki `q` w panelach (#organization-<token>, nazwa prowadzi do edycji; wyłączoną organizację można przeciągnąć do drzewa aktywnych — ukryty formularz organizations.move z `activate` ją włącza i umieszcza pod celem albo na najwyższym poziomie), przełączniki zapisują się od razu; obok niebieska zakładka „Wiki” (panel/onboarding/wiki-tab, wiki-folder) zamiast alertu pod nagłówkiem; zadanie zamyka już samo wejście (OnboardingStep::CLOSED_ON_OPENING). Zadania „Kraje”, „Waluty”, „Kalendarz i święta” i „Stawki podatkowe” (Panel\Onboarding\DictionarySteps) na wzór „Języków”: wyszukiwarka w rogu (zakres słowników; w kalendarzu kraje także po nazwie święta, własna etykieta i przykład), po wpisaniu `q` wyniki nad teczką, teczka (.ss-folders) z zakładką-nagłówkiem zadania, pasem z przełącznikiem Aktywne / Niedostępne (tylko kraje i waluty, DictionarySteps::SWITCHABLE; `view=hidden` — kafelki wyłączonych wpisów z przełącznikiem) i układem lista / siatka (js/view-switch.js podmienia #ss-dictionary-workspace), arkuszem z włączonymi wpisami (domyślny pierwszy, z plakietką) i stopką z licznikami aktywnych i niedostępnych oraz datą ostatniej aktualizacji; w „Walutach” teczka „Waluty i kursy” ma obok zakładkę „Kursy walut i synchronizacja” (js/tabs.js; wybrana po pobraniu kursów — sesja FOLDER = RATES_FOLDER — albo po błędzie pobrania): na pasku z lewej przełącznik Wykres / Dane (`rates_view`, OnboardingController::RATES_VIEW; $rateView) i szybkie okresy 1 dzień, tydzień, miesiąc, rok (`period`) — oba podmieniają #ss-rates-workspace (js/view-switch.js) —; w arkuszu wykres kursów aktywnych walut albo tabela ich kursów z okresu (panel/onboarding/rate-chart, $rateChart z Panel\Onboarding\RateChart; z `period` albo `rates_view` w adresie — $ratePeriodChosen — zakładka jest wybrana), pobranie z NBP za okres w menu błyskawicy wyszukiwarki zadania (pola od / do powiązane atrybutem form z ukrytym formularzem #ss-rates-sync — exchange-rates.sync z `onboarding` i `folder`) i w stopce liczba kursów ($ratesCount, bez daty aktualizacji), wiersz panel/onboarding/dictionary-row z faktami zadania i akcjami zapisywanymi od razu (przełącznik z gałką dla krajów i walut, trend kursu waluty — strzałka w górę zielona, w dół czerwona —; dodatkowe zakładki teczki z $extraTabs — klucz, ikona, tytuł, czy wybrana; bez wybranej pierwsza —: w „Kalendarzu i świętach” „Pobierz święta <rok>” — kraj spośród włączonych i rok, holidays.sync z `onboarding` i `folder`, powrót na tę zakładkę przez FOLDER = HOLIDAYS_FOLDER albo po błędzie `holiday` — i „Kalendarz” — na pasku kraj i rok (`holidays_country`, `holidays_year`, wtedy zakładka wybrana), w arkuszu dni wolne (panel/holidays/table z usuwaniem wpisów ręcznych, $calendarCountry, $calendarYear, $calendarHolidays z DictionarySteps::calendar()), w stopce ich liczba; w „Stawkach podatkowych” „Stawki VAT: <kraj>” — kraj wybrany na pasku (`tax_country`, wtedy zakładka wybrana; jego wiersz w pierwszej zakładce wyróżniony tłem); samo otwarcie zadania zamyka je (OnboardingProgress::mark()), tabela panel/dictionaries/tax-rates-table z zakończeniem stawki (bez odnośnika do strony stawek — ta sama treść jest w zakładce), w stopce liczba stawek i obowiązujących — i „Nowa stawka” (panel/dictionaries/tax-rate-form); oba formularze wracają do kreatora z tym krajem i zakładką (TAX_RATES_FOLDER, TAX_ADD_FOLDER), a po błędzie otwiera się zakładka, której dotyczy (z kilku wybranych — ostatnia); bez kraju lub waluty domyślnej przerywane pole z odnośnikiem do zadania „Język i tłumaczenia”). Zadanie „Jednostki miar” (po stawkach podatkowych): teczka z wyborem kraju na pasku (`units_country`, spośród włączonych; domyślnie kraj domyślny) i tabelą jednostek kraju (symbol, nazwa, rodzaj, kod UN/ECE — DictionarySteps::units(), Queries\Dictionaries\MeasureUnits), w stopce ich liczba; samo wejście zamyka zadanie. Zadanie „Dziennik zdarzeń” (w miejscu dawnych „Ustawień regionalnych”): teczka panel/audit/log jak na stronie dziennika — w prawym górnym rogu zwykła wyszukiwarka zadania (fraza `q`, bez podpowiedzi, bieżące filtry jako ukryte pola) z zakresami dat w błyskawicy (AuditLogPage::periods() przez AdmiroNavigation::wizardActions()), w menu błyskawicy pod zakresami wyszukiwanie szczegółowe (daty, zdarzenie, strefa — panel/audit/filter-field), w stopce liczba wpisów; dane z Panel\Http\AuditLogPage ($entries, $events, $zones, $filters), a samo otwarcie zamyka zadanie. Zadanie „Profile i uprawnienia”: wyszukiwarka administratorów w prawym górnym rogu (zakres katalogu), po wpisaniu `q` wyniki nad panelami (panel/onboarding/administrator-row), teczki (.ss-folders, js/tabs.js) „Administratorzy” — wiersz każdego administratora z rolami jako przełącznikami z gałką ON / OFF zapisywanymi od razu (administrators.roles.toggle; własne konto tylko z plakietkami ról), w stopce liczba administratorów i tych z rolą; to zadanie zastępuje dawną listę administratorów — i „Profile uprawnień” — kafelek każdej roli strefy z liczbą uprawnień i osób, w stopce liczba profili — oraz niebieska zakładka „Wiki” z wpisem słownika zadania (panel/onboarding/wiki-tab, wiki-folder; zamiast alertu pod nagłówkiem). „Waluty” mają też zakładki „Kursy walut” (filtr waluty i okresu, stronicowanie, usuwanie kursu ręcznego; $rateList, $rateCurrencies, $rateCurrency, $rateFrom, $rateTo, $rateListChosen) i „Kurs ręczny”, a „Kalendarz i święta” — „Nowy dzień wolny” (wybrane przez FOLDER = RATES_LIST_FOLDER, RATE_ADD_FOLDER, HOLIDAY_ADD_FOLDER albo po błędzie pól). Zadania z własnym kontrolerem: treść z partialu $embed (typy jednostek, dokumenty prawne z zakładkami dokumentów, aktualizacje słowników). Pozostałe zadania: opis i przejście do strony panelu. Odnośniki zadań z OnboardingStep::wizardRoute(). $checklist: list<array{step: OnboardingStep, number: int, state: OnboardingStepState, done: bool, completedAt: ?CarbonImmutable}>; $current, ?$next: OnboardingStep; dla języków $term: string, $enabled i $languages: Collection<int, Language>, $canManage: bool; dla organizacji $term, $organizations: Collection<int, Organization> (wyniki), $all: Collection<int, Organization> (wszystkie), $activeCount: int, $tree: list<array{organization: Organization, children: list<array>}> (OrganizationTree z $all), $assignments: array<int, array{zones: list<ZoneDefinition>, owners: list<array{zone: ZoneDefinition, account: ZoneAccount}>}> (OrganizationAssignments), $badges: array<int, list<array{label: string, tone: string}>> (OrganizationBadges), $canManage, $canAssignOwners: bool, $organizationActions: list<NavigationItem>; dla zadań słownikowych $term, $dictionary: Localization\Dictionary, $all, $enabled, $hidden i $found: Collection<int, Country|Currency>, $dictionaryView, $dictionaryLayout: string, $dictionaryLayoutChosen: bool, $facts: array<string, array>, $year: int, $canManage; dla profili $term, $administrators i $found: list<ZoneAccount>, $rolesOf: array<int|string, list<string>> (Auth\AccountKey konta → role), $availableRoles, $profiles z liczbą uprawnień z ZoneRoleNames::permissionCounts(): list<string>, $profiles: list<array{role: string, permissions: int, members: int}>, $self: ZoneAccount, $canManage: bool. --}}
 @php
     $zone = 'admiro.';
     $stepTitle = static fn (\Simplysmart\Admiro\Panel\Enums\OnboardingStep $step): string => text('admiro::dashboard.onboarding_' . $step->value . '_title');
@@ -14,7 +14,7 @@
             <ol class="ss-onboarding-wizard__steps">
                 @foreach ($checklist as ['step' => $step, 'number' => $number, 'state' => $state, 'done' => $done])
                     <li class="ss-onboarding-wizard__step">
-                        <a class="ss-onboarding-wizard__step-link{{ $done ? ' ss-onboarding-wizard__step-link--done' : '' }}" href="{{ route($zone . 'onboarding.show', ['step' => $step->value]) }}"{!! $step === $current ? ' aria-current="step"' : '' !!}>
+                        <a class="ss-onboarding-wizard__step-link{{ $done ? ' ss-onboarding-wizard__step-link--done' : '' }}" href="{{ route($zone . $step->wizardRoute()[0], $step->wizardRoute()[1]) }}"{!! $step === $current ? ' aria-current="step"' : '' !!}>
                             <span class="ss-onboarding-wizard__marker" aria-hidden="true">
                                 @if ($done)
                                     <x-admiro::icon name="check" class="ss-onboarding-wizard__marker-icon" />
@@ -86,7 +86,7 @@
                 @endphp
                 @php($quickTranslations = $current === \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Languages && $canManage)
                 @if ($taskSearch !== null)
-                    <form class="ss-search ss-onboarding-picker__search ss-onboarding-wizard__search" role="search" method="GET" action="{{ route($zone . 'onboarding.show', ['step' => $current->value]) }}"@if ($taskSearch['scope'] !== null) data-ss-search-suggest="{{ route($zone . 'search.suggest') }}"@endif>
+                    <form class="ss-search ss-onboarding-picker__search ss-onboarding-wizard__search" role="search" method="GET" action="{{ route($zone . 'settings.show', ['step' => $current->value]) }}"@if ($taskSearch['scope'] !== null) data-ss-search-suggest="{{ route($zone . 'search.suggest') }}"@endif>
                         @if ($taskSearch['scope'] !== null)
                             <input type="hidden" name="in[]" value="{{ $taskSearch['scope']->value }}">
                         @endif
@@ -134,7 +134,7 @@
                                     @if ($quickTranslations)
                                         <ul class="ss-account-menu__list">
                                             <li><a class="ss-account-menu__link" href="#{{ \Simplysmart\Admiro\Panel\Enums\OnboardingStep::TRANSLATIONS_ANCHOR }}" data-ss-dropdown-close><x-admiro::icon name="upload" class="ss-account-menu__icon" />{{ text('admiro::dashboard.onboarding_translations_import') }}</a></li>
-                                            <li><a class="ss-account-menu__link" href="{{ route($zone . 'onboarding.translations.export') }}" download data-ss-dropdown-close><x-admiro::icon name="download" class="ss-account-menu__icon" />{{ text('admiro::dashboard.onboarding_translations_export') }}</a></li>
+                                            <li><a class="ss-account-menu__link" href="{{ route($zone . 'settings.translations.export') }}" download data-ss-dropdown-close><x-admiro::icon name="download" class="ss-account-menu__icon" />{{ text('admiro::dashboard.onboarding_translations_export') }}</a></li>
                                         </ul>
                                     @endif
                                 </div>
@@ -201,7 +201,7 @@
 
                 @php($translationErrors = ['translations', 'files', 'files.*'])
                 @php($translationsOpen = $canManage && ($errors->hasAny($translationErrors) || session(\Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::FOLDER) === \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::TRANSLATIONS_FOLDER))
-                @php($languagesUrl = fn (string $view, ?string $layout): string => route($zone . 'onboarding.show', array_filter(['step' => $current->value, 'view' => $view === 'active' ? null : $view, 'layout' => $layout === null || $layout === ($view === 'active' ? 'list' : 'grid') ? null : $layout])))
+                @php($languagesUrl = fn (string $view, ?string $layout): string => route($zone . 'settings.show', array_filter(['step' => $current->value, 'view' => $view === 'active' ? null : $view, 'layout' => $layout === null || $layout === ($view === 'active' ? 'list' : 'grid') ? null : $layout])))
                 <div class="ss-folders" data-ss-tabs>
                     <div class="ss-folders__tabs" role="tablist" aria-label="{{ text('admiro::dashboard.onboarding_languages_folders') }}" hidden data-ss-tabs-list>
                         <button class="ss-folder__tab" type="button" role="tab" id="ss-languages-enabled-title" aria-controls="ss-folder-languages" aria-selected="{{ $translationsOpen ? 'false' : 'true' }}" data-ss-tab><x-admiro::icon name="locale" class="ss-folder__tab-icon" /><span class="ss-card__title">{{ text('admiro::dashboard.onboarding_languages_enabled') }}</span></button>
@@ -282,16 +282,16 @@
                         <section class="ss-folder ss-onboarding-translations" id="{{ \Simplysmart\Admiro\Panel\Enums\OnboardingStep::TRANSLATIONS_ANCHOR }}" role="tabpanel" aria-labelledby="ss-translations-title" data-ss-tab-panel>
                             <div class="ss-folder__back">
                                 <div class="ss-folder__toolbar">
-                                    <a class="ss-button ss-button--sm" href="{{ route($zone . 'onboarding.translations.template') }}" download title="{{ text('admiro::dashboard.onboarding_translations_template_hint') }}"><x-admiro::icon name="clipboard" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_translations_template') }}</a>
-                                    <a class="ss-button ss-button--sm" href="{{ route($zone . 'onboarding.translations', ['code' => $sourceLanguage]) }}" download><x-admiro::icon name="download" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_translations_export_default') }}</a>
-                                    <a class="ss-button ss-button--sm" href="{{ route($zone . 'onboarding.translations.export') }}" download><x-admiro::icon name="download" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_translations_export') }}</a>
+                                    <a class="ss-button ss-button--sm" href="{{ route($zone . 'settings.translations.template') }}" download title="{{ text('admiro::dashboard.onboarding_translations_template_hint') }}"><x-admiro::icon name="clipboard" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_translations_template') }}</a>
+                                    <a class="ss-button ss-button--sm" href="{{ route($zone . 'settings.translations', ['code' => $sourceLanguage]) }}" download><x-admiro::icon name="download" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_translations_export_default') }}</a>
+                                    <a class="ss-button ss-button--sm" href="{{ route($zone . 'settings.translations.export') }}" download><x-admiro::icon name="download" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_translations_export') }}</a>
                                     <button class="ss-button ss-button--primary ss-button--sm ss-onboarding-translations__submit" type="submit" form="ss-translations-form" hidden data-ss-file-drop-submit><x-admiro::icon name="upload" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_translations_submit') }}</button>
                                 </div>
                                 <div class="ss-folder__body">
                                     @if ($errors->hasAny($translationErrors))
                                         <p class="ss-field__error" role="alert">{{ $errors->first('translations') ?: ($errors->first('files') ?: $errors->first('files.*')) }}</p>
                                     @endif
-                                    <form class="ss-onboarding-translations__form" id="ss-translations-form" method="POST" action="{{ route($zone . 'onboarding.translations.import') }}" enctype="multipart/form-data" data-ss-keep-scroll data-ss-file-drop data-ss-file-drop-max="{{ \Simplysmart\Admiro\Translation\TranslationImport::MAX_FILES }}" data-ss-file-drop-valid="{{ text('admiro::dashboard.onboarding_translations_checked') }}" data-ss-file-drop-invalid="{{ text('admiro::dashboard.onboarding_translations_rejected') }}">
+                                    <form class="ss-onboarding-translations__form" id="ss-translations-form" method="POST" action="{{ route($zone . 'settings.translations.import') }}" enctype="multipart/form-data" data-ss-keep-scroll data-ss-file-drop data-ss-file-drop-max="{{ \Simplysmart\Admiro\Translation\TranslationImport::MAX_FILES }}" data-ss-file-drop-valid="{{ text('admiro::dashboard.onboarding_translations_checked') }}" data-ss-file-drop-invalid="{{ text('admiro::dashboard.onboarding_translations_rejected') }}">
                                         @csrf
                                         <label class="ss-onboarding-translations__drop" for="ss-translations-files" data-ss-file-drop-zone>
                                             <ul class="ss-onboarding-translations__files" aria-label="{{ text('admiro::dashboard.onboarding_translations_chosen') }}" aria-live="polite" hidden data-ss-file-drop-list></ul>
@@ -425,13 +425,18 @@
                 @endif
 
                 @php($switchable = in_array($current, \Simplysmart\Admiro\Panel\Onboarding\DictionarySteps::SWITCHABLE, true))
-                @php($dictionaryUrl = fn (string $view, ?string $layout): string => route($zone . 'onboarding.show', array_filter(['step' => $current->value, 'view' => $view === 'active' ? null : $view, 'layout' => $layout === null || $layout === ($view === 'active' ? 'list' : 'grid') ? null : $layout])))
+                @php($dictionaryUrl = fn (string $view, ?string $layout): string => route($zone . 'settings.show', array_filter(['step' => $current->value, 'view' => $view === 'active' ? null : $view, 'layout' => $layout === null || $layout === ($view === 'active' ? 'list' : 'grid') ? null : $layout])))
                 @php($folderSession = session(\Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::FOLDER))
                 @php($extraTabs = match ($current) {
-                    \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Currencies => ['rates' => ['icon' => 'chart-line', 'title' => text('admiro::dashboard.onboarding_currencies_rates_title'), 'open' => $ratePeriodChosen || $errors->has('sync_from') || $folderSession === \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::RATES_FOLDER]],
+                    \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Currencies => array_filter([
+                        'rates' => ['icon' => 'chart-line', 'title' => text('admiro::dashboard.onboarding_currencies_rates_title'), 'open' => $ratePeriodChosen || $errors->has('sync_from') || $folderSession === \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::RATES_FOLDER],
+                        'rates-list' => ['icon' => 'list', 'title' => text('admiro::admin.exchange_rates_title'), 'open' => $rateListChosen || $errors->has('rate_remove') || $folderSession === \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::RATES_LIST_FOLDER],
+                        'rate-add' => $canManage ? ['icon' => 'plus', 'title' => text('admiro::admin.exchange_rate_add'), 'open' => $errors->hasAny(['rate', 'rate_currency', 'rate_date']) || $folderSession === \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::RATE_ADD_FOLDER] : null,
+                    ]),
                     \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Calendar => array_filter([
                         'holidays-sync' => $canManage ? ['icon' => 'refresh', 'title' => text('admiro::dashboard.onboarding_calendar_sync', ['year' => $year]), 'open' => $errors->has('holiday') || $folderSession === \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::HOLIDAYS_FOLDER] : null,
                         'holidays' => ['icon' => 'calendar', 'title' => text('admiro::dashboard.onboarding_calendar_open'), 'open' => $calendarChosen],
+                        'holiday-add' => $canManage && $calendarCountry !== null ? ['icon' => 'plus', 'title' => text('admiro::admin.holiday_add'), 'open' => $errors->hasAny(['holiday_date', 'holiday_name']) || $folderSession === \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::HOLIDAY_ADD_FOLDER] : null,
                     ]),
                     \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Taxes => array_filter([
                         'tax-rates' => $taxCountry !== null ? ['icon' => 'invoice', 'title' => text('admiro::dashboard.onboarding_taxes_rates_tab', ['country' => $taxCountry->translatedName()]), 'open' => $taxChosen || $errors->hasAny(['rate_end', 'valid_to']) || $folderSession === \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::TAX_RATES_FOLDER] : null,
@@ -473,7 +478,7 @@
                             </div>
                             <div class="ss-folder__body">
                                 @if ($defaultMissing && $switchable)
-                                    <a class="ss-onboarding-dictionary__missing" href="{{ route($zone . 'onboarding.show', ['step' => \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Languages->value]) }}">
+                                    <a class="ss-onboarding-dictionary__missing" href="{{ route($zone . 'settings.show', ['step' => \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Languages->value]) }}">
                                         <x-admiro::icon name="locale" class="ss-onboarding-dictionary__missing-icon" />
                                         <span>
                                             <span class="ss-onboarding-dictionary__missing-title">{{ text('admiro::dashboard.onboarding_' . $current->value . '_default_missing') }}</span>
@@ -547,7 +552,7 @@
                     @if (isset($extraTabs['tax-rates']))
                         <section class="ss-folder" id="ss-folder-tax-rates" role="tabpanel" aria-labelledby="ss-tax-rates-title" data-ss-tab-panel>
                             <div class="ss-folder__back">
-                                <form class="ss-folder__toolbar ss-folder__filters" method="GET" action="{{ route($zone . 'onboarding.show', ['step' => $current->value]) }}">
+                                <form class="ss-folder__toolbar ss-folder__filters" method="GET" action="{{ route($zone . 'settings.show', ['step' => $current->value]) }}">
                                     <label class="ss-sr-only" for="ss-tax-country">{{ text_data(\Simplysmart\Admiro\Models\Dictionaries\TaxRate::class, 'country_id') }}</label>
                                     <select class="ss-input ss-folder__filter" id="ss-tax-country" name="tax_country">
                                         @foreach ($enabled as $option)
@@ -629,7 +634,7 @@
                     @if (isset($extraTabs['holidays']))
                         <section class="ss-folder" id="ss-folder-holidays" role="tabpanel" aria-labelledby="ss-holidays-title" data-ss-tab-panel>
                             <div class="ss-folder__back">
-                                <form class="ss-folder__toolbar ss-folder__filters" method="GET" action="{{ route($zone . 'onboarding.show', ['step' => $current->value]) }}">
+                                <form class="ss-folder__toolbar ss-folder__filters" method="GET" action="{{ route($zone . 'settings.show', ['step' => $current->value]) }}">
                                     <label class="ss-sr-only" for="ss-holidays-country">{{ text_data(\Simplysmart\Admiro\Models\Dictionaries\Holiday::class, 'country_id') }}</label>
                                     <select class="ss-input ss-folder__filter" id="ss-holidays-country" name="holidays_country">
                                         @foreach ($enabled as $option)
@@ -639,15 +644,15 @@
                                     <label class="ss-sr-only" for="ss-holidays-year">{{ text('admiro::admin.holidays_year') }}</label>
                                     <input class="ss-input ss-folder__filter" id="ss-holidays-year" name="holidays_year" type="number" value="{{ $calendarYear }}" min="2000" max="2100">
                                     <button class="ss-button ss-button--primary ss-button--sm" type="submit"><x-admiro::icon name="search" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_calendar_show') }}</button>
-                                    @if ($calendarCountry !== null)
-                                        <a class="ss-button ss-button--sm ss-folder__toolbar-end" href="{{ route($zone . 'holidays.index', ['country' => $calendarCountry->alpha_code_2, 'year' => $calendarYear]) }}"><x-admiro::icon name="calendar" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_calendar_open_full') }}</a>
-                                    @endif
                                 </form>
                                 <div class="ss-folder__body">
+                                    @error('holiday')
+                                        <p class="ss-field__error" role="alert">{{ $message }}</p>
+                                    @enderror
                                     @if ($calendarCountry === null)
                                         <p class="ss-muted">{{ text('admiro::dashboard.onboarding_dictionary_empty') }}</p>
                                     @else
-                                        @include('admiro::panel.holidays.table', ['holidays' => $calendarHolidays, 'country' => $calendarCountry, 'canDelete' => false])
+                                        @include('admiro::panel.holidays.table', ['holidays' => $calendarHolidays, 'country' => $calendarCountry, 'canDelete' => $canManage])
                                     @endif
                                 </div>
                                 <footer class="ss-folder__footer">
@@ -664,7 +669,7 @@
                         <section class="ss-folder" id="ss-folder-rates" role="tabpanel" aria-labelledby="ss-rates-title" data-ss-tab-panel>
                             <div class="ss-folder__back">
                                 @php($ratesController = \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::class)
-                                @php($ratesUrl = fn (string $view, \Simplysmart\Admiro\Panel\Enums\RatePeriod $period): string => route($zone . 'onboarding.show', ['step' => $current->value, $ratesController::RATES_VIEW => $view, 'period' => $period->value]))
+                                @php($ratesUrl = fn (string $view, \Simplysmart\Admiro\Panel\Enums\RatePeriod $period): string => route($zone . 'settings.show', ['step' => $current->value, $ratesController::RATES_VIEW => $view, 'period' => $period->value]))
                                 <div class="ss-folder__toolbar">
                                     <nav class="ss-tabs ss-tabs--slider ss-onboarding-languages__views" id="ss-rates-views" aria-label="{{ text('admiro::dashboard.onboarding_rates_views') }}" data-ss-view-switch="ss-rates-workspace">
                                         @foreach ([$ratesController::RATES_VIEW_CHART => 'chart-line', $ratesController::RATES_VIEW_DATA => 'list'] as $ratesView => $ratesIcon)
@@ -676,7 +681,6 @@
                                             <a class="ss-tabs__link" href="{{ $ratesUrl($rateView, $period) }}" aria-current="{{ $rateChart['period'] === $period ? 'true' : 'false' }}" data-ss-view>{{ $period->label() }}</a>
                                         @endforeach
                                     </nav>
-                                    <a class="ss-button ss-button--sm ss-folder__toolbar-end" href="{{ route($zone . 'exchange-rates.index') }}"><x-admiro::icon name="chart-line" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_currencies_rates_all') }}</a>
                                 </div>
                                 <div class="ss-folder__body">
                                     @error('sync_from')
@@ -693,6 +697,112 @@
                                 </div>
                                 <footer class="ss-folder__footer">
                                     <span class="ss-folder__count"><x-admiro::icon name="credit-card" class="ss-folder__count-icon" />{{ text('admiro::dashboard.onboarding_currencies_rates_count') }} <span class="ss-badge">{{ local_number($ratesCount) }}</span></span>
+                                </footer>
+                            </div>
+                        </section>
+                    @endif
+
+                    @if (isset($extraTabs['rates-list']))
+                        @php($rateColumn = static fn (string $name): string => text_data(\Simplysmart\Admiro\Models\Dictionaries\ExchangeRate::class, $name))
+                        <section class="ss-folder" id="ss-folder-rates-list" role="tabpanel" aria-labelledby="ss-rates-list-title" data-ss-tab-panel>
+                            <div class="ss-folder__back">
+                                <form class="ss-folder__toolbar ss-folder__filters" method="GET" action="{{ route($zone . 'settings.show', ['step' => $current->value]) }}">
+                                    <label class="ss-sr-only" for="ss-rates-list-currency">{{ $rateColumn('currency_id') }}</label>
+                                    <select class="ss-input ss-folder__filter" id="ss-rates-list-currency" name="currency">
+                                        <option value="">{{ $rateColumn('currency_id') }}: {{ text('admiro::admin.exchange_rates_all') }}</option>
+                                        @foreach ($rateCurrencies as $option)
+                                            <option value="{{ $option->alpha_code_3 }}" @selected($rateCurrency?->id === $option->id)>{{ $option->alpha_code_3 }} · {{ $option->translatedName() }}</option>
+                                        @endforeach
+                                    </select>
+                                    <label class="ss-sr-only" for="ss-rates-list-from">{{ text('admiro::admin.exchange_rates_from') }}</label>
+                                    <input class="ss-input ss-folder__filter" id="ss-rates-list-from" name="from" type="date" value="{{ $rateFrom }}" title="{{ text('admiro::admin.exchange_rates_from') }}">
+                                    <label class="ss-sr-only" for="ss-rates-list-to">{{ text('admiro::admin.exchange_rates_to') }}</label>
+                                    <input class="ss-input ss-folder__filter" id="ss-rates-list-to" name="to" type="date" value="{{ $rateTo }}" title="{{ text('admiro::admin.exchange_rates_to') }}">
+                                    <button class="ss-button ss-button--primary ss-button--sm" type="submit"><x-admiro::icon name="search" class="ss-button__icon" />{{ text_action('search') }}</button>
+                                </form>
+                                <div class="ss-folder__body">
+                                    @error('rate_remove')
+                                        <p class="ss-field__error" role="alert">{{ $message }}</p>
+                                    @enderror
+                                    @if ($rateList->isEmpty())
+                                        <p class="ss-muted">{{ text('admiro::admin.exchange_rates_empty') }}</p>
+                                    @else
+                                        @include('admiro::panel.exchange-rates.table', ['rates' => $rateList, 'canDelete' => $canManage])
+                                    @endif
+                                    <x-admiro::pagination :paginator="$rateList" />
+                                </div>
+                                <footer class="ss-folder__footer">
+                                    <span class="ss-folder__count"><x-admiro::icon name="credit-card" class="ss-folder__count-icon" />{{ text('admiro::dashboard.onboarding_currencies_rates_count') }} <span class="ss-badge">{{ local_number($rateList->total()) }}</span></span>
+                                    @if ($rateList->lastPage() > 1)
+                                        <span class="ss-folder__count ss-folder__updated">{{ text('admiro::admin.exchange_rates_page', ['page' => local_number($rateList->currentPage()), 'pages' => local_number($rateList->lastPage())]) }}</span>
+                                    @endif
+                                </footer>
+                            </div>
+                        </section>
+                    @endif
+
+                    @if (isset($extraTabs['rate-add']))
+                        @php($rateColumn = static fn (string $name): string => text_data(\Simplysmart\Admiro\Models\Dictionaries\ExchangeRate::class, $name))
+                        <section class="ss-folder" id="ss-folder-rate-add" role="tabpanel" aria-labelledby="ss-rate-add-title" data-ss-tab-panel>
+                            <div class="ss-folder__back">
+                                <div class="ss-folder__toolbar">
+                                    <span class="ss-muted">{{ text('admiro::admin.exchange_rate_add_lead') }}</span>
+                                </div>
+                                <div class="ss-folder__body">
+                                    @foreach (['rate', 'rate_currency', 'rate_date'] as $field)
+                                        @error($field)
+                                            <p class="ss-field__error" role="alert">{{ $message }}</p>
+                                        @enderror
+                                    @endforeach
+                                    <form class="ss-inline-form" method="POST" action="{{ route($zone . 'exchange-rates.store') }}">
+                                        @csrf
+                                        <input type="hidden" name="folder" value="{{ \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::RATE_ADD_FOLDER }}">
+                                        <div class="ss-field">
+                                            <label class="ss-field__label" for="rate_currency">{{ $rateColumn('currency_id') }}</label>
+                                            <select class="ss-input" id="rate_currency" name="rate_currency">
+                                                @foreach ($rateCurrencies as $option)
+                                                    <option value="{{ $option->alpha_code_3 }}" @selected(old('rate_currency') === $option->alpha_code_3)>{{ $option->alpha_code_3 }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <x-admiro::input id="rate_date" name="rate_date" type="date" :label="$rateColumn('rate_date')" icon="calendar" :value="old('rate_date')" required />
+                                        <x-admiro::input id="rate" name="rate" :label="$rateColumn('rate')" inputmode="decimal" :value="old('rate')" :placeholder="text('admiro::admin.exchange_rate_placeholder')" required />
+                                        <button class="ss-button ss-button--primary" type="submit"><x-admiro::icon name="check" class="ss-button__icon" />{{ text_action('create') }}</button>
+                                    </form>
+                                </div>
+                                <footer class="ss-folder__footer">
+                                    <span class="ss-folder__count"><x-admiro::icon name="plus" class="ss-folder__count-icon" />{{ \Simplysmart\Admiro\Enums\ExchangeRateSource::Manual->label() }}</span>
+                                </footer>
+                            </div>
+                        </section>
+                    @endif
+
+                    @if (isset($extraTabs['holiday-add']))
+                        @php($holidayColumn = static fn (string $name): string => text_data(\Simplysmart\Admiro\Models\Dictionaries\Holiday::class, $name))
+                        <section class="ss-folder" id="ss-folder-holiday-add" role="tabpanel" aria-labelledby="ss-holiday-add-title" data-ss-tab-panel>
+                            <div class="ss-folder__back">
+                                <div class="ss-folder__toolbar">
+                                    <span class="ss-muted">{{ $calendarCountry->translatedName() }}</span>
+                                </div>
+                                <div class="ss-folder__body">
+                                    @error('holiday')
+                                        <p class="ss-field__error" role="alert">{{ $message }}</p>
+                                    @enderror
+                                    <form class="ss-form" method="POST" action="{{ route($zone . 'holidays.store') }}">
+                                        @csrf
+                                        <input type="hidden" name="country" value="{{ $calendarCountry->alpha_code_2 }}">
+                                        <input type="hidden" name="folder" value="{{ \Simplysmart\Admiro\Panel\Http\Controllers\OnboardingController::HOLIDAY_ADD_FOLDER }}">
+                                        <div class="ss-form-row">
+                                            <x-admiro::input id="holiday_date" name="holiday_date" type="date" field-class="ss-form-row__grow" :label="$holidayColumn('holiday_date')" icon="calendar" :value="old('holiday_date')" :error="$errors->first('holiday_date')" required />
+                                            <x-admiro::input id="holiday_name" name="holiday_name" field-class="ss-form-row__grow" :label="$holidayColumn('name')" :value="old('holiday_name')" :placeholder="text('admiro::admin.holiday_placeholder')" :error="$errors->first('holiday_name')" required maxlength="255" />
+                                        </div>
+                                        <div class="ss-form-actions">
+                                            <button class="ss-button ss-button--primary" type="submit"><x-admiro::icon name="check" class="ss-button__icon" />{{ text_action('create') }}</button>
+                                        </div>
+                                    </form>
+                                </div>
+                                <footer class="ss-folder__footer">
+                                    <span class="ss-folder__count"><x-admiro::icon name="plus" class="ss-folder__count-icon" />{{ \Simplysmart\Admiro\Enums\HolidaySource::Manual->label() }}</span>
                                 </footer>
                             </div>
                         </section>
@@ -782,7 +892,7 @@
                     </div>
                     <section class="ss-folder" id="ss-folder-units" aria-labelledby="ss-units-title">
                         <div class="ss-folder__back">
-                            <form class="ss-folder__toolbar ss-folder__filters" method="GET" action="{{ route($zone . 'onboarding.show', ['step' => $current->value]) }}">
+                            <form class="ss-folder__toolbar ss-folder__filters" method="GET" action="{{ route($zone . 'settings.show', ['step' => $current->value]) }}">
                                 <label class="ss-sr-only" for="ss-units-country">{{ $unitColumn('country_id') }}</label>
                                 <select class="ss-input ss-folder__filter" id="ss-units-country" name="units_country">
                                     @foreach ($enabledCountries as $option)
@@ -828,7 +938,7 @@
                     </section>
                 </div>
             @elseif ($current === \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Audit)
-                @include('admiro::panel.audit.log', ['action' => route($zone . 'onboarding.show', ['step' => $current->value]), 'search' => false, 'filterRow' => false])
+                @include('admiro::panel.audit.log', ['action' => route($zone . 'settings.show', ['step' => $current->value]), 'search' => false, 'filterRow' => false])
             @elseif ($current === \Simplysmart\Admiro\Panel\Enums\OnboardingStep::Installation)
                 <section class="ss-onboarding-guide" aria-labelledby="ss-onboarding-guide-title">
                     <h3 class="ss-card__title" id="ss-onboarding-guide-title">{{ text('admiro::dashboard.onboarding_installation_guide_title') }}</h3>
@@ -845,6 +955,8 @@
                         @endforeach
                     </ol>
                 </section>
+            @elseif (isset($embed))
+                @include($embed)
             @else
                 <p>
                     <a class="ss-button" href="{{ route($zone . $current->route(), $current->routeParameters()) }}"><x-admiro::icon :name="$current->icon()" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_open', ['name' => $stepTitle($current)]) }}</a>
@@ -856,7 +968,7 @@
                     <nav class="ss-onboarding-wizard__tasks" aria-label="{{ text('admiro::dashboard.onboarding_steps') }}">
                         @foreach ($others as ['step' => $step, 'number' => $number, 'state' => $state, 'done' => $done])
                             @php($taskName = text('admiro::dashboard.onboarding_step', ['number' => (string) $number]) . ': ' . $stepTitle($step) . ' (' . $state->label() . ')')
-                            <a @class(['ss-icon-button', 'ss-onboarding-wizard__task-link', 'ss-onboarding-wizard__task-link--done' => $done]) href="{{ route($zone . 'onboarding.show', ['step' => $step->value]) }}" title="{{ $taskName }}">
+                            <a @class(['ss-icon-button', 'ss-onboarding-wizard__task-link', 'ss-onboarding-wizard__task-link--done' => $done]) href="{{ route($zone . $step->wizardRoute()[0], $step->wizardRoute()[1]) }}" title="{{ $taskName }}">
                                 <x-admiro::icon :name="$step->icon()" class="ss-icon-button__icon" />
                                 <span class="ss-sr-only">{{ $taskName }}</span>
                             </a>

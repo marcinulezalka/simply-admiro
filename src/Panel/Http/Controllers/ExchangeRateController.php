@@ -14,31 +14,26 @@ declare(strict_types=1);
 namespace Simplysmart\Admiro\Panel\Http\Controllers;
 
 use Carbon\CarbonImmutable;
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
 use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
-use Simplysmart\Admiro\Panel\Enums\Permission;
 use Simplysmart\Admiro\Panel\Http\AdminAudit;
 use Simplysmart\Admiro\Panel\Http\AdminContext;
 use Simplysmart\Admiro\ExchangeRates\ExchangeRateSync;
 use Simplysmart\Admiro\ExchangeRates\ExchangeRatesRejected;
 use Simplysmart\Admiro\ExchangeRates\ExchangeRatesUnavailable;
 use Simplysmart\Admiro\ExchangeRates\ManualExchangeRates;
-use Simplysmart\Admiro\Models\Dictionaries\Currency;
 use Simplysmart\Admiro\Queries\Dictionaries\ExchangeRatesOn;
 use Simplysmart\Admiro\Queries\Dictionaries\LocalizationChoices;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * Kursy walut w złotych (`settings.view`): lista z filtrem waluty i okresu; pobranie z tabeli A NBP za okres, kurs
- * ręczny i usunięcie kursu ręcznego (`settings.manage`, w dzienniku zdarzeń).
+ * Akcje kursów walut w złotych z zadania „Waluty” obszaru ustawień (`settings.manage`, w dzienniku zdarzeń): pobranie
+ * z tabeli A NBP za okres, kurs ręczny i usunięcie kursu ręcznego; listę kursów pokazuje zakładka zadania.
  */
 final readonly class ExchangeRateController
 {
-    private const int PER_PAGE = 50;
-
     /**
      * Najdłuższy okres pobierania z panelu (dni) — dłuższe okresy komendą `admiro:exchange-rates:sync`.
      */
@@ -51,21 +46,6 @@ final readonly class ExchangeRateController
         private AdminAudit $audit,
         private Redirector $redirect,
     ) {}
-
-    public function index(Request $request): View
-    {
-        $code = $request->query('currency');
-        $currency = is_string($code) && $code !== '' ? $this->choices->currency($code) : null;
-
-        return view('admiro::panel.exchange-rates.index', [
-            'rates' => $this->rates->page($currency, $this->date($request->query('from')), $this->date($request->query('to')), self::PER_PAGE),
-            'currencies' => $this->choices->currencies()->reject(static fn(Currency $entry): bool => $entry->alpha_code_3 === ExchangeRatesOn::BASE_CURRENCY),
-            'currency' => $currency,
-            'from' => is_string($request->query('from')) ? $request->query('from') : '',
-            'to' => is_string($request->query('to')) ? $request->query('to') : '',
-            'canManage' => $this->context->can(Permission::SettingsManage),
-        ]);
-    }
 
     public function sync(Request $request, ExchangeRateSync $sync): RedirectResponse
     {
@@ -137,16 +117,15 @@ final readonly class ExchangeRateController
         return is_string($value) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) === 1 ? CarbonImmutable::parse($value)->startOfDay() : null;
     }
 
+    /**
+     * Powrót do zadania „Waluty” w obszarze ustawień, na zakładkę z pola `folder` (OnboardingController::RATES_FOLDER,
+     * RATES_LIST_FOLDER albo RATE_ADD_FOLDER; bez pola — lista kursów).
+     */
     private function back(): RedirectResponse
     {
-        $step = OnboardingStep::tryFrom(request()->string('onboarding')->toString());
+        $folder = request()->string('folder')->toString();
+        $folder = in_array($folder, [OnboardingController::RATES_FOLDER, OnboardingController::RATE_ADD_FOLDER], true) ? $folder : OnboardingController::RATES_LIST_FOLDER;
 
-        if ($step !== OnboardingStep::Currencies) {
-            return $this->redirect->route($this->context->zone()->routeName('exchange-rates.index'));
-        }
-
-        $back = $this->redirect->route($this->context->zone()->routeName('onboarding.show'), ['step' => $step->value]);
-
-        return request()->string('folder')->toString() === OnboardingController::RATES_FOLDER ? $back->with(OnboardingController::FOLDER, OnboardingController::RATES_FOLDER) : $back;
+        return $this->redirect->route($this->context->zone()->routeName('settings.show'), ['step' => OnboardingStep::Currencies->value])->with(OnboardingController::FOLDER, $folder);
     }
 }

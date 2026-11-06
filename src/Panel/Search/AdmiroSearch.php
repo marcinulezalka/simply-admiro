@@ -101,10 +101,7 @@ final readonly class AdmiroSearch
     private function languages(string $term, int $limit): SearchResultGroup
     {
         $found = $this->dictionaries->languages($term, $limit + 1);
-        $inWizard = $this->context->can(OnboardingStep::Languages->permission());
-        $list = $inWizard
-            ? $this->route('onboarding.show', ['step' => OnboardingStep::Languages->value, 'q' => $term])
-            : $this->route('dictionaries.index', ['dictionary' => 'languages']);
+        $list = $this->route('settings.show', ['step' => OnboardingStep::Languages->value, 'q' => $term]);
         $results = [];
 
         $canToggle = $this->context->can(Permission::SettingsManage);
@@ -129,14 +126,11 @@ final readonly class AdmiroSearch
     private function countries(string $term, int $limit): SearchResultGroup
     {
         $found = $this->dictionaries->countries($term, $limit + 1);
-        $inWizard = $this->context->can(OnboardingStep::Countries->permission());
-        $list = $inWizard
-            ? $this->route('onboarding.show', ['step' => OnboardingStep::Countries->value, 'q' => $term])
-            : $this->route('dictionaries.index', ['dictionary' => 'countries']);
+        $list = $this->route('settings.show', ['step' => OnboardingStep::Countries->value, 'q' => $term]);
         $canToggle = $this->context->can(Permission::SettingsManage);
         $results = array_values($found->take($limit)->map(fn(Country $country): SearchResult => new SearchResult(
             $country->translatedName(),
-            $list . ($inWizard ? '#country-' : '#entry-') . $country->alpha_code_2,
+            $list . '#country-' . $country->alpha_code_2,
             implode(' · ', array_filter([$country->alpha_code_2, $country->alpha_code_3, $country->is_active ? text('admiro::admin.state_active') : text('admiro::admin.state_inactive')])),
             flags: $country->flag_icon !== null ? [$country->flag_icon] : [],
             toggleUrl: $canToggle && $country->is_default !== true ? $this->route('dictionaries.toggle', ['dictionary' => 'countries', 'code' => $country->alpha_code_2]) : null,
@@ -151,14 +145,11 @@ final readonly class AdmiroSearch
     private function currencies(string $term, int $limit): SearchResultGroup
     {
         $found = $this->dictionaries->currencies($term, $limit + 1);
-        $inWizard = $this->context->can(OnboardingStep::Currencies->permission());
-        $list = $inWizard
-            ? $this->route('onboarding.show', ['step' => OnboardingStep::Currencies->value, 'q' => $term])
-            : $this->route('dictionaries.index', ['dictionary' => 'currencies']);
+        $list = $this->route('settings.show', ['step' => OnboardingStep::Currencies->value, 'q' => $term]);
         $canToggle = $this->context->can(Permission::SettingsManage);
         $results = array_values($found->take($limit)->map(fn(Currency $currency): SearchResult => new SearchResult(
             $currency->translatedName(),
-            $list . ($inWizard ? '#currency-' : '#entry-') . $currency->alpha_code_3,
+            $list . '#currency-' . $currency->alpha_code_3,
             implode(' · ', [$currency->alpha_code_3, $currency->is_active ? text('admiro::admin.state_active') : text('admiro::admin.state_inactive')]),
             'credit-card',
             toggleUrl: $canToggle && $currency->is_default !== true ? $this->route('dictionaries.toggle', ['dictionary' => 'currencies', 'code' => $currency->alpha_code_3]) : null,
@@ -180,7 +171,7 @@ final readonly class AdmiroSearch
         $canEdit = $this->context->can(Permission::OrganizationsManage);
         $inWizard = $this->context->can(OnboardingStep::Organizations->permission());
         $list = $inWizard
-            ? $this->route('onboarding.show', ['step' => OnboardingStep::Organizations->value, 'q' => $term])
+            ? $this->route('settings.show', ['step' => OnboardingStep::Organizations->value, 'q' => $term])
             : $this->route('organizations.index');
         $results = array_values($found->take($limit)->map(function (Organization $organization) use ($canEdit, $inWizard, $list): SearchResult {
             $operator = $organization->id === Organization::OPERATOR_ID;
@@ -214,7 +205,7 @@ final readonly class AdmiroSearch
         }
 
         $found = $this->accounts->search($this->context->zone(), $term, $limit + 1);
-        $list = $this->route('onboarding.show', ['step' => OnboardingStep::Administrators->value, 'q' => $term]);
+        $list = $this->route('settings.show', ['step' => OnboardingStep::Administrators->value, 'q' => $term]);
         $results = [];
 
         foreach (array_slice($found, 0, $limit) as $account) {

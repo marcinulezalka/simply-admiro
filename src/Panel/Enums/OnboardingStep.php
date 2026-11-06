@@ -17,7 +17,8 @@ use Simplysmart\Admiro\Enums\LegalDocumentType;
 use Simplysmart\Admiro\Panel\Http\AdminContext;
 
 /**
- * Kroki onboardingu strefy administratorów w kolejności wykonywania (pulpit i kreator `onboarding.show`). Krok jest
+ * Zadania ustawień strefy administratorów w kolejności wykonywania (pulpit i obszar ustawień: przegląd `settings.index`,
+ * zadanie `settings.show`, a zadania z własnym kontrolerem — wizardRoute()). Krok jest
  * zrobiony, gdy zapisano wszystkie jego kamienie milowe (milestones(), Panel\Onboarding\OnboardingProgress) — krok
  * „Instalacja systemu i konto hero” jest zrobiony od początku, „Języki” oznacza zatwierdzenie w kreatorze, pozostałe Panel\Onboarding\RecordOnboardingProgress po akcji
  * administratora w panelu. Teksty: `admiro::dashboard.onboarding_<value>_title|lead`.
@@ -34,10 +35,10 @@ enum OnboardingStep: string
      * Kroki zamykane samym wejściem w kreator (OnboardingController::show()); dziennik zdarzeń zamyka też otwarcie jego
      * strony (Panel\Http\AuditLogPage).
      */
-    public const array CLOSED_ON_OPENING = [self::Administrators, self::Taxes, self::Units, self::Organizations];
+    public const array CLOSED_ON_OPENING = [self::Administrators, self::Taxes, self::Units, self::UnitTypes, self::Organizations, self::DictionaryUpdates];
 
     /**
-     * Kroki wykonywane w samym kreatorze (trasa onboarding.show z parametrem kroku).
+     * Kroki wykonywane w samym kreatorze (trasa settings.show z parametrem kroku).
      */
     public const array IN_WIZARD = [self::Administrators, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Units, self::Audit, self::Organizations];
 
@@ -55,11 +56,22 @@ enum OnboardingStep: string
     case Taxes = 'taxes';
     /** Jednostki miar włączonych krajów (słownik `locale_measure_units`), zaraz po stawkach podatkowych. */
     case Units = 'units';
+    /** Typy jednostek organizacji (Models\OrganizationUnitType, UnitTypeController w kreatorze). */
+    case UnitTypes = 'unit-types';
     /** Dziennik zdarzeń: w kreatorze zaraz po stawkach podatkowych (dawne miejsce „Ustawień regionalnych”). */
     case Audit = 'audit';
     case Organizations = 'organizations';
     case Owners = 'owners';
     case Legal = 'legal';
+    /** Prośby stref o aktualizację słowników (DictionaryUpdateController w kreatorze). */
+    case DictionaryUpdates = 'dictionary-updates';
+
+    /** Zadania ustawień renderowane przez własny kontroler w kreatorze (WizardPage): zadanie → nazwa trasy. */
+    public const array OWN_ROUTES = [
+        'unit-types' => 'unit-types.index',
+        'legal' => 'legal-documents.index',
+        'dictionary-updates' => 'dictionary-updates.index',
+    ];
 
     /**
      * Kroki w kolejności wykonywania, do których administrator ma uprawnienie (pulpit i kreator onboardingu).
@@ -68,7 +80,7 @@ enum OnboardingStep: string
      */
     public static function permittedFor(AdminContext $context): array
     {
-        return array_values(array_filter(self::cases(), static fn(self $step): bool => $context->can($step->permission())));
+        return array_values(array_filter(self::cases(), static fn(self $step): bool => $context->can($step->viewPermission())));
     }
 
     /**
@@ -77,11 +89,39 @@ enum OnboardingStep: string
     public function permission(): Permission
     {
         return match ($this) {
-            self::Installation, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Units, self::Legal => Permission::SettingsManage,
+            self::Installation, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Units, self::UnitTypes, self::Legal, self::DictionaryUpdates => Permission::SettingsManage,
             self::Organizations => Permission::OrganizationsManage,
             self::Owners => Permission::OwnersAssign,
             self::Administrators => Permission::UsersManage,
             self::Audit => Permission::AuditView,
+        };
+    }
+
+    /**
+     * Uprawnienie do oglądania zadania w obszarze ustawień: zadania ustawień (słowniki, kursy, święta, podatki, jednostki,
+     * typy jednostek, dokumenty prawne, aktualizacje słowników) widzi też `settings.view` — tylko do odczytu; zmiany,
+     * potwierdzenie i zapis postępu wymagają permission().
+     */
+    public function viewPermission(): Permission
+    {
+        return match ($this) {
+            self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Units, self::UnitTypes, self::Legal, self::DictionaryUpdates => Permission::SettingsView,
+            default => $this->permission(),
+        };
+    }
+
+    /**
+     * Adres zadania w obszarze ustawień (lista zadań kreatora): zadania z własnym kontrolerem (OWN_ROUTES) mają swoją
+     * trasę, pozostałe — settings.show z parametrem kroku.
+     *
+     * @return array{0: string, 1: array<string, string>}
+     */
+    public function wizardRoute(): array
+    {
+        return match ($this) {
+            self::UnitTypes, self::DictionaryUpdates => [self::OWN_ROUTES[$this->value], []],
+            self::Legal => [self::OWN_ROUTES[$this->value], ['document' => LegalDocumentType::Cookies->value]],
+            default => ['settings.show', ['step' => $this->value]],
         };
     }
 
@@ -93,8 +133,8 @@ enum OnboardingStep: string
     {
         return match ($this) {
             self::Installation => 'dashboard',
-            self::Administrators, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Units, self::Audit, self::Organizations => 'onboarding.show',
-            self::Legal => 'legal-documents.index',
+            self::Administrators, self::Languages, self::Countries, self::Currencies, self::Calendar, self::Taxes, self::Units, self::Audit, self::Organizations => 'settings.show',
+            self::UnitTypes, self::Legal, self::DictionaryUpdates => self::OWN_ROUTES[$this->value],
             self::Owners => 'owners.create',
         };
     }
@@ -121,6 +161,8 @@ enum OnboardingStep: string
             self::Calendar => 'calendar',
             self::Taxes => 'invoice',
             self::Units => 'ruler',
+            self::UnitTypes => 'sitemap',
+            self::DictionaryUpdates => 'refresh',
             self::Organizations => 'building',
             self::Administrators => 'id-card',
             self::Owners => 'user-plus',

@@ -10,7 +10,7 @@
     @else
         <x-admiro::checklist.card
             class="ss-onboarding-card--compact"
-            :href="route('admiro.onboarding.index')"
+            :href="route('admiro.settings.index')"
             :eyebrow="text('admiro::dashboard.onboarding_title')"
             :title="text('admiro::dashboard.onboarding_card_title')"
             :complete-title="text('admiro::dashboard.onboarding_card_complete_title')"

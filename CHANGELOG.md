@@ -6,6 +6,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Added
 
+- Zadania obszaru ustawień „Typy jednostek” i „Aktualizacje słowników” (zamykane pierwszym wejściem) oraz zakładki „Kursy walut” i „Kurs ręczny” w zadaniu „Waluty” i „Nowy dzień wolny” w „Kalendarzu i świętach”; `Panel\Onboarding\WizardPage` — wspólne dane strony zadania dla kontrolerów zadań z własną trasą (`OnboardingStep::OWN_ROUTES`), `OnboardingStep::viewPermission()` (zadania ustawień widzi `settings.view`, tylko do odczytu) i `wizardRoute()`.
 - Slot `toolbar` karty `x-admiro::folder-card`: pas przycisków nad treścią na tylnej warstwie teczki (`.ss-folder__toolbar`).
 - Podstawowy kontener stron konta `x-admiro::account.panel` (ikona z dropdownem informacji — slot `info` —, tytuł, wyszukiwarka z szybkimi akcjami): profil z dropdownem „Ostatnie zmiany” i strona bezpieczeństwa z wyszukiwarką historii konta (`q`, `AccountHistory::recent()` z frazą; z frazą wybrana jest zakładka „Historia”).
 - Zakładka „Wiki” teczek jako komponenty Core `x-admiro::folder-wiki-tab` i `x-admiro::folder-wiki` (partiale kreatora `panel/onboarding/wiki-tab` i `wiki-folder` z nich korzystają); na stronie bezpieczeństwa na końcu zakładek zamiast tekstów na paskach i w arkuszach, z osobnymi wpisami słownika wiki: zasady logowania, PIN, adres awaryjny, zaufane urządzenie, wylogowanie ze wszystkich urządzeń i historia konta (także na stronie wiki konta i w wyszukiwaniu `wiki:`).
@@ -54,6 +55,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Removed
 
+- Osobne strony panelu: ustawienia systemu (`settings.show`/`settings.update` — kraj, waluta i języki są w zadaniu „Język i tłumaczenia”), słowniki (`dictionaries.index`), stawki VAT (`tax-rates.index`), kursy walut (`exchange-rates.index`) i święta (`holidays.index`) wraz z widokami i nieużywanymi tekstami; stare adresy `/onboarding…`, `/exchange-rates`, `/holidays`, `/dictionaries/…`, `/tax-rates/…`, `/unit-types`, `/legal-documents/…`, `/dictionary-updates` zwracają 404.
 - Mapa aplikacji w stopce layoutu Workspace (z pozycją „Mapa aplikacji” w menu konta, `NavigationItem::SITEMAP_ANCHOR`, stylami `.ss-workspace-footer__sitemap` i rozsuwaniem w `js/app-shell.js`) oraz odnośniki prawne w tej stopce; strony z `Contracts\ZoneSitemap::sitemap()` zostają w wyszukiwarce.
 
 ### Fixed
@@ -92,6 +94,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Changed
 
+- Onboarding i ustawienia panelu to jeden obszar ustawień pod `/{kontekst}/settings`: przegląd zadań `settings.index`, zadanie `settings.show` (`settings/{krok}`), dokumenty prawne `settings/legal/{dokument}`, typy jednostek `settings/unit-types`, aktualizacje słowników `settings/dictionary-updates`, a akcje słowników, kursów, świąt i stawek VAT pod `settings/…`; trasy `onboarding.*` nazywają się teraz `settings.*`; akcje wracają zawsze do zadania (zakładka z pola `folder`).
 - Dashboard nie jest wynikiem wyszukiwania stron panelu; strony konta (Mój profil, Bezpieczeństwo, Personalizacja) są tylko w menu konta w stopce.
 - Karta Onboardingu na dashboardzie admiro jest mniejsza i dopasowana do tekstów (`.ss-onboarding-card--compact`, wariant `x-admiro::checklist.card`).
 - Mniejszy awatar konta w stopce layoutów (rozmiar `sm`).

@@ -13,10 +13,8 @@ declare(strict_types=1);
 
 namespace Simplysmart\Admiro\Panel\Http\Controllers;
 
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Redirector;
-use Simplysmart\Admiro\Panel\Enums\Permission;
 use Simplysmart\Admiro\Panel\Http\AdminAudit;
 use Simplysmart\Admiro\Panel\Http\AdminContext;
 use Simplysmart\Admiro\Database\ColumnNames;
@@ -27,8 +25,8 @@ use Simplysmart\Admiro\Queries\Dictionaries\DictionaryList;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * Słowniki krajów, języków i walut (`settings.view`) z włączaniem i wyłączaniem wpisów (`settings.manage`; po zmianie
- * powrót na stronę, z której przyszła — słownik albo kreator onboardingu); wpisu domyślnego ani języka interfejsu nie
+ * Włączanie i wyłączanie wpisów słowników krajów, języków i walut (`settings.manage`) z zadań obszaru ustawień; po
+ * zmianie powrót na stronę, z której przyszła (bez niej — zadanie słownika). Wpisu domyślnego ani języka interfejsu nie
  * da się wyłączyć.
  */
 final readonly class DictionaryController
@@ -39,25 +37,12 @@ final readonly class DictionaryController
         private Redirector $redirect,
     ) {}
 
-    public function index(string $dictionary): View
-    {
-        $kind = Dictionary::tryFrom($dictionary) ?? throw new NotFoundHttpException();
-
-        return view('admiro::panel.dictionaries.index', [
-            'dictionary' => $kind,
-            'dictionaries' => Dictionary::cases(),
-            'entries' => $this->dictionaries->entries($kind),
-            'codeColumn' => $kind->model()::codeColumn(),
-            'canManage' => $this->context->can(Permission::SettingsManage),
-        ]);
-    }
-
     public function toggle(string $dictionary, string $code, DictionaryManagement $management, AdminAudit $audit): RedirectResponse
     {
         $kind = Dictionary::tryFrom($dictionary) ?? throw new NotFoundHttpException();
         $entry = $this->dictionaries->find($kind, $code) ?? throw new NotFoundHttpException();
         $active = $entry->getAttribute(ColumnNames::IS_ACTIVE) !== true;
-        $back = $this->redirect->back(fallback: route($this->context->zone()->routeName('dictionaries.index'), ['dictionary' => $kind->value]));
+        $back = $this->redirect->back(fallback: route($this->context->zone()->routeName('settings.show'), ['step' => $kind->value]));
 
         try {
             $management->setActive($entry, $active);

@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace Simplysmart\Admiro\Panel\Http\Controllers;
 
+use Simplysmart\Admiro\Panel\Http\AdmiroNavigation;
+use Simplysmart\Admiro\Panel\Onboarding\WizardPage;
+use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Redirector;
@@ -29,7 +32,8 @@ use Simplysmart\Admiro\Queries\DictionaryUpdates\DictionaryUpdateRequestList;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * Prośby stref o aktualizację słowników (`settings.view`): lista z prośbami czekającymi na górze — słownik, strefa
+ * Zadanie „Aktualizacje słowników” obszaru ustawień (`settings.view`, w kreatorze przez Panel\Onboarding\WizardPage): prośby
+ * stref o aktualizację słowników — lista z prośbami czekającymi na górze — słownik, strefa
  * i organizacja proszącego, data, stan i wynik — oraz zarejestrowane słowniki; zatwierdzenie (zadanie aktualizacji
  * w kolejce) albo odrzucenie (`settings.manage`, w dzienniku zdarzeń).
  */
@@ -43,12 +47,14 @@ final readonly class DictionaryUpdateController
         private Redirector $redirect,
     ) {}
 
-    public function index(DictionaryUpdaters $updaters): View
+    public function index(DictionaryUpdaters $updaters, WizardPage $wizard, AdmiroNavigation $navigation): View
     {
         $requests = $this->requests->recent();
         $organizationIds = array_values(array_unique(array_filter($requests->pluck('organization_id')->all(), is_int(...))));
 
-        return view('admiro::panel.dictionary-updates.index', [
+        return view('admiro::panel.onboarding.show', [
+            ...$wizard->data(OnboardingStep::DictionaryUpdates, $navigation),
+            'embed' => 'admiro::panel.dictionary-updates.body',
             'requests' => $requests,
             'organizations' => Organization::query()->whereIn('id', $organizationIds)->pluck('name', 'id')->all(),
             'dictionaries' => $updaters->all(),

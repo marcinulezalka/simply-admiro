@@ -39,13 +39,13 @@
     </dl>
     <span class="ss-onboarding-languages__side">
         @if ($canManage)
-            <a class="ss-button ss-button--sm" href="{{ route($zone . 'onboarding.translations', ['code' => $language->code]) }}" download title="{{ text('admiro::dashboard.onboarding_translations_hint', ['name' => $language->translatedName()]) }}"><x-admiro::icon name="languages" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_translations_download') }} <span class="ss-badge" title="{{ text('admiro::dashboard.onboarding_translations_percent_hint') }}">{{ local_number($percent, floor($percent) === $percent ? 0 : 1) }}%</span></a>
+            <a class="ss-button ss-button--sm" href="{{ route($zone . 'settings.translations', ['code' => $language->code]) }}" download title="{{ text('admiro::dashboard.onboarding_translations_hint', ['name' => $language->translatedName()]) }}"><x-admiro::icon name="languages" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_translations_download') }} <span class="ss-badge" title="{{ text('admiro::dashboard.onboarding_translations_percent_hint') }}">{{ local_number($percent, floor($percent) === $percent ? 0 : 1) }}%</span></a>
         @endif
         @if ($proposed && $language->is_default)
             <span class="ss-badge ss-badge--outline ss-badge--warning" title="{{ text('admiro::dashboard.onboarding_regional_proposed_hint') }}">{{ text('admiro::dashboard.onboarding_regional_proposed') }}</span>
         @endif
         @if ($canSave)
-            <form method="POST" action="{{ route($zone . 'onboarding.regional') }}">
+            <form method="POST" action="{{ route($zone . 'settings.regional') }}">
                 @csrf
                 <input type="hidden" name="language" value="{{ $language->code }}">
                 <button class="ss-button ss-button--primary ss-button--sm" type="submit"><x-admiro::icon name="check" class="ss-button__icon" />{{ text('admiro::dashboard.onboarding_regional_save') }}</button>

@@ -13,6 +13,10 @@ declare(strict_types=1);
 
 namespace Simplysmart\Admiro\Panel\Http\Controllers;
 
+use Simplysmart\Admiro\Models\Dictionaries\Currency;
+use Simplysmart\Admiro\Queries\Dictionaries\LocalizationChoices;
+use Simplysmart\Admiro\Queries\Dictionaries\ExchangeRatesOn;
+use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
@@ -49,6 +53,7 @@ use Simplysmart\Admiro\Panel\Onboarding\DictionarySteps;
 use Simplysmart\Admiro\Panel\Onboarding\RateChart;
 use Simplysmart\Admiro\Panel\Onboarding\InstallationGuide;
 use Simplysmart\Admiro\Panel\Onboarding\OnboardingProgress;
+use Simplysmart\Admiro\Panel\Onboarding\WizardPage;
 use Simplysmart\Admiro\Panel\Onboarding\RegionalSettingsSummary;
 use Simplysmart\Admiro\Panel\Search\AdmiroSearch;
 use Simplysmart\Admiro\Queries\Dictionaries\DictionaryList;
@@ -102,6 +107,20 @@ final readonly class OnboardingController
      */
     public const string HOLIDAYS_FOLDER = 'holidays-sync';
 
+    /** Wartość FOLDER dla zakładki „Nowy dzień wolny” zadania „Kalendarz i święta” (powrót po dodaniu dnia wolnego). */
+    public const string HOLIDAY_ADD_FOLDER = 'holiday-add';
+
+    /**
+     * Wartości FOLDER dla zakładek „Kursy walut” (lista z filtrem waluty i okresu, usuwanie kursów ręcznych) i „Nowy
+     * kurs” zadania „Waluty”.
+     */
+    public const string RATES_LIST_FOLDER = 'rates-list';
+
+    public const string RATE_ADD_FOLDER = 'rate-add';
+
+    /** Kursy na stronie listy w zakładce „Kursy walut”. */
+    private const int RATES_PER_PAGE = 50;
+
     /**
      * Wartości FOLDER dla zakładek „Stawki VAT” i „Nowa stawka” zadania „Stawki podatkowe” (powrót po zakończeniu
      * albo dodaniu stawki).
@@ -120,31 +139,24 @@ final readonly class OnboardingController
         private AdminContext $context,
         private OnboardingProgress $progress,
         private Redirector $redirect,
+        private WizardPage $wizard,
     ) {}
 
     public function index(): View
     {
-        return view('admiro::panel.onboarding.index', ['onboarding' => $this->progress->checklist($this->steps())]);
+        return view('admiro::panel.onboarding.index', ['onboarding' => $this->progress->checklist($this->wizard->steps())]);
     }
 
-    public function show(Request $request, string $step, DictionaryList $dictionaries, DictionarySearch $search, InstallationGuide $guide, OrganizationList $organizations, OrganizationAssignments $assignments, OrganizationBadges $badges, AdmiroNavigation $navigation, RegionalSettingsSummary $regional, LocaleRouting $routing, ZoneAccounts $accounts, ZoneRoleNames $roleNames, DictionarySteps $dictionarySteps, TranslationTemplate $template, DefaultEntries $defaults, RateChart $rateChart, AuditLogPage $auditPage): View
+    public function show(Request $request, string $step, DictionaryList $dictionaries, DictionarySearch $search, InstallationGuide $guide, OrganizationList $organizations, OrganizationAssignments $assignments, OrganizationBadges $badges, AdmiroNavigation $navigation, RegionalSettingsSummary $regional, LocaleRouting $routing, ZoneAccounts $accounts, ZoneRoleNames $roleNames, DictionarySteps $dictionarySteps, TranslationTemplate $template, DefaultEntries $defaults, RateChart $rateChart, AuditLogPage $auditPage, ExchangeRatesOn $exchangeRates, LocalizationChoices $choices): View
     {
-        $steps = $this->steps();
-        $current = $this->step($step, $steps);
+        $current = $this->wizard->step($step);
 
-        if (in_array($current, OnboardingStep::CLOSED_ON_OPENING, true)) {
-            $this->progress->mark($current->value);
+        if (array_key_exists($current->value, OnboardingStep::OWN_ROUTES)) {
+            throw new NotFoundHttpException();
         }
 
         $audit = $current === OnboardingStep::Audit ? $auditPage->data($request) : [];
-
-        $data = [
-            'wizardActions' => $navigation->wizardActions($current),
-            'checklist' => $this->progress->checklist($steps),
-            ...$audit,
-            'current' => $current,
-            'next' => $current->next($steps),
-        ];
+        $data = [...$this->wizard->data($current, $navigation), ...$audit];
 
         if ($current === OnboardingStep::Installation) {
             $data['installationGuide'] = $guide->stages();
@@ -213,7 +225,17 @@ final readonly class OnboardingController
             }
 
             if ($current === OnboardingStep::Currencies) {
+                $rateCode = $request->string('currency')->toString();
+                $rateCurrency = $rateCode === '' ? null : $choices->currency($rateCode);
+                $rateFrom = $this->date($request->string('from')->toString());
+                $rateTo = $this->date($request->string('to')->toString());
                 $data += [
+                    'rateList' => $exchangeRates->page($rateCurrency, $rateFrom, $rateTo, self::RATES_PER_PAGE),
+                    'rateCurrencies' => $choices->currencies()->reject(static fn(Currency $entry): bool => $entry->alpha_code_3 === ExchangeRatesOn::BASE_CURRENCY),
+                    'rateCurrency' => $rateCurrency,
+                    'rateFrom' => $rateFrom?->toDateString() ?? '',
+                    'rateTo' => $rateTo?->toDateString() ?? '',
+                    'rateListChosen' => $request->hasAny(['currency', 'from', 'to', 'page']),
                     'rateChart' => $rateChart->build(RatePeriod::fromQuery($request->string('period')->toString())),
                     'ratePeriodChosen' => $request->filled('period') || $request->filled(self::RATES_VIEW),
                     'rateView' => $request->query(self::RATES_VIEW) === self::RATES_VIEW_DATA ? self::RATES_VIEW_DATA : self::RATES_VIEW_CHART,
@@ -294,7 +316,7 @@ final readonly class OnboardingController
         $validated = $request->validate(['language' => ['required', 'string', Rule::in($routing->enabled())]]);
         $language = Language::query()->where(Language::CODE, $validated['language'])->first() ?? throw new NotFoundHttpException();
         ['country' => $country, 'currency' => $currency] = $regional->forLanguage($language);
-        $back = $this->redirect->route($this->context->zone()->routeName('onboarding.show'), ['step' => OnboardingStep::Languages->value]);
+        $back = $this->redirect->route($this->context->zone()->routeName('settings.show'), ['step' => OnboardingStep::Languages->value]);
 
         if ($country === null || $currency === null) {
             return $back->withErrors(['regional' => text('admiro::dashboard.onboarding_regional_unknown')]);
@@ -369,7 +391,7 @@ final readonly class OnboardingController
             'files.*' => ['required', 'file', 'extensions:json', 'max:' . TranslationImport::MAX_KILOBYTES],
         ]);
         $source = $defaults->language()->code ?? config()->string('app.locale');
-        $back = $this->redirect->route($this->context->zone()->routeName('onboarding.show'), ['step' => OnboardingStep::Languages->value])->with(self::FOLDER, self::TRANSLATIONS_FOLDER);
+        $back = $this->redirect->route($this->context->zone()->routeName('settings.show'), ['step' => OnboardingStep::Languages->value])->with(self::FOLDER, self::TRANSLATIONS_FOLDER);
         $documents = [];
 
         $files = $request->file('files');
@@ -404,10 +426,10 @@ final readonly class OnboardingController
 
     public function confirm(string $step, AdminAudit $audit): RedirectResponse
     {
-        $steps = $this->steps();
-        $current = $this->step($step, $steps);
+        $steps = $this->wizard->steps();
+        $current = $this->wizard->step($step);
 
-        if ($current !== OnboardingStep::Languages) {
+        if ($current !== OnboardingStep::Languages || ! $this->context->can($current->permission())) {
             throw new NotFoundHttpException();
         }
 
@@ -416,9 +438,14 @@ final readonly class OnboardingController
         $zone = $this->context->zone();
         $target = $next === null
             ? $this->redirect->route($zone->routeName('dashboard'))
-            : $this->redirect->route($zone->routeName('onboarding.show'), ['step' => $next->value]);
+            : $this->redirect->route($zone->routeName('settings.show'), ['step' => $next->value]);
 
         return $target->with('status', text('admiro::dashboard.onboarding_confirmed', ['name' => text('admiro::dashboard.onboarding_' . $current->value . '_title')]));
+    }
+
+    private function date(string $value): ?CarbonImmutable
+    {
+        return preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) === 1 ? CarbonImmutable::parse($value)->startOfDay() : null;
     }
 
     /**
@@ -444,25 +471,5 @@ final readonly class OnboardingController
         $chosen = in_array($layout, self::LAYOUTS, true);
 
         return ['view' => $view, 'layout' => $chosen ? $layout : ($view === self::HIDDEN_LANGUAGES ? 'grid' : 'list'), 'chosen' => $chosen];
-    }
-
-    /**
-     * @return list<OnboardingStep>
-     */
-    private function steps(): array
-    {
-        return OnboardingStep::permittedFor($this->context);
-    }
-
-    /**
-     * @param list<OnboardingStep> $steps
-     *
-     * @throws NotFoundHttpException Gdy krok jest nieznany albo poza uprawnieniami.
-     */
-    private function step(string $value, array $steps): OnboardingStep
-    {
-        $step = OnboardingStep::tryFrom($value);
-
-        return $step !== null && in_array($step, $steps, true) ? $step : throw new NotFoundHttpException();
     }
 }

@@ -76,11 +76,12 @@ komendą `php artisan admiro:permissions:sync`. Strefa działa w organizacji ope
 | Organizacje (firmy i oddziały) i ich członkowie we wszystkich strefach | `admiro.organizations.index`, `admiro.organizations.members` | `organizations.view` |
 | Zakładanie, zmiany, włączanie i wyłączanie organizacji, usuwanie członków | `admiro.organizations.*` | `organizations.manage` |
 | Założenie właściciela strefy (strefy z `ZoneOwnerProvisioner`) | `admiro.owners.create`, `admiro.owners.store` | `owners.assign` |
-| Administratorzy i ich role (zadanie „Profile i uprawnienia” kreatora) | `admiro.onboarding.show` (`step=administrators`), `admiro.administrators.roles.*` | `users.manage` |
+| Administratorzy i ich role (zadanie „Profile i uprawnienia” obszaru ustawień) | `admiro.settings.show` (`step=administrators`), `admiro.administrators.roles.*` | `users.manage` |
 | Dziennik zdarzeń z filtrami (strefa, zdarzenie, daty) | `admiro.audit.index` | `audit.view` |
-| Ustawienia: kraj, język i waluta domyślne, języki interfejsu (w granicach `APP_LOCALES`) | `admiro.settings.show` / `admiro.settings.update` | `settings.view` / `settings.manage` |
-| Słowniki krajów, języków i walut (włączanie i wyłączanie wpisów) | `admiro.dictionaries.index` / `admiro.dictionaries.toggle` | `settings.view` / `settings.manage` |
-| Stawki VAT kraju (nowa stawka od daty, zakończenie stawki) | `admiro.tax-rates.index` / `admiro.tax-rates.store`, `admiro.tax-rates.end` | `settings.view` / `settings.manage` |
+| Obszar ustawień (dawny onboarding): przegląd zadań i zadanie | `admiro.settings.index` (`/settings`), `admiro.settings.show` (`/settings/{krok}`) | `settings.view` (zadania ustawień) / uprawnienie zadania |
+| Języki, ustawienia regionalne i tłumaczenia (zadanie „Język i tłumaczenia”) | `admiro.settings.show` (`step=languages`), `admiro.settings.regional`, `admiro.settings.translations.*` | `settings.view` / `settings.manage` |
+| Kraje, waluty z kursami, kalendarz i święta, stawki VAT, jednostki miar (zadania) | `admiro.settings.show` + akcje `admiro.dictionaries.toggle`, `admiro.exchange-rates.*`, `admiro.holidays.*`, `admiro.tax-rates.*` (pod `/settings/…`) | `settings.view` / `settings.manage` |
+| Typy jednostek, dokumenty prawne, aktualizacje słowników (zadania z własnym kontrolerem) | `admiro.unit-types.*`, `admiro.legal-documents.*`, `admiro.dictionary-updates.*` (`/settings/unit-types`, `/settings/legal/{dokument}`, `/settings/dictionary-updates`) | `settings.view` / `settings.manage` |
 
 - Organizacji operatora nie da się wyłączyć ani przenieść, a drzewo organizacji nie dopuszcza cykli.
 - Konto innego administratora (także usunięcie go z organizacji operatora) zmienia tylko ten, kto ma `users.manage` i wszystkie jego uprawnienia; roli nie nada się szerszej niż własne uprawnienia (np. `owner` nie nada `hero`). Własnego konta i własnych ról nie zmienia się w panelu.

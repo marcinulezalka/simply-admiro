@@ -68,7 +68,7 @@ final readonly class AdministratorController
     private function change(string $token, string $role, bool $assign): RedirectResponse
     {
         $target = $this->managed->account($this->context->zone(), $token);
-        $back = $this->redirect->back(fallback: route($this->context->zone()->routeName('onboarding.show'), ['step' => OnboardingStep::Administrators->value]));
+        $back = $this->redirect->back(fallback: route($this->context->zone()->routeName('settings.show'), ['step' => OnboardingStep::Administrators->value]));
         $admin = $this->context->admin();
 
         if ($target->is($admin)) {

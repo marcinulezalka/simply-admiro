@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace Simplysmart\Admiro\Panel\Http\Controllers;
 
+use Simplysmart\Admiro\Panel\Http\AdmiroNavigation;
+use Simplysmart\Admiro\Panel\Onboarding\WizardPage;
+use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,7 +31,8 @@ use Simplysmart\Admiro\Queries\Cookies\ConsentCounts;
 use Simplysmart\Admiro\Queries\Legal\LegalDocumentVersions;
 
 /**
- * Dokumenty prawne Core (`settings.view`; polityka cookies, polityka prywatności, klauzula RODO — dokument z adresu,
+ * Zadanie „Dokumenty prawne” obszaru ustawień (`settings.view`, w kreatorze przez Panel\Onboarding\WizardPage, z zakładkami
+ * dokumentów; polityka cookies, polityka prywatności, klauzula RODO — dokument z adresu,
  * nieznany → 404): szkic z tytułem i treścią Markdown w każdym języku interfejsu i opublikowane wersje, przy polityce
  * cookies także liczba zgód według decyzji z ostatnich dni; zapis szkicu i publikacja nowej wersji
  * (`settings.manage`, w dzienniku zdarzeń; nowa wersja polityki cookies wymaga ponownej zgody odwiedzających).
@@ -47,12 +51,14 @@ final readonly class LegalDocumentController
         private Redirector $redirect,
     ) {}
 
-    public function index(LegalDocumentType $document, ConsentCounts $consents): View
+    public function index(LegalDocumentType $document, ConsentCounts $consents, WizardPage $wizard, AdmiroNavigation $navigation): View
     {
         $draft = $this->versions->draft($document);
         $isCookiePolicy = $document === LegalDocumentType::Cookies;
 
-        return view('admiro::panel.legal-documents.index', [
+        return view('admiro::panel.onboarding.show', [
+            ...$wizard->data(OnboardingStep::Legal, $navigation),
+            'embed' => 'admiro::panel.legal-documents.body',
             'document' => $document,
             'draft' => $draft ?? $this->versions->current($document),
             'isDraft' => $draft !== null,

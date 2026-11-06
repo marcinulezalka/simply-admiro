@@ -24,7 +24,6 @@ use Simplysmart\Admiro\Panel\Http\Controllers\HolidayController;
 use Simplysmart\Admiro\Panel\Http\Controllers\LegalDocumentController;
 use Simplysmart\Admiro\Panel\Http\Controllers\TaxRateController;
 use Simplysmart\Admiro\Panel\Http\Controllers\UnitTypeController;
-use Simplysmart\Admiro\Panel\Http\Controllers\SettingsController;
 use Simplysmart\Admiro\Panel\Http\Controllers\OrganizationBrandController;
 use Simplysmart\Admiro\Panel\Http\Controllers\OrganizationController;
 use Simplysmart\Admiro\Panel\Http\Controllers\OrganizationMemberController;
@@ -79,34 +78,27 @@ Route::middleware(ZonePermission::middleware(Permission::OrganizationsView))->gr
 
 Route::get('audit', AuditController::class)->middleware(ZonePermission::middleware(Permission::AuditView))->name('audit.index');
 
-Route::get('settings', [SettingsController::class, 'show'])->middleware(ZonePermission::middleware(Permission::SettingsView))->name('settings.show');
-Route::put('settings', [SettingsController::class, 'update'])->middleware([ZonePermission::middleware(Permission::SettingsManage), 'throttle:admiro.sign-in'])->name('settings.update');
-
 Route::middleware(ZonePermission::middleware(Permission::SettingsView))->group(static function (): void {
-    Route::get('dictionaries/{dictionary}', [DictionaryController::class, 'index'])->name('dictionaries.index');
-    Route::get('tax-rates/{country}', [TaxRateController::class, 'index'])->name('tax-rates.index');
-    Route::get('exchange-rates', [ExchangeRateController::class, 'index'])->name('exchange-rates.index');
-    Route::get('legal-documents/{document}', [LegalDocumentController::class, 'index'])->name('legal-documents.index');
-    Route::get('holidays', [HolidayController::class, 'index'])->name('holidays.index');
-    Route::get('unit-types', [UnitTypeController::class, 'index'])->name('unit-types.index');
-    Route::get('dictionary-updates', [DictionaryUpdateController::class, 'index'])->name('dictionary-updates.index');
+    Route::get('settings/legal/{document}', [LegalDocumentController::class, 'index'])->name('legal-documents.index');
+    Route::get('settings/unit-types', [UnitTypeController::class, 'index'])->name('unit-types.index');
+    Route::get('settings/dictionary-updates', [DictionaryUpdateController::class, 'index'])->name('dictionary-updates.index');
 });
 
 Route::middleware([ZonePermission::middleware(Permission::SettingsManage), 'throttle:admiro.sign-in'])->group(static function (): void {
-    Route::post('dictionaries/{dictionary}/{code}/toggle', [DictionaryController::class, 'toggle'])->name('dictionaries.toggle');
-    Route::post('dictionary-updates/{dictionaryRequest}/approve', [DictionaryUpdateController::class, 'approve'])->name('dictionary-updates.approve');
-    Route::post('dictionary-updates/{dictionaryRequest}/reject', [DictionaryUpdateController::class, 'reject'])->name('dictionary-updates.reject');
-    Route::post('tax-rates/{country}', [TaxRateController::class, 'store'])->name('tax-rates.store');
-    Route::put('tax-rates/{country}/{rate}', [TaxRateController::class, 'end'])->name('tax-rates.end');
-    Route::post('exchange-rates/sync', [ExchangeRateController::class, 'sync'])->name('exchange-rates.sync');
-    Route::post('exchange-rates', [ExchangeRateController::class, 'store'])->name('exchange-rates.store');
-    Route::delete('exchange-rates/{rate}', [ExchangeRateController::class, 'destroy'])->name('exchange-rates.destroy');
-    Route::put('legal-documents/{document}', [LegalDocumentController::class, 'update'])->name('legal-documents.update');
-    Route::post('legal-documents/{document}/publish', [LegalDocumentController::class, 'publish'])->name('legal-documents.publish');
-    Route::post('holidays/sync', [HolidayController::class, 'sync'])->name('holidays.sync');
-    Route::post('holidays', [HolidayController::class, 'store'])->name('holidays.store');
-    Route::delete('holidays/{country}/{holiday}', [HolidayController::class, 'destroy'])->name('holidays.destroy');
-    Route::post('unit-types', [UnitTypeController::class, 'store'])->name('unit-types.store');
-    Route::put('unit-types/{unitType}', [UnitTypeController::class, 'update'])->name('unit-types.update');
-    Route::post('unit-types/{unitType}/toggle', [UnitTypeController::class, 'toggle'])->name('unit-types.toggle');
+    Route::post('settings/dictionaries/{dictionary}/{code}/toggle', [DictionaryController::class, 'toggle'])->name('dictionaries.toggle');
+    Route::post('settings/dictionary-updates/{dictionaryRequest}/approve', [DictionaryUpdateController::class, 'approve'])->name('dictionary-updates.approve');
+    Route::post('settings/dictionary-updates/{dictionaryRequest}/reject', [DictionaryUpdateController::class, 'reject'])->name('dictionary-updates.reject');
+    Route::post('settings/taxes/{country}', [TaxRateController::class, 'store'])->where('country', '[A-Za-z]{2}')->name('tax-rates.store');
+    Route::put('settings/taxes/{country}/{rate}', [TaxRateController::class, 'end'])->where('country', '[A-Za-z]{2}')->name('tax-rates.end');
+    Route::post('settings/currencies/rates/sync', [ExchangeRateController::class, 'sync'])->name('exchange-rates.sync');
+    Route::post('settings/currencies/rates', [ExchangeRateController::class, 'store'])->name('exchange-rates.store');
+    Route::delete('settings/currencies/rates/{rate}', [ExchangeRateController::class, 'destroy'])->name('exchange-rates.destroy');
+    Route::put('settings/legal/{document}', [LegalDocumentController::class, 'update'])->name('legal-documents.update');
+    Route::post('settings/legal/{document}/publish', [LegalDocumentController::class, 'publish'])->name('legal-documents.publish');
+    Route::post('settings/calendar/holidays/sync', [HolidayController::class, 'sync'])->name('holidays.sync');
+    Route::post('settings/calendar/holidays', [HolidayController::class, 'store'])->name('holidays.store');
+    Route::delete('settings/calendar/holidays/{country}/{holiday}', [HolidayController::class, 'destroy'])->name('holidays.destroy');
+    Route::post('settings/unit-types', [UnitTypeController::class, 'store'])->name('unit-types.store');
+    Route::put('settings/unit-types/{unitType}', [UnitTypeController::class, 'update'])->name('unit-types.update');
+    Route::post('settings/unit-types/{unitType}/toggle', [UnitTypeController::class, 'toggle'])->name('unit-types.toggle');
 });

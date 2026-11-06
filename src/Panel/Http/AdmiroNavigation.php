@@ -53,6 +53,9 @@ use Simplysmart\Admiro\View\Notifications\NotificationPanel;
  */
 final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, ZoneShortcuts, ZoneNotifications
 {
+    /** Wzorzec trasy pozycji, która nigdy nie jest bieżąca (akcje „+” prowadzące do widoku zadania). */
+    private const string NEVER_CURRENT = 'never-current';
+
     /** Liczba ostatnich wpisów dziennika w panelu powiadomień. */
     public const int AUDIT_ITEMS = 5;
 
@@ -88,7 +91,7 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
             new NavigationGroup(text('admiro::navigation.groups.zones'), $this->items(
                 $this->itemIf(Permission::ZonesView, 'zones.index', 'admiro::admin.zones_title', 'zones', 'zones.*'),
                 $this->itemIf(Permission::OwnersAssign, 'owners.create', 'admiro::admin.owner_title', 'user-plus', 'owners.*'),
-                $this->itemIf(Permission::UsersManage, 'onboarding.show', 'admiro::admin.administrators_title', 'shield-check', 'administrators.*', ['step' => OnboardingStep::Administrators->value]),
+                $this->itemIf(Permission::UsersManage, 'settings.show', 'admiro::admin.administrators_title', 'shield-check', 'administrators.*', ['step' => OnboardingStep::Administrators->value]),
             )),
             new NavigationGroup(text('admiro::navigation.groups.organizations'), $this->items(
                 $this->itemIf(Permission::OrganizationsView, 'organizations.index', 'admiro::admin.organizations_title', 'building', 'organizations.*'),
@@ -97,19 +100,20 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
         ]);
     }
 
+    /**
+     * Obszar ustawień: przegląd zadań (`settings.index`, pierwsza pozycja — adres ustawień w menu konta i kalendarzu)
+     * i zadania ustawień w dwóch grupach — aplikacja (języki, dokumenty prawne, aktualizacje słowników) oraz słowniki
+     * i kalendarz; każde zadanie tylko z uprawnieniem do oglądania (OnboardingStep::viewPermission()).
+     */
     public function settings(): array
     {
         return $this->nonEmpty([
             new NavigationGroup(text('admiro::navigation.groups.application'), $this->items(
-                $this->itemIf(Permission::SettingsView, 'settings.show', 'admiro::admin.settings_title', 'settings', 'settings.*'),
-                ...array_map($this->legalDocumentItem(...), LegalDocumentType::cases()),
+                $this->itemIf(Permission::SettingsView, 'settings.index', 'admiro::navigation.system_settings', 'settings', 'settings.index'),
+                ...array_map($this->stepItem(...), [OnboardingStep::Languages, OnboardingStep::Legal, OnboardingStep::DictionaryUpdates]),
             )),
             new NavigationGroup(text('admiro::navigation.groups.dictionaries'), $this->items(
-                $this->itemIf(Permission::SettingsView, 'dictionaries.index', 'admiro::admin.dictionaries_title', 'dictionaries', 'dictionaries.*', ['dictionary' => 'countries']),
-                $this->itemIf(Permission::SettingsView, 'exchange-rates.index', 'admiro::admin.exchange_rates_title', 'credit-card', 'exchange-rates.*'),
-                $this->itemIf(Permission::SettingsView, 'holidays.index', 'admiro::admin.holidays_title', 'calendar', 'holidays.*'),
-                $this->itemIf(Permission::SettingsView, 'unit-types.index', 'admiro::admin.unit_types.title', 'sitemap', 'unit-types.*'),
-                $this->itemIf(Permission::SettingsView, 'dictionary-updates.index', 'admiro::admin.dictionary_updates.title', 'refresh', 'dictionary-updates.*'),
+                ...array_map($this->stepItem(...), [OnboardingStep::Countries, OnboardingStep::Currencies, OnboardingStep::Calendar, OnboardingStep::Taxes, OnboardingStep::Units, OnboardingStep::UnitTypes]),
             )),
         ]);
     }
@@ -130,8 +134,8 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
             scopes: $scopes,
             suggestUrl: route($zone->routeName('search.suggest')),
             actions: [...$this->organizationActions(), ...$this->items(
-                $this->itemIf(Permission::SettingsManage, 'exchange-rates.index', 'admiro::search.actions.exchange_rate', 'credit-card', 'exchange-rates.index'),
-                $this->itemIf(Permission::SettingsManage, 'holidays.index', 'admiro::search.actions.holiday', 'calendar', 'holidays.index'),
+                $this->tabItem(OnboardingStep::Currencies, 'admiro::search.actions.exchange_rate', 'credit-card', OnboardingController::RATE_ADD_FOLDER),
+                $this->tabItem(OnboardingStep::Calendar, 'admiro::search.actions.holiday', 'calendar', OnboardingController::HOLIDAY_ADD_FOLDER),
                 $this->itemIf(Permission::SettingsManage, 'legal-documents.index', 'admiro::search.actions.cookie_policy', LegalDocumentType::Cookies->icon(), 'legal-documents.index', ['document' => LegalDocumentType::Cookies->value]),
             )],
         );
@@ -164,24 +168,23 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
         return match ($step) {
             OnboardingStep::Organizations => $this->organizationActions(),
             OnboardingStep::Languages => $this->items(
-                $this->itemIf(Permission::SettingsManage, 'onboarding.show', 'admiro::search.actions.language', 'languages', 'dictionaries.*', ['step' => OnboardingStep::Languages->value, 'view' => OnboardingController::HIDDEN_LANGUAGES]),
-                $this->itemIf(Permission::SettingsManage, 'settings.show', 'admiro::search.actions.regional', 'locale', 'settings.*'),
+                $this->itemIf(Permission::SettingsManage, 'settings.show', 'admiro::search.actions.language', 'languages', self::NEVER_CURRENT, ['step' => OnboardingStep::Languages->value, 'view' => OnboardingController::HIDDEN_LANGUAGES]),
             ),
             OnboardingStep::Countries => $this->items(
-                $this->itemIf(Permission::SettingsManage, 'dictionaries.index', 'admiro::search.actions.country', 'flag', 'dictionaries.*', ['dictionary' => 'countries']),
-                $this->itemIf(Permission::SettingsManage, 'settings.show', 'admiro::search.actions.regional', 'locale', 'settings.*'),
+                $this->itemIf(Permission::SettingsManage, 'settings.show', 'admiro::search.actions.country', 'flag', self::NEVER_CURRENT, ['step' => OnboardingStep::Countries->value, 'view' => OnboardingController::HIDDEN_LANGUAGES]),
+                $this->itemIf(Permission::SettingsManage, 'settings.show', 'admiro::search.actions.regional', 'locale', self::NEVER_CURRENT, ['step' => OnboardingStep::Languages->value]),
             ),
             OnboardingStep::Currencies => $this->items(
-                $this->itemIf(Permission::SettingsManage, 'exchange-rates.index', 'admiro::search.actions.exchange_rate', 'credit-card', 'exchange-rates.*'),
-                $this->itemIf(Permission::SettingsManage, 'dictionaries.index', 'admiro::search.actions.currency', 'dictionaries', 'dictionaries.*', ['dictionary' => 'currencies']),
+                $this->tabItem(OnboardingStep::Currencies, 'admiro::search.actions.exchange_rate', 'credit-card', OnboardingController::RATE_ADD_FOLDER),
+                $this->itemIf(Permission::SettingsManage, 'settings.show', 'admiro::search.actions.currency', 'dictionaries', self::NEVER_CURRENT, ['step' => OnboardingStep::Currencies->value, 'view' => OnboardingController::HIDDEN_LANGUAGES]),
             ),
             OnboardingStep::Calendar => $this->items(
-                $this->itemIf(Permission::SettingsManage, 'holidays.index', 'admiro::search.actions.holiday', 'calendar', 'holidays.*'),
+                $this->tabItem(OnboardingStep::Calendar, 'admiro::search.actions.holiday', 'calendar', OnboardingController::HOLIDAY_ADD_FOLDER),
             ),
             OnboardingStep::Taxes => $country === null ? [] : $this->items(
-                $this->itemIf(Permission::SettingsManage, 'tax-rates.index', 'admiro::search.actions.tax_rate', 'invoice', 'tax-rates.*', ['country' => $country]),
+                $this->tabItem(OnboardingStep::Taxes, 'admiro::search.actions.tax_rate', 'invoice', OnboardingController::TAX_ADD_FOLDER, ['tax_country' => $country]),
             ),
-            OnboardingStep::Audit => $this->context->can(Permission::AuditView) ? $this->auditPage->periods($this->context->zone()->routeName('onboarding.show'), ['step' => OnboardingStep::Audit->value], ['from' => $this->request->string('from')->toString() ?: null, 'to' => $this->request->string('to')->toString() ?: null]) : [],
+            OnboardingStep::Audit => $this->context->can(Permission::AuditView) ? $this->auditPage->periods($this->context->zone()->routeName('settings.show'), ['step' => OnboardingStep::Audit->value], ['from' => $this->request->string('from')->toString() ?: null, 'to' => $this->request->string('to')->toString() ?: null]) : [],
             OnboardingStep::Administrators => $this->items(
                 $this->itemIf(Permission::OwnersAssign, 'owners.create', 'admiro::search.actions.owner', 'user-plus', 'owners.create'),
             ),
@@ -230,8 +233,8 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
     }
 
     /**
-     * Grupa „System”: status aplikacji (pulpit), ulubione, pulpit roboczy, onboarding, wiki (słownik pojęć),
-     * dziennik zdarzeń i ustawienia (na stronach ustawień menu boczne przełącza się na menu ustawień z powrotem). W liście
+     * Grupa „System”: status aplikacji (pulpit), ulubione, pulpit roboczy, wiki (słownik pojęć) i dziennik zdarzeń
+     * (ustawienia — przegląd zadań i zadania — są w settings()). W liście
      * stron (inSitemap) bez pulpitu.
      */
     private function startGroup(bool $inSitemap = false): NavigationGroup
@@ -240,10 +243,8 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
             $inSitemap ? null : $this->item('dashboard', 'admiro::navigation.status', 'home'),
             $this->item('favorites', 'admiro::navigation.favorites', 'heart'),
             $this->item('board', 'admiro::navigation.board', 'board'),
-            $this->itemIf(Permission::SettingsManage, 'onboarding.index', 'admiro::dashboard.onboarding_title', 'rocket', 'onboarding.*'),
             $this->item('wiki', 'admiro::navigation.wiki', 'help-circle'),
             $this->itemIf(Permission::AuditView, 'audit.index', 'admiro::admin.audit_title', 'history', 'audit.*'),
-            $this->itemIf(Permission::SettingsView, 'settings.show', 'admiro::navigation.system_settings', 'settings', 'settings.*'),
         ));
     }
 
@@ -268,19 +269,37 @@ final readonly class AdmiroNavigation implements ZoneNavigation, ZoneSitemap, Zo
     }
 
     /**
-     * Dokument prawny Core w ustawieniach (`settings.view`), aktywny tylko na stronie tego dokumentu.
+     * Zadanie obszaru ustawień (OnboardingStep::wizardRoute()) z uprawnieniem do oglądania; bieżące na jego stronie (dla
+     * zadań kreatora — przy tym samym parametrze kroku).
      */
-    private function legalDocumentItem(LegalDocumentType $document): ?NavigationItem
+    private function stepItem(OnboardingStep $step): ?NavigationItem
     {
-        if (! $this->context->can(Permission::SettingsView)) {
+        if (! $this->context->can($step->viewPermission())) {
             return null;
         }
 
         $zone = $this->context->zone();
-        $active = $this->request->routeIs($zone->routeName('legal-documents.*'))
-            && in_array($this->request->route('document'), [$document, $document->value], true);
+        [$route, $parameters] = $step->wizardRoute();
+        $current = $route === 'settings.show'
+            ? $this->request->routeIs($zone->routeName($route)) && $this->request->route('step') === $step->value
+            : $this->request->routeIs($zone->routeName($route));
 
-        return new NavigationItem($document->label(), route($zone->routeName('legal-documents.index'), ['document' => $document->value]), $document->icon(), $active);
+        return new NavigationItem(text('admiro::dashboard.onboarding_' . $step->value . '_title'), route($zone->routeName($route), $parameters), $step->icon(), $current);
+    }
+
+    /**
+     * Akcja otwierająca zakładkę zadania kreatora (kotwica `#ss-folder-<folder>`, js/tabs.js), tylko z uprawnieniem
+     * do zmian w zadaniu.
+     *
+     * @param array<string, string> $parameters
+     */
+    private function tabItem(OnboardingStep $step, string $label, string $icon, string $folder, array $parameters = []): ?NavigationItem
+    {
+        if (! $this->context->can($step->permission())) {
+            return null;
+        }
+
+        return new NavigationItem(text($label), route($this->context->zone()->routeName('settings.show'), ['step' => $step->value, ...$parameters]) . '#ss-folder-' . $folder, $icon);
     }
 
     /**

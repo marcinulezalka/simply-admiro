@@ -14,13 +14,11 @@ declare(strict_types=1);
 namespace Simplysmart\Admiro\Panel\Http\Controllers;
 
 use Carbon\CarbonImmutable;
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
 use Illuminate\Validation\Rule;
 use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
-use Simplysmart\Admiro\Panel\Enums\Permission;
 use Simplysmart\Admiro\Panel\Http\AdminAudit;
 use Simplysmart\Admiro\Panel\Http\AdminContext;
 use Simplysmart\Admiro\Enums\TaxRateType;
@@ -32,7 +30,8 @@ use Simplysmart\Admiro\Queries\Dictionaries\DictionaryList;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * Stawki VAT kraju (`settings.view`): historia stawek, nowa stawka od daty i zakończenie stawki (`settings.manage`).
+ * Akcje stawek VAT kraju z zadania „Stawki podatkowe” obszaru ustawień (`settings.manage`): nowa stawka od daty
+ * i zakończenie stawki; historię stawek pokazuje zakładka zadania.
  */
 final readonly class TaxRateController
 {
@@ -41,18 +40,6 @@ final readonly class TaxRateController
         private AdminContext $context,
         private Redirector $redirect,
     ) {}
-
-    public function index(string $country): View
-    {
-        $current = $this->country($country);
-
-        return view('admiro::panel.dictionaries.tax-rates', [
-            'country' => $current,
-            'rates' => $this->dictionaries->taxRates($current),
-            'types' => TaxRateType::cases(),
-            'canManage' => $this->context->can(Permission::SettingsManage),
-        ]);
-    }
 
     public function store(Request $request, string $country, DictionaryManagement $management, AdminAudit $audit): RedirectResponse
     {
@@ -108,16 +95,12 @@ final readonly class TaxRateController
     }
 
     /**
-     * Powrót na stronę stawek kraju albo — z polem `onboarding` = taxes — do zadania „Stawki podatkowe” kreatora z tym
-     * krajem i zakładką z pola `folder` (OnboardingController::TAX_RATES_FOLDER albo TAX_ADD_FOLDER).
+     * Powrót do zadania „Stawki podatkowe” w obszarze ustawień z tym krajem i zakładką z pola `folder`
+     * (OnboardingController::TAX_RATES_FOLDER albo TAX_ADD_FOLDER).
      */
     private function back(Country $country): RedirectResponse
     {
-        if (request()->string('onboarding')->toString() !== OnboardingStep::Taxes->value) {
-            return $this->redirect->route($this->context->zone()->routeName('tax-rates.index'), ['country' => $country->alpha_code_2]);
-        }
-
-        $back = $this->redirect->route($this->context->zone()->routeName('onboarding.show'), ['step' => OnboardingStep::Taxes->value, 'tax_country' => $country->alpha_code_2]);
+        $back = $this->redirect->route($this->context->zone()->routeName('settings.show'), ['step' => OnboardingStep::Taxes->value, 'tax_country' => $country->alpha_code_2]);
         $folder = request()->string('folder')->toString();
 
         return in_array($folder, [OnboardingController::TAX_RATES_FOLDER, OnboardingController::TAX_ADD_FOLDER], true) ? $back->with(OnboardingController::FOLDER, $folder) : $back;

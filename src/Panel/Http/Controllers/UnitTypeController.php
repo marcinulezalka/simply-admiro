@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace Simplysmart\Admiro\Panel\Http\Controllers;
 
+use Simplysmart\Admiro\Panel\Http\AdmiroNavigation;
+use Simplysmart\Admiro\Panel\Onboarding\WizardPage;
+use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,7 +31,8 @@ use Simplysmart\Admiro\Panel\Http\AdminContext;
 use Simplysmart\Admiro\Queries\Organizations\OrganizationUnitTypeList;
 
 /**
- * Słownik typów jednostek organizacyjnych (`settings.view`): lista z prefiksem, ikoną i znacznikami, a z
+ * Zadanie „Typy jednostek” obszaru ustawień (`settings.view`, w kreatorze przez Panel\Onboarding\WizardPage): lista
+ * typów jednostek organizacyjnych z prefiksem, ikoną i znacznikami, a z
  * `settings.manage` dodanie, zmiana i włączenie/wyłączenie typu (OrganizationUnitTypeManagement, dziennik panelu).
  */
 final readonly class UnitTypeController
@@ -38,9 +42,11 @@ final readonly class UnitTypeController
         private Redirector $redirect,
     ) {}
 
-    public function index(OrganizationUnitTypeList $types): View
+    public function index(OrganizationUnitTypeList $types, WizardPage $wizard, AdmiroNavigation $navigation): View
     {
-        return view('admiro::panel.dictionaries.unit-types', [
+        return view('admiro::panel.onboarding.show', [
+            ...$wizard->data(OnboardingStep::UnitTypes, $navigation),
+            'embed' => 'admiro::panel.dictionaries.unit-types-body',
             'types' => $types->all(),
             'icons' => Organization::ICONS,
             'canManage' => $this->context->can(Permission::SettingsManage),
