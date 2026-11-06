@@ -9428,6 +9428,31 @@ a.ss-notification:focus-visible {
     position: sticky;
 }
 
+/* Górny pasek Workspace (x-admiro::app.workspace-bar position=top) — kopia stopki przyklejona do góry okna: kreska
+   pod spodem zamiast nad, a menu konta, wyszukiwarki i podpowiedzi otwierają się w dół. */
+.ss-workspace-footer.ss-workspace-footer--top {
+    top: 0;
+    bottom: auto;
+    margin-top: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--ss-color-border);
+}
+
+.ss-workspace-footer--top :is(.ss-search__suggestions, .ss-search__scopes-panel, .ss-search__menu-panel, .ss-workspace-footer__account-panel) {
+    top: calc(100% + var(--ss-space-2));
+    bottom: auto;
+}
+
+.ss-workspace-footer--top .ss-search__menu--folder > .ss-search__menu-panel {
+    top: -0.375rem;
+    bottom: auto;
+}
+
+/* Panel boczny z zegara zaczyna się pod górnym paskiem (ta sama wysokość co stopka). */
+.ss-shell--workspace .ss-calendar-panel__drawer {
+    top: calc(var(--ss-workspace-footer-height) + var(--ss-space-3));
+}
+
 /* Telefon: wyszukiwarka na całą szerokość w pierwszym rzędzie, pod nią konto i ramka narzędzi. */
 @media (max-width: 40rem) {
     .ss-workspace-footer__bar {

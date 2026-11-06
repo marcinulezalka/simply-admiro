@@ -8,7 +8,7 @@
         <legend class="ss-search__scopes-title">{{ text('layout.search_scopes') }}</legend>
         <input type="hidden" name="{{ $search->scopeName }}[]" value="">
         @foreach ($search->scopes as $scope)
-            <x-admiro::switch class="ss-search__scope" :id="'ss-search-scope-' . $scope->value" :label="$scope->label" :icon="$scope->icon" :checked="$scope->checked" :name="$search->scopeName . '[]'" :value="$scope->value" data-ss-search-scope />
+            <x-admiro::switch class="ss-search__scope" :id="($idPrefix ?? 'ss-') . 'search-scope-' . $scope->value" :label="$scope->label" :icon="$scope->icon" :checked="$scope->checked" :name="$search->scopeName . '[]'" :value="$scope->value" data-ss-search-scope />
         @endforeach
     </fieldset>
 </details>

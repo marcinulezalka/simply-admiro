@@ -6,6 +6,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Added
 
+- Górny pasek layoutu Workspace — kopia stopki (konto z wyborem kontekstu, wyszukiwarka, zegar z panelem bocznym) przyklejona do góry okna, z menu otwieranymi w dół; pasek to wspólny komponent `x-admiro::app.workspace-bar`, a wyszukiwarka, kalendarz i zakładki powiadomień mają prop `idPrefix` (drugi egzemplarz na stronie bez powtórzonych identyfikatorów).
 - Zadania obszaru ustawień „Typy jednostek” i „Aktualizacje słowników” (zamykane pierwszym wejściem) oraz zakładki „Kursy walut” i „Kurs ręczny” w zadaniu „Waluty” i „Nowy dzień wolny” w „Kalendarzu i świętach”; `Panel\Onboarding\WizardPage` — wspólne dane strony zadania dla kontrolerów zadań z własną trasą (`OnboardingStep::OWN_ROUTES`), `OnboardingStep::viewPermission()` (zadania ustawień widzi `settings.view`, tylko do odczytu) i `wizardRoute()`.
 - Slot `toolbar` karty `x-admiro::folder-card`: pas przycisków nad treścią na tylnej warstwie teczki (`.ss-folder__toolbar`).
 - Podstawowy kontener stron konta `x-admiro::account.panel` (ikona z dropdownem informacji — slot `info` —, tytuł, wyszukiwarka z szybkimi akcjami): profil z dropdownem „Ostatnie zmiany” i strona bezpieczeństwa z wyszukiwarką historii konta (`q`, `AccountHistory::recent()` z frazą; z frazą wybrana jest zakładka „Historia”).

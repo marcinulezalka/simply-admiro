@@ -540,7 +540,7 @@ do każdej (`--ss-sidebar-tree-line`); w menu zwiniętym do ikon gałąź jest z
 w nawigacji design systemu mają te same linie), zwijane do ikon
 i rozwijane przyciskiem w top barze (stan w `localStorage`), na telefonie wysuwane z boku (tło i Esc zamykają);
 wariant layoutu z `app_layout` strefy (`Enums\AppLayout`, prop `variant`): `sidebar` jak wyżej albo `workspace`
-(`.ss-shell--workspace`: bez menu bocznego, top baru i mapy strony — nawigacja to menu konta, wyszukiwarka (strony z
+(`.ss-shell--workspace`: bez menu bocznego i mapy strony; u góry kopia paska stopki — ten sam komponent `x-admiro::app.workspace-bar` (`position=top`, `.ss-workspace-footer--top`: przyklejony do góry, menu konta, wyszukiwarki i podpowiedzi otwierane w dół, identyfikatory z prefiksem `ss-top-` — prop `idPrefix` wyszukiwarki, kalendarza i zakładek powiadomień; `#ss-context-switch` ma tylko stopka), panel z zegara pod nim — nawigacja to menu konta, wyszukiwarka (strony z
 `Contracts\ZoneSitemap::sitemap()`) i odnośniki na stronach; stopka nie ma odnośników ani skrótów; pod treścią przyklejona do dołu, biała, półprzezroczysta stopka `.ss-workspace-footer`: po lewej konto (awatar, imię i nazwisko,
 `.ss-workspace-footer__account`) z menu nad stopką — konto, ustawienia, profile społecznościowe strefy
 `social_links` i wylogowanie na dole — po lewej nic więcej; globalna wyszukiwarka na środku w stylu okna czatu (`x-admiro::app.search compose`,

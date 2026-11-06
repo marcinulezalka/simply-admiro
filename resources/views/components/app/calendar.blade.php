@@ -1,5 +1,5 @@
 {{-- Panel boczny stopki layoutu Workspace (przycisk-zegar: ikona kalendarza, duża godzina krojem mono i mniejsza data „27.10.2026”, odświeżane co minutę; z powiadomieniami — liczba nieprzeczytanych): otwiera z prawej krawędzi okna panel (<details data-ss-dropdown>, js/calendar-panel.js) z sekcjami obok siebie w dwóch kolumnach (na wąskim ekranie jedna pod drugą), rozsuwanymi razem, a zwijanymi osobno (<details open>): powiadomienia (notifications: ?View\Notifications\NotificationPanel — zakładki x-admiro::app.notification-tabs z komunikatami systemowymi toasts: ?list<View\Toast>) i kalendarz (miesiąc od poniedziałku, dziś wyróżnione, dni wolne z kropką, podgląd wybranego dnia — x-admiro::app.month —, miejsce na skrzynkę pocztową); na dole trzy podpisane wiersze ikon x-admiro::app.appearance-tools (js/theme.js, bez skryptu ukryte): ustawienia (koło zębate, settingsUrl: ?string), tryby kolorów (jasny/ciemny, motywy wysokiego kontrastu WCAG) oraz rozmiar i powiększenie (A, AA, pomniejsz −, powiększ + — o jeden stopień rozmiaru tekstu); zawartość przycisku-zegara daje x-admiro::app.clock. calendar: View\Calendar\CalendarMonth. --}}
-@props(['calendar', 'notifications' => null, 'toasts' => null, 'settingsUrl' => null])
+@props(['calendar', 'notifications' => null, 'toasts' => null, 'settingsUrl' => null, 'idPrefix' => 'ss-'])
 @php
     $unread = $notifications?->unreadCount() ?? 0;
 @endphp
@@ -18,7 +18,7 @@
             @if ($notifications !== null)
                 <details class="ss-side-panel__section" open>
                     <summary class="ss-side-panel__summary"><x-admiro::icon name="bell" class="ss-side-panel__summary-icon" /><span class="ss-side-panel__summary-title">{{ text('layout.notifications') }}</span><x-admiro::icon name="chevron-down" class="ss-side-panel__chevron" /></summary>
-                    <x-admiro::app.notification-tabs :notifications="$notifications" :toasts="$toasts" />
+                    <x-admiro::app.notification-tabs :notifications="$notifications" :toasts="$toasts" :id-prefix="$idPrefix" />
                 </details>
             @endif
             <details class="ss-side-panel__section" open>

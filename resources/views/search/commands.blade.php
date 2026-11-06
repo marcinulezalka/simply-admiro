@@ -11,7 +11,7 @@
             <p class="ss-command__title">{{ text('layout.commands') }}</p>
             @foreach (\Simplysmart\Admiro\Enums\QuickCommand::cases() as $command)
                 <label class="ss-command__option">
-                    <input class="ss-command__radio" type="radio" name="command" value="{{ $command->value }}" form="ss-command-form" @checked($command === $default) data-ss-command-option data-prefix="{{ $command->prefix() }}" data-placeholder="{{ $command->placeholder() }}">
+                    <input class="ss-command__radio" type="radio" name="command" value="{{ $command->value }}" form="{{ ($idPrefix ?? 'ss-') . 'command-form' }}" @checked($command === $default) data-ss-command-option data-prefix="{{ $command->prefix() }}" data-placeholder="{{ $command->placeholder() }}">
                     <x-admiro::icon :name="$command->icon()" class="ss-account-menu__icon" />
                     <span class="ss-command__prefix">{{ $command->prefix() }}</span>
                     <span class="ss-command__label">{{ $command->label() }}</span>
@@ -19,9 +19,9 @@
             @endforeach
         </div>
     </details>
-    <label class="ss-sr-only" for="ss-command-text">{{ text('layout.command_text') }}</label>
-    <input class="ss-command__input" id="ss-command-text" name="text" type="text" form="ss-command-form" maxlength="255" required autocomplete="off" placeholder="{{ $default->placeholder() }}" data-ss-command-input>
-    <button class="ss-search__send ss-command__send" type="submit" form="ss-command-form" data-ss-command-send>
+    <label class="ss-sr-only" for="{{ ($idPrefix ?? 'ss-') . 'command-text' }}">{{ text('layout.command_text') }}</label>
+    <input class="ss-command__input" id="{{ ($idPrefix ?? 'ss-') . 'command-text' }}" name="text" type="text" form="{{ ($idPrefix ?? 'ss-') . 'command-form' }}" maxlength="255" required autocomplete="off" placeholder="{{ $default->placeholder() }}" data-ss-command-input>
+    <button class="ss-search__send ss-command__send" type="submit" form="{{ ($idPrefix ?? 'ss-') . 'command-form' }}" data-ss-command-send>
         <x-admiro::icon name="corner-down-left" class="ss-search__send-icon ss-command__send-icon" />
         <span class="ss-command__loader" aria-hidden="true"></span>
         <span class="ss-sr-only">{{ text('layout.command_submit') }}</span>
