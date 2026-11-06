@@ -9580,11 +9580,27 @@ a.ss-notification:focus-visible {
 }
 
 /* Wybór kontekstu w menu konta stopki Workspace: oddzielony liniami (.ss-account-menu__separator i kreska nad
-   wylogowaniem), menu szersze, a długa lista kontekstów przewija się w panelu. */
+   wylogowaniem), na innym tle z zaokrąglonymi rogami (.ss-workspace-footer__contexts), menu szersze, a długa lista
+   kontekstów przewija się w panelu. */
 .ss-account-menu__separator {
     margin: var(--ss-space-1) 0;
     border: 0;
     border-top: 1px solid var(--ss-color-border);
+}
+
+.ss-workspace-footer__contexts {
+    padding: var(--ss-space-2);
+    border-radius: var(--ss-radius-control);
+    background: var(--ss-color-surface-muted);
+}
+
+.ss-workspace-footer__contexts .ss-account-menu__link:hover,
+.ss-workspace-footer__contexts .ss-account-menu__link[aria-current="true"] {
+    background: var(--ss-color-surface);
+}
+
+.ss-workspace-footer__contexts .ss-context-switch__group:first-child {
+    margin-top: 0;
 }
 
 .ss-workspace-footer__account-panel--contexts {

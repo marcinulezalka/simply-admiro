@@ -549,7 +549,7 @@ przełączniki z ikonami `SearchScope::$icon` — i zaokrąglony przycisk szukan
 polem), po prawej jedna wspólna ramka narzędzi
 (`.ss-workspace-footer__tools`: obwódka bez podziałek, przyciski w środku bez własnych ramek; każdy
 dalej otwiera swój panel) — wybór kontekstu nie jest osobnym przyciskiem: stoi w menu konta (awatar) pod separatorem
-`.ss-account-menu__separator`, nad wylogowaniem (`x-admiro::app.context-list`, `.ss-workspace-footer__account-panel--contexts`
+`.ss-account-menu__separator`, nad wylogowaniem, na innym tle z zaokrąglonymi rogami (`.ss-workspace-footer__contexts`; `x-admiro::app.context-list` z `title=false` — bez wiersza „Przełącz kontekst”; grupa ról bez organizacji ma nagłówek „Kontekst”, `account.context`; `.ss-workspace-footer__account-panel--contexts`
 — szersze, przewijane; menu konta ma wtedy id `#ss-context-switch`; konteksty z
 `Zones\ZoneContexts`: w strefie z `role_contexts` tylko organizacje, jednostki i departamenty, w których konto ma rolę, każda jako grupa z nazwą i ikoną rodzaju (organizacja i jednostka `building`, departament `grid`; nazwa rodzaju w podpowiedzi) z rolami konta — rola administracyjna (delegująca inne role) z wypełnionym ludzikiem `user-filled`, pozostałe z konturem `user`, jedno
 kliknięcie — `account.context.switch` — ustawia organizację i rolę); w ramce narzędzi zegar (`x-admiro::app.calendar`: ikona kalendarza, duża godzina krojem mono i mniejsza data „27.10.2026”, odświeżane

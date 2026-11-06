@@ -15,6 +15,7 @@ return [
 
     'organization' => 'Organization',
     'role' => 'Role',
+    'context' => 'Context',
     'context_kinds' => [
         'organization' => 'Organization',
         'unit' => 'Unit',
