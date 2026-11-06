@@ -77,6 +77,16 @@ return [
 
     ],
 
+    'account_avatar' => [
+
+        /*
+         * Dysk zdjęć awatarów kont stref (wgrywanych w profilu). Prywatny: zdjęcie serwuje tylko trasa konta
+         * `account.avatar` właścicielowi konta, nie publiczny adres.
+         */
+        'disk' => env('ADMIRO_ACCOUNT_AVATAR_DISK', 'local'),
+
+    ],
+
     'locale' => [
 
         /*

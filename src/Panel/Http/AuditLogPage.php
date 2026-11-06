@@ -17,7 +17,6 @@ use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Simplysmart\Admiro\Database\LikePattern;
 use Simplysmart\Admiro\Models\AuditEvent;
 use Simplysmart\Admiro\Panel\Enums\OnboardingStep;
 use Simplysmart\Admiro\Panel\Enums\RatePeriod;
@@ -61,7 +60,7 @@ final readonly class AuditLogPage
         ];
 
         return [
-            'entries' => $this->log->page($filters['zone'], $filters['event'], $this->date($filters['from']), $this->date($filters['to']), self::PER_PAGE, $filters['q'], $this->eventsLabelled($events, $filters['q'])),
+            'entries' => $this->log->page($filters['zone'], $filters['event'], $this->date($filters['from']), $this->date($filters['to']), self::PER_PAGE, $filters['q'], AuditEventLabel::matching($events, $filters['q'])),
             'events' => $events,
             'zones' => $this->managed->zones(),
             'filters' => $filters,
@@ -90,25 +89,6 @@ final readonly class AuditLogPage
         return $items;
     }
 
-    /**
-     * Zdarzenia, których czytelna nazwa (AuditEventLabel) zawiera frazę.
-     *
-     * @param list<string> $events
-     *
-     * @return list<string>
-     */
-    private function eventsLabelled(array $events, ?string $term): array
-    {
-        $needle = $term === null ? null : LikePattern::contains($term);
-
-        if ($needle === null) {
-            return [];
-        }
-
-        $fragment = trim($needle, '%');
-
-        return array_values(array_filter($events, static fn(string $event): bool => str_contains(mb_strtolower(AuditEventLabel::of($event)), $fragment)));
-    }
 
     private function string(Request $request, string $key): ?string
     {

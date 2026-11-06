@@ -2330,10 +2330,95 @@ a.ss-folder__tab {
     overflow-wrap: anywhere;
 }
 
-.ss-profile__color {
+/* Etykieta konta na wizytówce: ikona etykiety i napis w kolorze konta (tekst awatara --ss-avatar-<kolor>-fg). */
+.ss-profile-card__tag {
     display: inline-flex;
     gap: var(--ss-space-2);
     align-items: center;
+    font-weight: 500;
+}
+
+.ss-profile-card__tag-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+/* Etykieta wypełniona kolorem jak etykieta organizacji (.ss-color-tag), z jasnym otworem. */
+.ss-profile-card__tag-icon path {
+    fill: currentColor;
+}
+
+.ss-profile-card__tag-icon circle {
+    fill: var(--ss-color-surface);
+    stroke: var(--ss-color-surface);
+}
+
+.ss-profile-card__tag--slate {
+    color: var(--ss-avatar-slate-fg);
+}
+
+.ss-profile-card__tag--red {
+    color: var(--ss-avatar-red-fg);
+}
+
+.ss-profile-card__tag--amber {
+    color: var(--ss-avatar-amber-fg);
+}
+
+.ss-profile-card__tag--green {
+    color: var(--ss-avatar-green-fg);
+}
+
+.ss-profile-card__tag--teal {
+    color: var(--ss-avatar-teal-fg);
+}
+
+.ss-profile-card__tag--blue {
+    color: var(--ss-avatar-blue-fg);
+}
+
+.ss-profile-card__tag--violet {
+    color: var(--ss-avatar-violet-fg);
+}
+
+.ss-profile-card__tag--pink {
+    color: var(--ss-avatar-pink-fg);
+}
+
+/* Podgląd „Danych konta”: wizytówka i obok pole upuszczania zdjęcia awatara (węziej pod wizytówką). */
+.ss-profile-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ss-space-4);
+    align-items: stretch;
+}
+
+.ss-profile-preview .ss-profile-card {
+    flex: 1 1 22rem;
+}
+
+.ss-profile-avatar {
+    display: flex;
+    flex: 0 1 14rem;
+    flex-direction: column;
+    gap: var(--ss-space-2);
+    min-width: 12rem;
+}
+
+.ss-profile-avatar__zone {
+    flex: 1;
+}
+
+.ss-profile-avatar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ss-space-2);
+}
+
+/* Arkusz teczki na jednolitym tle (bez kropek), np. lista zdarzeń konta w profilu. */
+.ss-folder__body.ss-folder__body--plain {
+    background-color: var(--ss-color-surface);
+    background-image: none;
 }
 
 .ss-profile-events {

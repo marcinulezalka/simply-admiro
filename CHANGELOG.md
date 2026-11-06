@@ -6,6 +6,10 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Added
 
+- Zdjęcie awatara konta w każdej strefie: pole upuszczania obok wizytówki w profilu (PNG, JPG, WEBP do 2048 KB, wysyłka od razu po upuszczeniu albo wyborze, usunięcie), trasy `account.avatar`, `account.avatar.store`, `account.avatar.destroy` i `Profile\AccountAvatar` (prywatny dysk `ADMIRO_ACCOUNT_AVATAR_DISK`, domyślnie `local`); awatar na wizytówce pokazuje zdjęcie zamiast inicjałów.
+- Profil konta w podstawowym kontenerze karty jak zadanie kreatora: nagłówek z ikoną i tytułem, w prawym górnym rogu wyszukiwarka zdarzeń konta (`q`, także po czytelnej nazwie zdarzenia; `AuditLog::forAccount()` z frazą) z błyskawicą szybkich akcji i okrągłym Enter.
+- `View\AuditEventLabel::matching()`: zdarzenia, których czytelna nazwa zawiera frazę (wspólne dla dziennika zdarzeń i profilu).
+- `.ss-folder__body--plain`: arkusz teczki na jednolitym tle bez kropek (zdarzenia konta w profilu).
 - Ustawienie logowania strefy `auth.legal.cookie_policy`: `false` usuwa odnośnik do polityki cookies z karty logowania (domyślnie `true`).
 - Ustawienie strefy `welcome_logo`: `false` ukrywa logo strefy na stronie startowej aplikacji (domyślnie `true`).
 - Lista wierszy z kolumnami: `.ss-record-rows--columns` z wierszem nagłówka `x-admiro::record-head` — w układzie listy wiersze pokazują fakty jako kolumny pod nagłówkiem (w siatce nagłówek jest ukryty).
@@ -79,6 +83,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Changed
 
+- Wizytówka w profilu konta: zamiast linii „Twój awatar” (powielała dane powyżej) etykieta — ikona etykiety i napis „Etykieta” w kolorze konta.
 - Wyszukiwarka zadań kreatora onboardingu: akcje z menu „+” są w menu błyskawicy obok (razem z importem i eksportem tłumaczeń w „Językach”), a lupę po lewej zastąpił wyróżniony przycisk Enter po prawej.
 - Strona kursów walut panelu w teczkach jak kreator onboardingu: „Kursy walut” (filtr waluty i okresu na pasku, tabela, w stopce liczba kursów i strona), „Pobierz z NBP” i „Kurs ręczny”; po błędzie otwiera się teczka, której dotyczy (błąd usunięcia kursu ręcznego ma klucz `rate_remove`).
 - Strony konta (profil, bezpieczeństwo, wygląd) w układach bez bocznego menu (Workspace panelu i bazowy układ stref) mają lewą kolumnę `x-admiro::account.nav` z pozycjami menu konta jak lista zadań kreatora (ikona, nazwa, opis, bieżąca z ramką akcentu) i wylogowaniem na dole; układy z bocznym menu zostają bez zmian.

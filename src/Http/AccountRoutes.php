@@ -15,6 +15,7 @@ namespace Simplysmart\Admiro\Http;
 
 use Illuminate\Routing\Router;
 use Simplysmart\Admiro\Http\Controllers\Account\AppearanceController;
+use Simplysmart\Admiro\Http\Controllers\Account\AvatarController;
 use Simplysmart\Admiro\Http\Controllers\Account\ContextSwitchController;
 use Simplysmart\Admiro\Http\Controllers\Account\OrganizationSwitchController;
 use Simplysmart\Admiro\Http\Controllers\Account\PinChangeController;
@@ -31,7 +32,7 @@ use Simplysmart\Admiro\Zones\ZoneDefinition;
 
 /**
  * Trasy konta zalogowanego w strefie (poziom Authenticated, pod `account/`): profil (imię i nazwisko, język, kolor
- * awatara), strona bezpieczeństwa (zmiana PIN-u, zapasowy adres e-mail, historia konta, wylogowanie wszędzie; dawne `pin` i `devices`
+ * i zdjęcie awatara), strona bezpieczeństwa (zmiana PIN-u, zapasowy adres e-mail, historia konta, wylogowanie wszędzie; dawne `pin` i `devices`
  * przekierowują do jej sekcji), wygląd (motyw i kolorystyka; w strefie z `appearance.account` także zapis w koncie
  * i przywrócenie domyślnego), w strefie z zaufanymi urządzeniami ich odwołanie, w strefie
  * z zespołami przełączenie organizacji, a w strefie z `role_contexts` przełączenie aktywnej roli; do tego zadania TODO konta (komenda `todo:` z pola komend menu błyskawicy i przełączenie
@@ -82,6 +83,13 @@ final readonly class AccountRoutes
 
     public const string PROFILE_UPDATE = 'account.profile.update';
 
+    /** Zdjęcie awatara konta: podgląd (GET, tylko właściciel), zapis (POST) i usunięcie (DELETE). */
+    public const string AVATAR = 'account.avatar';
+
+    public const string AVATAR_STORE = 'account.avatar.store';
+
+    public const string AVATAR_DESTROY = 'account.avatar.destroy';
+
     /** Strona bezpieczeństwa: PIN, zaufane urządzenia, historia konta, wylogowanie wszędzie. */
     public const string SECURITY = 'account.security';
 
@@ -127,6 +135,9 @@ final readonly class AccountRoutes
         $this->router->middleware(AccessTier::Authenticated->middleware($zone))->prefix(self::PREFIX)->group(function () use ($zone, $throttle): void {
             $this->router->get('profile', [ProfileController::class, 'show'])->name(self::PROFILE);
             $this->router->put('profile', [ProfileController::class, 'update'])->middleware($throttle)->name(self::PROFILE_UPDATE);
+            $this->router->get('avatar', [AvatarController::class, 'show'])->name(self::AVATAR);
+            $this->router->post('avatar', [AvatarController::class, 'store'])->middleware($throttle)->name(self::AVATAR_STORE);
+            $this->router->delete('avatar', [AvatarController::class, 'destroy'])->middleware($throttle)->name(self::AVATAR_DESTROY);
             $this->router->get('security', [SecurityController::class, 'show'])->name(self::SECURITY);
             $this->router->post('lock', [ScreenLockController::class, 'lock'])->name(self::LOCK);
             $this->router->get('unlock', [ScreenLockController::class, 'show'])->name(self::UNLOCK);

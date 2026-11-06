@@ -37,19 +37,7 @@ final class AuditLog
     public function page(?string $zone, ?string $event, ?Carbon $from, ?Carbon $to, int $perPage, ?string $search = null, array $searchEvents = []): LengthAwarePaginator
     {
         $query = AuditEvent::query();
-        $needle = $search === null ? null : LikePattern::contains($search);
-
-        if ($needle !== null) {
-            $query->where(static function (Builder $match) use ($needle, $searchEvents): void {
-                foreach (['event', 'zone', 'actor_zone', 'ip', 'context'] as $column) {
-                    $match->orWhereRaw('LOWER(' . $column . ') LIKE ?', [$needle]);
-                }
-
-                if ($searchEvents !== []) {
-                    $match->orWhereIn('event', $searchEvents);
-                }
-            });
-        }
+        $this->search($query, $search, $searchEvents);
 
         if ($zone !== null && $zone !== '') {
             $query->where('zone', $zone);
@@ -74,11 +62,14 @@ final class AuditLog
 
     /**
      * Ostatnie zdarzenia konta w strefie (od najnowszych): jego własne (`account_id`, np. logowania, PIN, urządzenia)
-     * i wykonane przez nie (`actor_zone`, `actor_id`, np. zmiany ról), do profilu konta.
+     * i wykonane przez nie (`actor_zone`, `actor_id`, np. zmiany ról), do profilu konta; z frazą tylko pasujące
+     * (jak w page(), `$searchEvents` — zdarzenia znalezione po czytelnej nazwie).
+     *
+     * @param list<string> $searchEvents
      *
      * @return Collection<int, AuditEvent>
      */
-    public function forAccount(string $zone, int|string $accountId, int $limit): Collection
+    public function forAccount(string $zone, int|string $accountId, int $limit, ?string $search = null, array $searchEvents = []): Collection
     {
         $id = (string) $accountId;
         $query = AuditEvent::query();
@@ -86,6 +77,7 @@ final class AuditLog
             $match->where(static fn(Builder $own): Builder => $own->where('zone', $zone)->where('account_id', $id))
                 ->orWhere(static fn(Builder $acted): Builder => $acted->where('actor_zone', $zone)->where('actor_id', $id));
         });
+        $this->search($query, $search, $searchEvents);
         $query->orderByDesc('id');
         $query->limit($limit);
 
@@ -156,5 +148,31 @@ final class AuditLog
         $query->orderBy('event');
 
         return array_values(array_filter($query->pluck('event')->all(), is_string(...)));
+    }
+
+    /**
+     * Fraza w nazwie zdarzenia, strefach, IP i kontekście albo zdarzenie z listy `$searchEvents` (znalezione po
+     * czytelnej nazwie, View\AuditEventLabel::matching()); pusta fraza niczego nie zawęża.
+     *
+     * @param Builder<AuditEvent> $query
+     * @param list<string> $searchEvents
+     */
+    private function search(Builder $query, ?string $search, array $searchEvents): void
+    {
+        $needle = $search === null ? null : LikePattern::contains($search);
+
+        if ($needle === null) {
+            return;
+        }
+
+        $query->where(static function (Builder $match) use ($needle, $searchEvents): void {
+            foreach (['event', 'zone', 'actor_zone', 'ip', 'context'] as $column) {
+                $match->orWhereRaw('LOWER(' . $column . ') LIKE ?', [$needle]);
+            }
+
+            if ($searchEvents !== []) {
+                $match->orWhereIn('event', $searchEvents);
+            }
+        });
     }
 }

@@ -27,14 +27,17 @@ use Simplysmart\Admiro\Enums\AvatarColor;
 use Simplysmart\Admiro\Http\AccountRoutes;
 use Simplysmart\Admiro\Localization\LocaleRouting;
 use Simplysmart\Admiro\Models\Organization;
+use Simplysmart\Admiro\Profile\AccountAvatar;
 use Simplysmart\Admiro\Profile\AccountLocale;
 use Simplysmart\Admiro\Profile\UpdateProfile;
 use Simplysmart\Admiro\Queries\Organizations\ActiveMemberships;
 use Simplysmart\Admiro\Queries\Permissions\ZoneRoleNames;
+use Simplysmart\Admiro\View\AuditEventLabel;
 
 /**
  * Profil zalogowanego konta: imię i nazwisko, adres e-mail (tylko do odczytu), język interfejsu (gdy włączonych jest
- * kilka), kolor awatara (paleta AvatarColor) i w strefie z `teams` organizacje konta z rolami i przełącznikiem.
+ * kilka), kolor awatara (paleta AvatarColor), zdjęcie awatara (Profile\AccountAvatar, AvatarController), ostatnie
+ * zdarzenia konta z wyszukiwarką frazy (`q`, także po czytelnej nazwie zdarzenia) i w strefie z `teams` organizacje konta z rolami i przełącznikiem.
  * Zapis z innym językiem wraca na profil w tym języku.
  */
 final readonly class ProfileController
@@ -48,6 +51,12 @@ final readonly class ProfileController
 
     public const string LOCALE_FIELD = 'locale';
 
+    /** Fraza wyszukiwarki zdarzeń konta w nagłówku profilu. */
+    public const string SEARCH_FIELD = 'q';
+
+    /** Parametr wersji w adresie zdjęcia awatara (nowy plik — nowy adres). */
+    private const string AVATAR_VERSION = 'v';
+
     private const int NAME_MAX_LENGTH = 255;
 
     public function __construct(
@@ -57,14 +66,19 @@ final readonly class ProfileController
         private AccountLocale $locale,
     ) {}
 
-    public function show(ActiveMemberships $memberships, ZoneRoleNames $roles, CurrentOrganization $organization, AuditLog $audit): View
+    public function show(Request $request, ActiveMemberships $memberships, ZoneRoleNames $roles, CurrentOrganization $organization, AuditLog $audit, AccountAvatar $avatar): View
     {
         $zone = $this->zone->get();
         $profile = $this->current->require();
+        $term = $request->query(self::SEARCH_FIELD);
+        $term = is_string($term) && trim($term) !== '' ? trim($term) : null;
+        $avatarVersion = $avatar->version($profile);
 
         return view('admiro::account.profile', [
             'profile' => $profile,
-            'events' => $audit->forAccount($zone->name, AccountKey::of($profile), self::EVENTS),
+            'term' => $term,
+            'events' => $audit->forAccount($zone->name, AccountKey::of($profile), self::EVENTS, $term, AuditEventLabel::matching($audit->events(), $term, $zone)),
+            'avatarUrl' => $avatarVersion === null ? null : route($zone->routeName(AccountRoutes::AVATAR), [self::AVATAR_VERSION => $avatarVersion]),
             'colors' => AvatarColor::cases(),
             'locales' => $this->locale->isSelectable() ? $this->locale->choices() : [],
             'currentLocale' => $this->locale->of($profile),
