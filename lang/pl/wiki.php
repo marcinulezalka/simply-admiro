@@ -86,4 +86,32 @@ return [
         'definition' => 'Ostatnie zdarzenia Twojego konta: logowania i wylogowania, odrzucone PIN-y i blokady, zmiany PIN-u i adresu awaryjnego, zaufane urządzenia. Bez adresów IP i bez zdarzeń innych kont.',
         'usage' => 'Bezpieczeństwo → „Ostatnie zdarzenia konta” albo wyszukiwarka w nagłówku strony. Jeśli czegoś nie rozpoznajesz, zmień PIN i wyloguj się ze wszystkich urządzeń.',
     ],
+    'motyw' => [
+        'term' => 'Motyw',
+        'definition' => 'Jasny albo ciemny wygląd całej aplikacji. Ciemny motyw męczy oczy mniej przy słabym świetle; bez wyboru działa motyw ustawiony w systemie.',
+        'usage' => 'Personalizacja → „Motyw”: wybierz „Jasny” albo „Ciemny”. Wysoki kontrast jest w zakładce „Dostępność WCAG”.',
+    ],
+    'kontrast-wcag' => [
+        'term' => 'Wysoki kontrast WCAG',
+        'question' => 'Tekst jest dla mnie za mało wyraźny — co mogę zmienić?',
+        'definition' => 'Motywy o kontraście co najmniej 7:1 (poziom AAA wytycznych WCAG 2.2): czarny tekst na białym tle albo żółty na czarnym. Zastępują motyw jasny lub ciemny.',
+        'usage' => 'Personalizacja → „Dostępność WCAG” → „Wysoki kontrast”. Powrót do zwykłego wyglądu: zakładka „Motyw”.',
+    ],
+    'rozmiar-tekstu' => [
+        'term' => 'Rozmiar tekstu',
+        'definition' => 'Powiększenie całej strony razem z układem — A normalny, AA duży, AAA największy — tak że nic na siebie nie nachodzi (WCAG 1.4.4).',
+        'usage' => 'Personalizacja → „Dostępność WCAG” → „Rozmiar tekstu”: wybierz A, AA albo AAA. Ten sam wybór jest w kafelku „Dostępność” w panelu bocznym.',
+    ],
+    'szerokosc-tresci' => [
+        'term' => 'Szerokość treści',
+        'definition' => 'Treść strony na całą szerokość okna albo w wyśrodkowanej kolumnie, wygodniejszej do czytania na szerokim ekranie.',
+    ],
+    'kolorystyka' => [
+        'term' => 'Kolorystyka',
+        'definition' => 'Kolor akcentu aplikacji: przycisków, odnośników i zaznaczeń. Kolorystyki do wyboru ustala strefa.',
+    ],
+    'kroj-pisma' => [
+        'term' => 'Krój pisma',
+        'definition' => 'Czcionki nagłówków i tekstu. Obok kroju bazowego strefy można wybrać jeden z krojów, które strefa udostępnia.',
+    ],
 ];

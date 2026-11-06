@@ -86,4 +86,32 @@ return [
         'definition' => 'Recent events of your account: sign-ins and sign-outs, rejected PINs and lockouts, PIN and recovery e-mail changes, trusted devices. No IP addresses and no events of other accounts.',
         'usage' => 'Security → “Recent account events” or the search in the page header. If you do not recognize something, change your PIN and sign out of all devices.',
     ],
+    'motyw' => [
+        'term' => 'Theme',
+        'definition' => 'The light or dark look of the whole application. The dark theme is easier on the eyes in low light; without a choice the system theme applies.',
+        'usage' => 'Personalization → “Theme”: choose “Light” or “Dark”. High contrast is in the “WCAG accessibility” tab.',
+    ],
+    'kontrast-wcag' => [
+        'term' => 'WCAG high contrast',
+        'question' => 'The text is not clear enough for me — what can I change?',
+        'definition' => 'Themes with a contrast of at least 7:1 (level AAA of the WCAG 2.2 guidelines): black text on white or yellow on black. They replace the light or dark theme.',
+        'usage' => 'Personalization → “WCAG accessibility” → “High contrast”. Back to the usual look: the “Theme” tab.',
+    ],
+    'rozmiar-tekstu' => [
+        'term' => 'Text size',
+        'definition' => 'Enlarges the whole page together with its layout — A normal, AA large, AAA largest — so nothing overlaps (WCAG 1.4.4).',
+        'usage' => 'Personalization → “WCAG accessibility” → “Text size”: choose A, AA or AAA. The same choice is in the “Accessibility” tile of the side panel.',
+    ],
+    'szerokosc-tresci' => [
+        'term' => 'Content width',
+        'definition' => 'Page content across the whole window or in a centered column, easier to read on a wide screen.',
+    ],
+    'kolorystyka' => [
+        'term' => 'Colour scheme',
+        'definition' => 'The accent colour of the application: buttons, links and selections. The zone sets which colour schemes you can choose.',
+    ],
+    'kroj-pisma' => [
+        'term' => 'Typeface',
+        'definition' => 'Fonts of headings and text. Besides the zone’s base typeface you can choose one of the typefaces the zone offers.',
+    ],
 ];

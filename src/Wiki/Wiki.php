@@ -18,7 +18,8 @@ namespace Simplysmart\Admiro\Wiki;
  * tekstów: paczka strefy, admiro, aplikacja — więc paczka albo aplikacja może podać własne ujęcie pojęcia; opcjonalnie
  * `.question` — wpis Q&A, i `.usage` — „Jak korzystać”). Core
  * rejestruje pojęcia wspólne (organizacja, strefa, departament, właściciel, organizacja operatora) i bezpieczeństwa konta
- * (zasady logowania, PIN, adres awaryjny, zaufane urządzenie, wylogowanie ze wszystkich urządzeń, historia konta); paczka dopisuje
+ * (zasady logowania, PIN, adres awaryjny, zaufane urządzenie, wylogowanie ze wszystkich urządzeń, historia konta) i personalizacji
+ * (motyw, kontrast WCAG, rozmiar tekstu, szerokość treści, kolorystyka, krój pisma); paczka dopisuje
  * swoje w providerze (add(), z przestrzenią tekstów paczki). Wpisy pokazuje x-admiro::wiki-tip (porady, Q&A).
  */
 final class Wiki

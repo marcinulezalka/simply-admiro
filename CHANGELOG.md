@@ -87,6 +87,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Changed
 
+- Strona „Personalizacja” w teczkach z zakładkami jak „Bezpieczeństwo”: „Motyw” (jasny / ciemny), „Dostępność WCAG” (wysoki kontrast — czerń na bieli, żółty na czarnym — i rozmiar tekstu A / AA / AAA), „Szerokość treści”, „Kolorystyka” i „Krój pisma” (gdy strefa je ma) oraz „Wiki” z osobnymi wpisami słownika zamiast podpowiedzi na kartach; gdzie zapisują się wybory i „Przywróć domyślny wygląd” są w dropdownie ikony nagłówka. `x-admiro::theme-toggle` ma opcję `labels` (etykiety obok ikon).
 - Strony konta (profil, bezpieczeństwo, wygląd) w jednym kontenerze `x-admiro::account.panel` ze stopką jak w kreatorze: od lewej ikony pozostałych stron konta i wylogowania, bez etykiet; wygląd też w tym kontenerze (bez wyszukiwarki — `action` jest teraz opcjonalne; komponent dostaje `zone`).
 - Karta `x-admiro::folder-card editable` w edycji: „Zapisz” po prawej, na końcu wiersza (przed nim „Anuluj”).
 - Zakładka „Kursy walut i synchronizacja” zadania „Waluty”: na pasku z lewej przełącznik Wykres / Dane (`rates_view`, zamiast „Pokaż dane w tabeli” pod wykresem) i szybkie okresy 1 dzień / tydzień / miesiąc / rok (wcześniej nad wykresem), „Wszystkie kursy” z ikoną wykresu; pobranie kursów z NBP (od, do) przeniesione do menu błyskawicy wyszukiwarki zadania; w stopce bez daty ostatniego kursu.

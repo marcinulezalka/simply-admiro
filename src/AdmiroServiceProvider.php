@@ -104,6 +104,12 @@ final class AdmiroServiceProvider extends ServiceProvider
         'zaufane-urzadzenie' => 'smartphone',
         'wyloguj-wszedzie' => 'log-out',
         'historia-konta' => 'history',
+        'motyw' => 'sun',
+        'kontrast-wcag' => 'contrast',
+        'rozmiar-tekstu' => 'zoom-in',
+        'szerokosc-tresci' => 'ruler',
+        'kolorystyka' => 'palette',
+        'kroj-pisma' => 'pencil',
     ];
 
     private const string FLAG_FALLBACK_KEY = 'blade-flags.fallback';
