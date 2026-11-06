@@ -1,4 +1,4 @@
-{{-- W lewej kolumnie nawigacja stron konta (x-admiro::account.nav). Bezpieczeństwo zalogowanego konta (SecurityController) w podstawowym kontenerze stron konta (x-admiro::account.panel: ikona z dropdownem ostatnich zmian — ostatnie zdarzenie, adres awaryjny, liczba zaufanych urządzeń —, tytuł i wyszukiwarka historii konta `q` z szybkimi akcjami — zakładki strony i pozostałe strony konta; z frazą wybrana jest zakładka „Historia”), w nim teczki z zakładkami (.ss-folders, js/tabs.js; zakładkę wybiera kotwica sekcji z przekierowania kontrolera — #pin, #recovery, #devices, #lock — a po błędzie walidacji adresu awaryjnego serwer): „PIN” — w arkuszu wysłanie kodu i zmiana PIN-u (kod z e-maila, obecny i nowy PIN w zakresie strefy; x-admiro::pin-field z klawiaturą ekranową); „Adres awaryjny” — zapasowy e-mail do resetu PIN-u (kod na nowy adres, potwierdzenie, usunięcie; $recoveryEmail, $pendingRecoveryEmail: ?string); „Zaufane urządzenia” (gdy strefa je ma) z odwołaniem pojedynczo i wszystkich, w stopce ich liczba; „Wyloguj wszędzie” — zamknięcie sesji na wszystkich urządzeniach; „Historia” — ostatnie zdarzenia konta (Queries\Audit\AccountHistory, bez adresów IP; z `q` pasujące do frazy); na końcu niebieska zakładka „Wiki” (x-admiro::folder-wiki-tab, x-admiro::folder-wiki) z objaśnieniami zamiast tekstów na paskach i w arkuszach: zasady logowania strefy (zakres PIN-u, kod z e-maila przy każdym logowaniu albo tylko na nowym urządzeniu) i opisy PIN-u, adresu awaryjnego, urządzeń, wylogowania wszędzie i historii. Arkusze formularzy na białej karcie (.ss-security__sheet). $currentPinLength, $pinLength: Auth\PinLength; $codeLength: int; $devices: ?list<Auth\Devices\TrustedDeviceRecord> (null = strefa bez zaufanych urządzeń); $currentSelector: ?string; $history: Collection<int, Models\AuditEvent>, $lastEvent: ?Models\AuditEvent, $term: ?string; $zone daje Core. --}}
+{{-- W lewej kolumnie nawigacja stron konta (x-admiro::account.nav). Bezpieczeństwo zalogowanego konta (SecurityController) w podstawowym kontenerze stron konta (x-admiro::account.panel: ikona z dropdownem ostatnich zmian — ostatnie zdarzenie, adres awaryjny, liczba zaufanych urządzeń —, tytuł i wyszukiwarka historii konta `q` z szybkimi akcjami — zakładki strony i pozostałe strony konta; z frazą wybrana jest zakładka „Historia”), w nim teczki z zakładkami (.ss-folders, js/tabs.js; zakładkę wybiera kotwica sekcji z przekierowania kontrolera — #pin, #recovery, #devices, #lock — a po błędzie walidacji adresu awaryjnego serwer): „PIN” — w arkuszu wysłanie kodu i zmiana PIN-u (kod z e-maila, obecny i nowy PIN w zakresie strefy; x-admiro::pin-field z klawiaturą ekranową); „Adres awaryjny” — zapasowy e-mail do resetu PIN-u (kod na nowy adres, potwierdzenie, usunięcie; $recoveryEmail, $pendingRecoveryEmail: ?string); „Zaufane urządzenia” (gdy strefa je ma) z odwołaniem pojedynczo i wszystkich, w stopce ich liczba; „Wyloguj wszędzie” — zamknięcie sesji na wszystkich urządzeniach; „Historia” — ostatnie zdarzenia konta (Queries\Audit\AccountHistory, bez adresów IP; z `q` pasujące do frazy); na końcu niebieska zakładka „Wiki” (x-admiro::folder-wiki-tab, x-admiro::folder-wiki) zamiast tekstów na paskach i w arkuszach: każde objaśnienie to osobny wpis słownika (Wiki\Wiki, x-admiro::wiki-tip z kotwicą wiki-…) — zasady logowania, PIN, adres awaryjny, zaufane urządzenie (gdy strefa je ma), wylogowanie ze wszystkich urządzeń i historia konta. Arkusze formularzy na białej karcie (.ss-security__sheet). $currentPinLength, $pinLength: Auth\PinLength; $codeLength: int; $devices: ?list<Auth\Devices\TrustedDeviceRecord> (null = strefa bez zaufanych urządzeń); $currentSelector: ?string; $history: Collection<int, Models\AuditEvent>, $lastEvent: ?Models\AuditEvent, $term: ?string; $zone daje Core. --}}
 @php
     $routes = \Simplysmart\Admiro\Http\AccountRoutes::class;
     $codeField = static fn (string $id, string $name, string $label, string $type, string $autocomplete, int $min, int $max, bool $keypad = true) => compact('id', 'name', 'label', 'type', 'autocomplete', 'min', 'max', 'keypad');
@@ -25,14 +25,7 @@
         ...array_map(static fn (string $key, array $tab): array => ['url' => '#' . $key, 'icon' => $tab['icon'], 'label' => $tab['title'], 'close' => true], array_keys($tabs), $tabs),
         ...collect(app(\Simplysmart\Admiro\Zones\ZoneSettingsMenu::class)->accountItems($zone))->reject(static fn ($page): bool => $page->current)->map(static fn ($page): array => ['url' => $page->url, 'icon' => $page->icon, 'label' => $page->label])->values()->all(),
     ];
-    $wiki = array_filter([
-        ['icon' => 'shield-check', 'title' => text('account.sign_in_policy_title'), 'text' => text($devices === null ? 'account.sign_in_policy_always' : 'account.sign_in_policy_devices', ['min' => $pinLength->min, 'max' => $pinLength->max])],
-        ['icon' => 'lock', 'title' => text('account.pin_title'), 'text' => text('account.pin_intro', ['min' => $pinLength->min, 'max' => $pinLength->max])],
-        ['icon' => 'mail', 'title' => text('account.recovery.title'), 'text' => text('account.recovery.intro')],
-        $devices !== null ? ['icon' => 'smartphone', 'title' => text('account.devices_title'), 'text' => text('account.devices_hint')] : null,
-        ['icon' => 'log-out', 'title' => text('account.sign_out_everywhere'), 'text' => text('account.sign_out_everywhere_hint')],
-        ['icon' => 'history', 'title' => text('account.history.title'), 'text' => text('account.history.lead')],
-    ]);
+    $wiki = array_values(array_filter(['zasady-logowania', 'pin', 'adres-awaryjny', $devices !== null ? 'zaufane-urzadzenie' : null, 'wyloguj-wszedzie', 'historia-konta']));
 @endphp
 <x-admiro::zone.layout :title="text('account.security_title')">
     <x-admiro::account.nav :zone="$zone">
@@ -220,14 +213,11 @@
             </section>
 
             <x-admiro::folder-wiki id="security">
-                <dl class="ss-security-wiki">
-                    @foreach ($wiki as $entry)
-                        <div class="ss-security-wiki__item">
-                            <dt class="ss-security-wiki__title"><x-admiro::icon :name="$entry['icon']" class="ss-security-wiki__icon" />{{ $entry['title'] }}</dt>
-                            <dd class="ss-security-wiki__text">{{ $entry['text'] }}</dd>
-                        </div>
+                <ul class="ss-wiki__list">
+                    @foreach ($wiki as $term)
+                        <li><x-admiro::wiki-tip :term="$term" /></li>
                     @endforeach
-                </dl>
+                </ul>
             </x-admiro::folder-wiki>
         </div>
         </x-admiro::account.panel>

@@ -17,7 +17,8 @@ namespace Simplysmart\Admiro\Wiki;
  * Słownik pojęć (singleton): wpisy z ikoną i tekstami `<przestrzeń>wiki.<klucz>.term|definition|example` (kaskada
  * tekstów: paczka strefy, admiro, aplikacja — więc paczka albo aplikacja może podać własne ujęcie pojęcia; opcjonalnie
  * `.question` — wpis Q&A, i `.usage` — „Jak korzystać”). Core
- * rejestruje pojęcia wspólne (organizacja, strefa, departament, właściciel, organizacja operatora); paczka dopisuje
+ * rejestruje pojęcia wspólne (organizacja, strefa, departament, właściciel, organizacja operatora) i bezpieczeństwa konta
+ * (zasady logowania, PIN, adres awaryjny, zaufane urządzenie, wylogowanie ze wszystkich urządzeń, historia konta); paczka dopisuje
  * swoje w providerze (add(), z przestrzenią tekstów paczki). Wpisy pokazuje x-admiro::wiki-tip (porady, Q&A).
  */
 final class Wiki

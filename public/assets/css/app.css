@@ -2413,36 +2413,6 @@ a.ss-folder__tab {
     display: none;
 }
 
-/* Objaśnienia strony bezpieczeństwa w teczce „Wiki” (x-admiro::folder-wiki): tytuł z ikoną nad tekstem, wpisy w siatce. */
-.ss-security-wiki {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-    gap: var(--ss-space-4);
-    margin: 0;
-}
-
-.ss-security-wiki__item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ss-space-1);
-}
-
-.ss-security-wiki__title {
-    display: inline-flex;
-    gap: var(--ss-space-2);
-    align-items: center;
-    font-weight: 600;
-}
-
-.ss-security-wiki__icon {
-    width: 1rem;
-    height: 1rem;
-}
-
-.ss-security-wiki__text {
-    margin: 0;
-}
-
 /* Arkusz teczki na jednolitym tle (bez kropek), np. lista zdarzeń konta w profilu. */
 .ss-folder__body.ss-folder__body--plain {
     background-color: var(--ss-color-surface);

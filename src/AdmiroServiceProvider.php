@@ -98,6 +98,12 @@ final class AdmiroServiceProvider extends ServiceProvider
         'departament' => 'sitemap',
         'strefa' => 'zones',
         'wlasciciel' => 'user',
+        'zasady-logowania' => 'shield-check',
+        'pin' => 'lock',
+        'adres-awaryjny' => 'mail',
+        'zaufane-urzadzenie' => 'smartphone',
+        'wyloguj-wszedzie' => 'log-out',
+        'historia-konta' => 'history',
     ];
 
     private const string FLAG_FALLBACK_KEY = 'blade-flags.fallback';

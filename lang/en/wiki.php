@@ -53,4 +53,37 @@ return [
         'definition' => 'A zone account with the owner role in an organization: it manages the organization in its zone and adds further members with roles. An administrator creates it.',
         'example' => 'An administrator creates the owner for the North Branch, and the owner adds doctors and reception.',
     ],
+    'zasady-logowania' => [
+        'term' => 'Sign-in rules',
+        'question' => 'When does signing in need a code from my e-mail?',
+        'definition' => 'You sign in with your account e-mail, your PIN and a one-time code sent to that address. The zone decides whether the code is needed at every sign-in or only on a new device — then a trusted device needs your PIN only.',
+        'example' => 'First sign-in on a new laptop: address, e-mailed code and PIN. The next ones on the same laptop: PIN only.',
+    ],
+    'pin' => [
+        'term' => 'PIN',
+        'definition' => 'Your account’s secret number that confirms sign-in and unlocks the screen. You choose it yourself; the zone sets its length, shown in the footer of the “Change PIN” tab.',
+        'usage' => 'Security → “Change PIN”: send a code to your e-mail, enter your current PIN, the e-mailed code and the new PIN twice, then save.',
+    ],
+    'adres-awaryjny' => [
+        'term' => 'Recovery e-mail',
+        'question' => 'What do I do if I forget my PIN?',
+        'definition' => 'A spare e-mail address that receives a code letting you remove a forgotten PIN without an administrator. Signing in still needs your account address; the recovery address must be a different one.',
+        'usage' => 'Security → “Recovery e-mail”: enter the address and send a code, then enter the code from that mailbox and confirm. You can change or remove the address.',
+    ],
+    'zaufane-urzadzenie' => [
+        'term' => 'Trusted device',
+        'definition' => 'A browser where you signed in with an e-mailed code and which the zone remembers. On a trusted device you sign in with your PIN only, until its expiry date.',
+        'usage' => 'Security → “Trusted devices”: revoke a device you no longer use, or all of them at once. The current device is marked “this device”.',
+    ],
+    'wyloguj-wszedzie' => [
+        'term' => 'Signing out of all devices',
+        'question' => 'What do I do if someone may know my PIN or have signed in to my account?',
+        'definition' => 'Ends every session of this account, including the current one, and revokes trusted devices. The next sign-in will need an e-mailed code.',
+        'usage' => 'Change your PIN first, then Security → “Sign out of all devices”.',
+    ],
+    'historia-konta' => [
+        'term' => 'Account history',
+        'definition' => 'Recent events of your account: sign-ins and sign-outs, rejected PINs and lockouts, PIN and recovery e-mail changes, trusted devices. No IP addresses and no events of other accounts.',
+        'usage' => 'Security → “Recent account events” or the search in the page header. If you do not recognize something, change your PIN and sign out of all devices.',
+    ],
 ];

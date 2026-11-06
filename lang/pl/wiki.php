@@ -53,4 +53,37 @@ return [
         'definition' => 'Konto strefy z rolą właściciela w organizacji: zarządza nią w swojej strefie i dodaje kolejnych członków z rolami. Zakłada go administrator.',
         'example' => 'Administrator zakłada właściciela dla Oddziału Północ, a właściciel dodaje lekarzy i rejestrację.',
     ],
+    'zasady-logowania' => [
+        'term' => 'Zasady logowania',
+        'question' => 'Kiedy przy logowaniu potrzebny jest kod z e-maila?',
+        'definition' => 'Logujesz się adresem e-mail konta, PIN-em i kodem jednorazowym wysłanym na ten adres. Strefa decyduje, czy kod jest potrzebny przy każdym logowaniu, czy tylko na nowym urządzeniu — wtedy na zaufanym urządzeniu wystarczy PIN.',
+        'example' => 'Pierwsze logowanie na nowym laptopie: adres, kod z e-maila i PIN. Kolejne na tym samym laptopie: sam PIN.',
+    ],
+    'pin' => [
+        'term' => 'PIN',
+        'definition' => 'Tajny numer Twojego konta, którym potwierdzasz logowanie i odblokowujesz ekran. Ustalasz go samodzielnie; długość PIN-u wyznacza strefa i podaje ją stopka zakładki „Zmień PIN”.',
+        'usage' => 'Bezpieczeństwo → „Zmień PIN”: wyślij kod na swój adres e-mail, wpisz obecny PIN, kod z e-maila i dwa razy nowy PIN, a potem zapisz.',
+    ],
+    'adres-awaryjny' => [
+        'term' => 'Adres awaryjny',
+        'question' => 'Co zrobić, gdy zapomnę PIN-u?',
+        'definition' => 'Zapasowy adres e-mail, na który przyjdzie kod pozwalający usunąć zapomniany PIN bez pomocy administratora. Do logowania nadal potrzebny jest adres konta; adres awaryjny musi być inny.',
+        'usage' => 'Bezpieczeństwo → „Adres awaryjny”: wpisz adres i wyślij kod, potem wpisz kod z tej skrzynki i potwierdź. Adres można zmienić albo usunąć.',
+    ],
+    'zaufane-urzadzenie' => [
+        'term' => 'Zaufane urządzenie',
+        'definition' => 'Przeglądarka, w której logowanie potwierdził kod z e-maila i którą strefa zapamiętała. Na zaufanym urządzeniu logujesz się samym PIN-em, aż do daty ważności.',
+        'usage' => 'Bezpieczeństwo → „Zaufane urządzenia”: odwołaj urządzenie, którego już nie używasz, albo wszystkie naraz. Bieżące urządzenie ma znacznik „to urządzenie”.',
+    ],
+    'wyloguj-wszedzie' => [
+        'term' => 'Wylogowanie ze wszystkich urządzeń',
+        'question' => 'Co zrobić, gdy ktoś mógł poznać mój PIN albo zalogować się na moje konto?',
+        'definition' => 'Kończy wszystkie sesje tego konta, także bieżącą, i odwołuje zaufane urządzenia. Przy następnym logowaniu potrzebny będzie kod z e-maila.',
+        'usage' => 'Najpierw zmień PIN, potem Bezpieczeństwo → „Wyloguj ze wszystkich urządzeń”.',
+    ],
+    'historia-konta' => [
+        'term' => 'Historia konta',
+        'definition' => 'Ostatnie zdarzenia Twojego konta: logowania i wylogowania, odrzucone PIN-y i blokady, zmiany PIN-u i adresu awaryjnego, zaufane urządzenia. Bez adresów IP i bez zdarzeń innych kont.',
+        'usage' => 'Bezpieczeństwo → „Ostatnie zdarzenia konta” albo wyszukiwarka w nagłówku strony. Jeśli czegoś nie rozpoznajesz, zmień PIN i wyloguj się ze wszystkich urządzeń.',
+    ],
 ];
