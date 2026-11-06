@@ -8089,6 +8089,25 @@ a.ss-notification:focus-visible {
     text-transform: uppercase;
 }
 
+/* Organizacja kontekstu pod nagłówkiem grupy (NavigationGroup::$description): ikona budynku i nazwa. */
+.ss-context-switch__organization {
+    display: flex;
+    gap: var(--ss-space-2);
+    align-items: center;
+    margin: var(--ss-space-1) 0 var(--ss-space-1);
+    padding: 0 var(--ss-space-3);
+    color: var(--ss-color-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.ss-context-switch__organization-icon {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--ss-color-muted);
+}
+
 .ss-context-switch__check {
     width: 1rem;
     height: 1rem;
@@ -9579,16 +9598,11 @@ a.ss-notification:focus-visible {
     min-width: 15rem;
 }
 
-/* Wybór kontekstu w menu konta stopki Workspace: oddzielony liniami (.ss-account-menu__separator i kreska nad
-   wylogowaniem), na innym tle z zaokrąglonymi rogami (.ss-workspace-footer__contexts), menu szersze, a długa lista
-   kontekstów przewija się w panelu. */
-.ss-account-menu__separator {
-    margin: var(--ss-space-1) 0;
-    border: 0;
-    border-top: 1px solid var(--ss-color-border);
-}
-
+/* Wybór kontekstu w menu konta stopki Workspace: bez linii, na innym tle z zaokrąglonymi rogami
+   (.ss-workspace-footer__contexts) i odstępem od pozycji konta i wylogowania; menu szersze, a długa lista kontekstów
+   przewija się w panelu. */
 .ss-workspace-footer__contexts {
+    margin: var(--ss-space-2) 0;
     padding: var(--ss-space-2);
     border-radius: var(--ss-radius-control);
     background: var(--ss-color-surface-muted);
@@ -9601,6 +9615,12 @@ a.ss-notification:focus-visible {
 
 .ss-workspace-footer__contexts .ss-context-switch__group:first-child {
     margin-top: 0;
+}
+
+.ss-workspace-footer__account-panel--contexts .ss-workspace-footer__sign-out {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
 }
 
 .ss-workspace-footer__account-panel--contexts {

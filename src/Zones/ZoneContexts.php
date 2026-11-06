@@ -168,7 +168,7 @@ final readonly class ZoneContexts
 
     /**
      * Strefa bez `teams`, ale z `role_contexts`: same role konta w bieżącej organizacji (account.role.switch) w grupie
-     * „Kontekst” (`account.context`).
+     * „Kontekst” (`account.context`) z nazwą organizacji, do której należą te konteksty, pod nagłówkiem.
      *
      * @return list<NavigationGroup>
      */
@@ -187,7 +187,7 @@ final readonly class ZoneContexts
         return [new NavigationGroup(text($zone->textKey('account.context')), array_map(
             fn(string $role): NavigationForm|NavigationItem => $this->item($zone, $account, $zone->roleLabel($role), $action, RoleSwitchController::FIELD, $role, $roleIcon($role), $role === $active, $organizationId, $role),
             $roles,
-        ))];
+        ), description: Organization::query()->find($organizationId)?->contextName())];
     }
 
     /**

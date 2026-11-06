@@ -1,4 +1,4 @@
-{{-- Lista kontekstów konta (tytuł „Przełącz kontekst” i grupy — organizacja z ikoną rodzaju, pod nią role — z pozycjami: formularze POST NavigationForm albo odnośniki, bieżąca z haczykiem i aria-current): treść menu przełącznika (x-admiro::app.context-switch) i np. odwrotu wizytówki. contexts: list<View\Navigation\NavigationGroup>; title: false — bez tytułu „Przełącz kontekst” (np. w menu konta stopki Workspace). --}}
+{{-- Lista kontekstów konta (tytuł „Przełącz kontekst” i grupy — organizacja z ikoną rodzaju albo nagłówek z organizacją kontekstu pod nim (NavigationGroup::$description), pod nią role — z pozycjami: formularze POST NavigationForm albo odnośniki, bieżąca z haczykiem i aria-current): treść menu przełącznika (x-admiro::app.context-switch) i np. odwrotu wizytówki. contexts: list<View\Navigation\NavigationGroup>; title: false — bez tytułu „Przełącz kontekst” (np. w menu konta stopki Workspace). --}}
 @props(['contexts', 'title' => true])
 @if ($title)
     <p class="ss-context-switch__title"><x-admiro::icon name="context" class="ss-context-switch__title-icon" />{{ text('layout.switch_context') }}</p>
@@ -6,6 +6,9 @@
 @foreach ($contexts as $group)
     @if (filled($group->label))
         <p class="ss-context-switch__group">@if ($group->icon !== null)<span class="ss-context-switch__kind" @if (filled($group->iconLabel)) title="{{ $group->iconLabel }}" @endif><x-admiro::icon :name="$group->icon" class="ss-context-switch__kind-icon" />@if (filled($group->iconLabel))<span class="ss-sr-only">{{ $group->iconLabel }}: </span>@endif</span>@endif{{ $group->label }}</p>
+    @endif
+    @if (filled($group->description))
+        <p class="ss-context-switch__organization"><x-admiro::icon name="building" class="ss-context-switch__organization-icon" />{{ $group->description }}</p>
     @endif
     <ul class="ss-account-menu__list">
         @foreach ($group->items as $item)
