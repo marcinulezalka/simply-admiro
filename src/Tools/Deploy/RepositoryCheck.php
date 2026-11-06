@@ -13,18 +13,18 @@ declare(strict_types=1);
 
 namespace Simplysmart\Admiro\Tools\Deploy;
 
+use Simplysmart\Admiro\Tools\PrivatePackages\PathRepositories;
 use Simplysmart\Admiro\Tools\PrivatePackages\RepositorySource;
 use Simplysmart\Admiro\Tools\Process\ProcessRunner;
 
 /**
- * Sprawdza, czy projekt i paczki z `packages/*\/*` są wypchnięte, zanim serwer pobierze kod z `origin`, i na życzenie
- * (`deploy --with-push`) je wypycha. Katalogi bez `.git` są pomijane (np. projekt bez lokalnych paczek).
+ * Sprawdza, czy projekt i jego lokalne paczki (katalogi repozytoriów `path` z composer.json — np. `../packages/*\/*`
+ * obok projektu —, a bez nich `packages/*\/*`; PrivatePackages\PathRepositories) są wypchnięte, zanim serwer pobierze
+ * kod z `origin`, i na życzenie (`deploy --with-push`) je wypycha. Katalogi bez `.git` są pomijane.
  */
 final readonly class RepositoryCheck
 {
     public const string PROJECT = '.';
-
-    public const string PACKAGES = 'packages/*/*';
 
     public function __construct(
         private ProcessRunner $processes,
@@ -91,10 +91,13 @@ final readonly class RepositoryCheck
      */
     private function repositories(string $root): array
     {
-        $packages = array_map(
-            fn(string $directory): string => substr($directory, strlen($root) + 1),
-            glob($root . '/' . self::PACKAGES, GLOB_ONLYDIR) ?: [],
-        );
+        $packages = [];
+
+        foreach (PathRepositories::of($root) as $pattern) {
+            foreach (glob($root . '/' . $pattern, GLOB_ONLYDIR) ?: [] as $directory) {
+                $packages[] = substr($directory, strlen($root) + 1);
+            }
+        }
 
         return array_values(array_filter(
             [self::PROJECT, ...$packages],

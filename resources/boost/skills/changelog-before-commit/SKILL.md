@@ -10,7 +10,7 @@ Documentation (doc comments, `docs/`, README, CONTRIBUTING, CLAUDE.md) is alread
 
 ## Which repository
 
-The skeleton and every package in `packages/<vendor>/<package>/` are separate Git repositories with their own `CHANGELOG.md` and `VERSION`. Run the steps below once per repository that has changes, and commit each one in its own repository.
+The skeleton and every package in `../packages/<vendor>/<package>/` are separate Git repositories with their own `CHANGELOG.md` and `VERSION`. Run the steps below once per repository that has changes, and commit each one in its own repository.
 
 ## Steps
 
@@ -22,7 +22,7 @@ The skeleton and every package in `packages/<vendor>/<package>/` are separate Gi
 
    ```bash
    vendor/bin/version-release --dry-run                                     # this project
-   vendor/bin/version-release --dry-run --root=packages/<vendor>/<package>  # a package
+   vendor/bin/version-release --dry-run --root=../packages/<vendor>/<package>  # a package
    ```
 
    Report the previewed version. Run it **without** `--dry-run` only when the user explicitly asks for a release — it really rewrites `VERSION` and `CHANGELOG.md`. Then commit both files together with the code. A MAJOR bump stops and asks for `--major-confirm` — confirm with the user that the change really breaks compatibility before passing it. Otherwise leave `[Unreleased]` open and say so explicitly.

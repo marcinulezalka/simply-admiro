@@ -32,7 +32,7 @@ zapisuje nową wersję do `VERSION` i zamienia `[Unreleased]` na datowaną sekcj
 
 ```bash
 vendor/bin/version-release                                        # bieżący katalog
-vendor/bin/version-release --root=packages/simplysmart/admiro  # inny projekt lub pakiet
+vendor/bin/version-release --root=../packages/simplysmart/admiro  # inny projekt lub pakiet
 vendor/bin/version-release --major-confirm                        # gdy wymagany MAJOR
 vendor/bin/version-release --dry-run                              # podgląd: pokazuje wersję, nie zmienia plików
 ```
@@ -69,11 +69,11 @@ vendor/bin/composer-private --root=<katalog>
 
 Bez `private-packages.json` kończy się kodem 0 i nic nie robi (publiczny klon, CI). Zwykłe `composer install` / `update` usuwa paczki prywatne z `vendor/`, więc potem trzeba uruchomić narzędzie ponownie. W projekcie wygodnie podpiąć je jako skrypt: `"private:install": "@php vendor/bin/composer-private"`.
 
-Wyłączenie paczki prywatnej: usuń jej wpis z `private-packages.json` (gdy lista jest pusta, zostaw `{"require": {}}`) i uruchom `composer private:install`, jeśli zostały inne paczki, albo zwykłe `composer install`, gdy żadnej nie ma — narzędzie przy pustej liście nic nie robi, więc paczki nie usunie. Katalog paczki w `packages/` i jej tabele w bazie zostają. Manifest wdrożeniowy (`--deploy`) też czyta tę listę: wdrożenie z wyłączoną paczką usunie ją z serwera.
+Wyłączenie paczki prywatnej: usuń jej wpis z `private-packages.json` (gdy lista jest pusta, zostaw `{"require": {}}`) i uruchom `composer private:install`, jeśli zostały inne paczki, albo zwykłe `composer install`, gdy żadnej nie ma — narzędzie przy pustej liście nic nie robi, więc paczki nie usunie. Katalog paczki w `../packages/` i jej tabele w bazie zostają. Manifest wdrożeniowy (`--deploy`) też czyta tę listę: wdrożenie z wyłączoną paczką usunie ją z serwera.
 
 ### Wdrożenie: paczki z repozytoriów git
 
-Lokalnie paczki z repozytoriów typu `path` (np. `packages/*/*`) są dowiązaniami, a `composer.lock` zapisuje je jako „z katalogu”. Na serwerze tych katalogów nie ma, więc tryb `--deploy` buduje osobny manifest wdrożeniowy:
+Lokalnie paczki z repozytoriów typu `path` (np. `../packages/*/*` — paczki obok projektu; bez repozytoriów `path` domyślnie `packages/*/*`) są dowiązaniami, a `composer.lock` zapisuje je jako „z katalogu”. Na serwerze tych katalogów nie ma, więc tryb `--deploy` buduje osobny manifest wdrożeniowy:
 
 - `composer.deploy.json` — `composer.json` bez repozytoriów `path`, z repozytorium VCS (adres `git remote origin`) każdej paczki z tych katalogów, którą projekt wymaga (`require`, `require-dev`, paczki prywatne), i z dopisanymi paczkami prywatnymi;
 - `composer.deploy.lock` — kopia `composer.private.lock` (albo `composer.lock`) zaktualizowana przez `composer update <paczki> --no-install --no-scripts`: paczki przypięte do commitów z repozytoriów zdalnych, `vendor/` bez zmian.
@@ -89,10 +89,10 @@ Paczka z niewypchniętymi commitami dostaje ostrzeżenie (lock wskaże kod z rep
 
 `vendor/bin/simplysmart deploy` uruchamia się na komputerze deweloperskim, w katalogu projektu:
 
-1. z `--with-push` najpierw wypycha (`git push`) repozytoria z niewypchniętymi commitami: paczki z `packages/*/*`
+1. z `--with-push` najpierw wypycha (`git push`) repozytoria z niewypchniętymi commitami: paczki z `../packages/*/*`
    (także prywatne, każda do swojego `origin`), potem projekt; nieudany push zatrzymuje wdrożenie (z `--dry-run`
    tylko pokazuje, co zostałoby wypchnięte),
-2. sprawdza, czy projekt i paczki z `packages/*/*` są wypchnięte (niewypchnięte commity zatrzymują wdrożenie,
+2. sprawdza, czy projekt i paczki z `../packages/*/*` są wypchnięte (niewypchnięte commity zatrzymują wdrożenie,
    niezacommitowane zmiany i nieudany `git fetch` dają ostrzeżenie; katalogi bez `.git` są pomijane),
 3. tworzy manifest wdrożeniowy (jak `deploy:lock`; bez repozytoriów `path` zostaje istniejący lock — dlatego projekty bez lokalnych paczek wdraża się z projektu bazowego: `deploy <projekt>`, niżej),
 4. wysyła `composer.deploy.json` i `composer.deploy.lock` na serwer (`scp`); środowiska nie wysyła — lokalny
@@ -129,7 +129,7 @@ vendor/bin/simplysmart deploy --config=infrastructure/test.env
 
 ### Wdrożenie projektu: przed-produkcja, potem produkcja
 
-W projekcie bazowym z paczkami w `packages/*/*` (np. skeleton) wdrożenie projektu klienta uruchamia się z jego nazwą:
+W projekcie bazowym z paczkami w `../packages/*/*` (np. skeleton) wdrożenie projektu klienta uruchamia się z jego nazwą:
 `vendor/bin/simplysmart deploy <projekt>`. Konfiguracja jest w `infrastructure/deploy-vendors/<projekt>.env`
 (katalog w `.gitignore`, wzór `infrastructure/deploy-vendor.env.example`, `Tools\Deploy\ProjectConfig`). To klucze
 produkcji z tabeli wyżej oraz klucze przed-produkcji, czyli katalogu projektu na tym komputerze (klonu repozytorium

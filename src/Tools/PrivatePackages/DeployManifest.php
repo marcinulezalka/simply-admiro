@@ -24,8 +24,6 @@ use stdClass;
  */
 final readonly class DeployManifest
 {
-    private const string PATH_TYPE = 'path';
-
     private const string VCS_TYPE = 'vcs';
 
     public function __construct(
@@ -47,7 +45,7 @@ final readonly class DeployManifest
         $required = [...array_keys(self::map($manifest->require ?? null)), ...array_keys(self::map($manifest->{'require-dev'} ?? null)), ...array_keys($private)];
         $packages = [];
 
-        foreach (self::pathPatterns($manifest) as $pattern) {
+        foreach (PathRepositories::fromManifest($manifest) as $pattern) {
             foreach (glob($this->path($pattern), GLOB_ONLYDIR) ?: [] as $directory) {
                 $name = is_file($directory . '/composer.json') ? ($this->decode($directory . '/composer.json')->name ?? null) : null;
 
@@ -85,7 +83,7 @@ final readonly class DeployManifest
 
         $repositories = array_values(array_filter(
             is_array($manifest->repositories ?? null) ? $manifest->repositories : [],
-            static fn(mixed $repository): bool => ! ($repository instanceof stdClass && ($repository->type ?? null) === self::PATH_TYPE),
+            static fn(mixed $repository): bool => ! ($repository instanceof stdClass && ($repository->type ?? null) === PathRepositories::TYPE),
         ));
 
         foreach ($packages as $name => $directory) {
@@ -108,22 +106,6 @@ final readonly class DeployManifest
     public function unpushed(array $packages): array
     {
         return array_keys(array_filter($packages, $this->repositories->hasUnpushedCommits(...)));
-    }
-
-    /**
-     * @return list<string> Wzorce katalogów repozytoriów path (np. `packages/*\/*`).
-     */
-    private static function pathPatterns(stdClass $manifest): array
-    {
-        $patterns = [];
-
-        foreach (is_array($manifest->repositories ?? null) ? $manifest->repositories : [] as $repository) {
-            if ($repository instanceof stdClass && ($repository->type ?? null) === self::PATH_TYPE && is_string($repository->url ?? null)) {
-                $patterns[] = $repository->url;
-            }
-        }
-
-        return $patterns;
     }
 
     /**

@@ -1,7 +1,7 @@
 # Package: simplysmart/admiro
 
 ## Context & Responsibility
-Standalone Laravel Composer package (`laravel/framework` ^13) with three parts: (1) the **Application Core** of simplysmart applications — the database (migrations of every public table), everything shared by the zones (contracts, base classes, DTOs, layouts and UI components, the shared localization middleware and the common zone mechanisms), kept out of the skeleton so it stays stock Laravel; (2) the **administrators' zone** `admiro` in `src/Panel/`, built on the Core zone mechanism like any other zone; (3) the **developer toolbox** in `src/Tools/`. The Core itself is not a zone: it has no users table, guard or zone slug of its own. Until 0.3.0 the Core was the separate package `simplysmart/admiro`; its history is merged into this repository. Developed inside the skeleton at `packages/simplysmart/admiro/` (symlinked into its `vendor/`), but it is its own Git repository and must work without the skeleton.
+Standalone Laravel Composer package (`laravel/framework` ^13) with three parts: (1) the **Application Core** of simplysmart applications — the database (migrations of every public table), everything shared by the zones (contracts, base classes, DTOs, layouts and UI components, the shared localization middleware and the common zone mechanisms), kept out of the skeleton so it stays stock Laravel; (2) the **administrators' zone** `admiro` in `src/Panel/`, built on the Core zone mechanism like any other zone; (3) the **developer toolbox** in `src/Tools/`. The Core itself is not a zone: it has no users table, guard or zone slug of its own. Until 0.3.0 the Core was the separate package `simplysmart/admiro`; its history is merged into this repository. Developed inside the skeleton at `../packages/simplysmart/admiro/` (symlinked into its `vendor/`), but it is its own Git repository and must work without the skeleton.
 
 ## Architectural Boundaries
 - **No application coupling**: Never reference skeleton classes (`App\...`) or other packages' concrete classes. Depend on contracts; receive dependencies through constructor injection or the container.
@@ -80,4 +80,4 @@ Run in this directory before finishing (`composer install` first):
 - Core and zone integration tests live in the skeleton's `tests/Feature/` (Core in `PackageIntegrationTest` and per area, the administrators' zone in `tests/Feature/Admiro/`; `composer test` in the skeleton root).
 
 ## Releasing
-From the skeleton root: `vendor/bin/version-release --root=packages/simplysmart/admiro` (add `--dry-run` to preview without changing files). It really releases — never run it without `--dry-run` just to test.
+From the skeleton root: `vendor/bin/version-release --root=../packages/simplysmart/admiro` (add `--dry-run` to preview without changing files). It really releases — never run it without `--dry-run` just to test.
