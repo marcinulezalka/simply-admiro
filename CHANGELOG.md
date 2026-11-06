@@ -83,6 +83,7 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/).
 
 ### Changed
 
+- Teczki w jasnym motywie: tylna warstwa, nieaktywne zakładki i obrys są odrobinę ciemniejsze, żeby teczki i karty z zakładkami nie zlewały się z tłem strony.
 - Wizytówka w profilu konta: zamiast linii „Twój awatar” (powielała dane powyżej) etykieta — ikona etykiety i napis „Etykieta” w kolorze konta.
 - Wyszukiwarka zadań kreatora onboardingu: akcje z menu „+” są w menu błyskawicy obok (razem z importem i eksportem tłumaczeń w „Językach”), a lupę po lewej zastąpił wyróżniony przycisk Enter po prawej.
 - Strona kursów walut panelu w teczkach jak kreator onboardingu: „Kursy walut” (filtr waluty i okresu na pasku, tabela, w stopce liczba kursów i strona), „Pobierz z NBP” i „Kurs ręczny”; po błędzie otwiera się teczka, której dotyczy (błąd usunięcia kursu ręcznego ma klucz `rate_remove`).

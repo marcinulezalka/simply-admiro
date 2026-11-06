@@ -1706,6 +1706,14 @@ a.ss-onboarding-organizations__missing:hover {
     filter: drop-shadow(0 0 0.75px var(--ss-folder-edge));
 }
 
+/* Jasny motyw: tylna warstwa, nieaktywne zakładki i obrys teczek odrobinę ciemniejsze od tła strony, żeby teczki się
+   z nim nie zlewały (ciemny motyw i motywy kontrastu bez zmian). */
+:root:not([data-theme^="contrast"]) .ss-folders {
+    --ss-folder-back: light-dark(color-mix(in srgb, var(--ss-slate-900) 5%, var(--ss-slate-100)), var(--ss-color-surface-muted));
+    --ss-folder-back-inactive: light-dark(color-mix(in srgb, var(--ss-slate-900) 10%, var(--ss-slate-100)), color-mix(in srgb, var(--ss-color-border-strong) 35%, var(--ss-color-surface-muted)));
+    --ss-folder-edge: light-dark(color-mix(in srgb, var(--ss-slate-900) 22%, transparent), color-mix(in srgb, var(--ss-color-border-strong) 85%, transparent));
+}
+
 .ss-folders__tabs {
     display: flex;
     align-items: flex-end;
